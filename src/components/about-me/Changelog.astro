@@ -1,0 +1,160 @@
+---
+import Button from "../../components/about-me/Button.astro";
+---
+
+<div class="changelog">
+  <h1>Changelog!</h1>
+  <div class="close-changelog">
+    <Button id="closeChangelog" label="close" />
+  </div>
+  <div class="changelog-content">
+    <div class="changelog-container changelog-current">
+      <h3>3.0 <span style="opacity: 0.3;">[03/10/25]</span></h3>
+      <li>moved to Astro</li>
+      <li>rewrote most of the site</li>
+    </div>
+    <div class="changelog-container">
+      <h3>2.0.5 <span style="opacity: 0.3;">[02/09/25]</span></h3>
+      <li>add Somewhat actually functioning preloading of images</li>
+      <li>small fixes</li>
+    </div>
+    <div class="changelog-container">
+      <h3>2.0.3 <span style="opacity: 0.3;">[29/06/25]</span></h3>
+    </div>
+    <div class="changelog-container">
+      <h3>2.0 <span style="opacity: 0.3;">[21/04/25]</span></h3>
+      <li>new ui yay!</li>
+      <li style="font-family: Eater; font-size: 10px; color: red;">
+        Removed Herobrine
+      </li>
+    </div>
+    <div class="changelog-container">
+      <h3>1.2 <span style="opacity: 0.3;">[19/12/24]</span></h3>
+      <li>added changelog filtering</li>
+      <li>actually fixed the bad code (coding increased to 0)</li>
+      <li>small tweaks everywhere</li>
+    </div>
+    <div class="changelog-container">
+      <h3>1.1.1 <span style="opacity: 0.3;">[18/12/24]</span></h3>
+      <li>"fixed" the horrible old code</li>
+      <li>fixed grid placements</li>
+      <li>updated social media embed</li>
+    </div>
+    <div class="changelog-container">
+      <h3>1.1 <span style="opacity: 0.3;">[06/12/24]</span></h3>
+      <li>added starry backdrop</li>
+      <li>added light mode [click the moon]</li>
+      <li>revamped everything</li>
+      <li>fixed mobile layout</li>
+      <li>added the changelog (the one you're reading now)</li>
+    </div>
+    <div class="changelog-container">
+      <h3>1.0 <span style="opacity: 0.3;">[07/06/24]</span></h3>
+    </div>
+  </div>
+</div>
+
+<style>
+  .changelog {
+    position: fixed;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    min-width: 40vw;
+    max-height: 80vh;
+
+    display: none;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 16, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid white;
+
+    transition: opacity 0.3s ease;
+    opacity: 0;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  h3 {
+    margin: 5px;
+  }
+
+  .changelog-content {
+    overflow-y: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    scrollbar-width: none;
+  }
+
+  .changelog-container {
+    position: relative;
+    background-color: rgba(0, 0, 16, 0.7);
+    color: white;
+    border-radius: 12px;
+    border: 1px solid white;
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+    padding: 8px;
+  }
+
+  .changelog-container li {
+    list-style-type: none;
+  }
+
+  .close-changelog {
+    position: absolute;
+    top: 25px;
+    right: 2.5vw;
+  }
+
+  .changelog-current {
+    border: 3px solid #93da97;
+  }
+
+  @media (max-width: 768px) {
+    .changelog {
+      width: 90vw;
+      right: 50%;
+      transform: translateX(50%) translateY(-50%);
+    }
+    .changelog-content {
+      scrollbar-width: none;
+    }
+  }
+</style>
+
+<script>
+  function closeChangelog() {
+    const changelog = document.querySelector(".changelog");
+    const button = document.getElementById("closeChangelog");
+
+    button.onclick = () => {
+      changelog.style.opacity = 0;
+      changelog.addEventListener(
+        "transitionend",
+        () => {
+          changelog.style.display = "none";
+        },
+        { once: true }
+      );
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", closeChangelog);
+  document.addEventListener("astro:page-load", closeChangelog);
+</script>

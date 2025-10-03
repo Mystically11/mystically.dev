@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+
+import trends from '/src/assets/boot/trends.png';
+import roid from '/src/assets/boot/roid.gif';
+
+const intelligence = Math.floor(Math.random() * 101);
+const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
+---
+
+<Base title="load">
+  <div class="mobile-set">
+      <p>
+          powered by<br>
+          <span style="font-weight: bold;">Andy Roid</span><br>
+      </p>
+      <Image id="roid" src={roid} alt="roid" width={300} height={300} />
+      <noscript>
+          <h2 style="color: yellow;">
+              please enable JavaScript for this site to work
+          </h2>
+      </noscript>
+  </div>
+
+  <div class="desktop-set">
+    <div class="megatrends">
+      <Image src={trends} alt="Trends image" width={667} />
+    </div>
+    <div class="text">
+      <p>optimized_bootloader2</p>
+      <p>Generic Motherboard 6000 rev. 0</p>
+      <p>CPU:Non-Generic functioning(?) Frontal Lobe, Immediate intelligence {intelligence}</p>
+      <p>Speed:1 per sometimes</p><br />
+      <p>Total Memory:\0</p><br />
+      <p>Peripherals: {muscles} muscles</p><br /><br />
+      <p>Press &lt;NULL&gt; to run setup</p>
+      <noscript>
+        <p style="color: red;">E0x01: JavaScript is not enabled.</p>
+      </noscript>
+      <p id="ok-text"></p>
+    </div>
+  </div>
+
+  <style>
+    @font-face {
+      font-family: VGA DOS;
+      src: url('/fonts/VGA.ttf') format('truetype');
+    }
+
+    @font-face {
+      font-family: Figtree;
+      src: url('/fonts/figtree.ttf') format('truetype');
+    }
+
+    body {
+      height: 100vh;
+      background: black;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .mobile-set p {
+      text-align: center;
+      margin-top: 250px;
+      font-family: Figtree;
+      font-size: 26px;
+    }
+    .mobile-set h2 {
+      font-family: Figtree;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .megatrends {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .text {
+      margin-left: 5px;
+      font-size: 1.6em;
+      line-height: 0.2;
+      color: #aaa;
+      font-family: VGA DOS;
+      transform: scaleY(1.2);
+    }
+
+    #roid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-left: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-set { display: block; }
+      .desktop-set { display: none; }
+    }
+
+    @media (min-width: 769px) {
+      .desktop-set { display: block; }
+      .mobile-set { display: none; }
+    }
+
+  </style>
+
+  <script is:inline>
+    setTimeout(() => {
+      document.getElementById("ok-text").innerHTML += "<br><br><br><br>ALL OK";
+    }, 1500);
+
+    setTimeout(() => {
+        window.location.href = "grub";
+    }, 2000);
+  </script>
+</Base>

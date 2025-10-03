@@ -1,0 +1,446 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/about-me/Button.astro";
+import Changelog from "../../components/about-me/Changelog.astro";
+import Language from "../../components/about-me/Language.astro";
+import SocialIcon from "../../components/about-me/SocialIcon.astro";
+
+import { calcAge } from "../../utils/age.ts";
+import { getLastCommitRelativeTime } from "../../utils/git.ts";
+
+import martiCover from "../../assets/images/characters/martina/auhh.png";
+
+const curAge = calcAge("2008-08-31");
+const lastUpdate = await getLastCommitRelativeTime();
+---
+
+<Base title="MYSTRINE: about me">
+  <div class="container">
+    <p class="version" data-last-update>
+      v{import.meta.env.npm_package_version} - last update: {lastUpdate}
+    </p>
+    <main
+      class="left-section"
+      style={{ "--marti-cover": `url(${martiCover.src})` }}
+    >
+      <div class="content">
+        <h1 class="title">hello!</h1>
+        <p class="desc">
+          You can call me <span class="martina-text">Martina</span>
+          <span class="dim"
+            >[or Mystically, although that's mainly a username]</span
+          >
+        </p>
+        <p class="desc" id="age">
+          <span style="color: rgb(91, 207, 250);">she</span>/<span
+            style="color: rgb(245, 171, 185);">her</span
+          >/they - {curAge}y <span class="dim">[31 August]</span>
+        </p>
+        <p class="desc" style="font-size: 1.2rem;">
+          I can speak
+          <Language
+            src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_Czech_Republic.svg"
+            alt="CZ"
+            level="fluent"
+            link="https://en.wikipedia.org/wiki/Czech_language"
+          />
+          <Language
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Slovakia.svg/640px-Flag_of_Slovakia.svg.png"
+            alt="SK"
+            level="fluent"
+            link="https://en.wikipedia.org/wiki/Slovak_language"
+          />
+          <Language
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/1280px-Flag_of_the_United_Kingdom_%283-5%29.svg.png"
+            alt="EN"
+            level="C1"
+            link="https://en.wikipedia.org/wiki/English_language"
+          />
+          <Language
+            src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg"
+            alt="ZH-CN"
+            level="HSK1"
+            link="https://en.wikipedia.org/wiki/Mandarin_Chinese"
+          />
+        </p>
+        <hr color="#212121" />
+        <p class="desc" style="font-size: 1.2rem;">
+          Coder <span class="dim">["Godot", "Kotlin", "C#"]</span>
+        </p>
+        <p class="desc" style="font-size: 1.2rem;">
+          Occasionally i also compose music!
+        </p>
+
+        <div class="links">
+          <SocialIcon
+            link="https://youtube.com/Mystically"
+            platform="youtube"
+            hoverDirection="left"
+          />
+          <SocialIcon
+            link="https://github.com/Mystically11"
+            platform="github"
+            hoverDirection="right"
+          />
+          <SocialIcon
+            link="https://mystically.bsky.social"
+            platform="bluesky"
+            hoverDirection="left"
+          />
+          <SocialIcon
+            link="https://x.com/Mystically25"
+            platform="twitter"
+            hoverDirection="right"
+          />
+        </div>
+
+        <div class="buttons">
+          <div class="btn-floaty">
+            <a class="btn" href="/about-me/dni">dni</a>
+          </div>
+          <div class="btn-floaty">
+            <a class="btn" href="/about-me/byi">byi</a>
+          </div>
+          <div class="btn-floaty">
+            <a class="btn" href="/about-me/characters">characters</a>
+          </div>
+          <div class="btn-floaty">
+            <a class="btn" id="toggleChangelog">changelog</a>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div
+      class="right-section"
+      style={{ "--marti-cover": `url(${martiCover.src})` }}
+    >
+    </div>
+    <Changelog />
+    <div class="back-to-grub">
+      <Button click="/grub" label="back to grub" />
+    </div>
+  </div>
+  <script>
+    function changelog() {
+      const changelog = document.querySelector(".changelog");
+      const button = document.querySelector("a#toggleChangelog");
+
+      button.onclick = () => {
+        if (getComputedStyle(changelog).display !== "none") {
+          changelog.style.opacity = 0;
+          changelog.addEventListener(
+            "transitionend",
+            () => {
+              changelog.style.display = "none";
+            },
+            { once: true }
+          );
+        } else {
+          changelog.style.display = "flex";
+          changelog.style.opacity = 0;
+          changelog.offsetHeight;
+          changelog.style.opacity = 1;
+        }
+      };
+    }
+    document.addEventListener("DOMContentLoaded", changelog);
+    document.addEventListener("astro:page-load", changelog);
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000010;
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .left-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2rem 5%;
+      transform: translateX(-80%) scale(2);
+      animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    .content {
+      max-width: 600px;
+    }
+
+    .title {
+      color: #b796ff;
+
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .wave {
+      display: inline-block;
+      animation: wave 2s infinite;
+    }
+
+    .desc {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      line-height: 2rem;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 20px;
+    }
+
+    .back-to-grub {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      transform: translateX(100%);
+      animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 2s;
+      opacity: 0.2;
+      transition: opacity 0.5s;
+    }
+
+    .back-to-grub:hover {
+      opacity: 1;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn-floaty {
+      animation: float 5s ease-in-out infinite;
+      margin-right: 5px;
+      transform: translateY(-4px);
+    }
+
+    .btn {
+      background-color: white;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      color: black;
+      cursor: crosshair;
+      font-size: 1.1rem;
+      font-family: "Consolas", monospace;
+      font-weight: 600;
+      transition: all 0.5s ease;
+      padding: 12px 24px;
+      text-align: left;
+      width: fit-content;
+      text-decoration: none;
+      display: inline-block;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    .btn-floaty:nth-child(2) {
+      animation-delay: 0.7s;
+    }
+
+    .btn-floaty:nth-child(3) {
+      animation-delay: 1.4s;
+    }
+
+    .btn-floaty:nth-child(4) {
+      animation-delay: 2.1s;
+    }
+
+    .btn-floaty:first-child .btn {
+      background-color: #e57373;
+    }
+
+    .btn-floaty:nth-child(2) .btn {
+      background-color: #ffee58;
+    }
+
+    .btn-floaty:nth-child(3) .btn {
+      background-color: #03a9f4;
+    }
+
+    .btn-floaty .btn:hover {
+      background-color: black;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-floaty:first-child .btn:hover {
+      transform: scale(0.9) rotate(-4deg);
+    }
+
+    .btn-floaty:nth-child(2) .btn:hover {
+      transform: scale(0.9) rotate(-2deg);
+    }
+
+    .btn-floaty:nth-child(3) .btn:hover {
+      transform: scale(0.9) rotate(2deg);
+    }
+
+    .btn-floaty:nth-child(4) .btn:hover {
+      transform: scale(0.9) rotate(4deg);
+    }
+
+    .right-section {
+      position: absolute;
+      left: 55%;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-image: var(--marti-cover);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000010 50%,
+        #000010 100%
+      );
+      transform: translateX(100%) scale(1.5);
+      animation: slide-in-stupid-fucking-image 2s cubic-bezier(0.25, 1, 0.5, 1)
+        forwards;
+
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000010 50%,
+        #000010 100%
+      );
+    }
+
+    .version {
+      position: fixed;
+      top: 5px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .dim {
+      opacity: 0.4;
+    }
+
+    .martina-text {
+      color: #b694ff;
+      font-weight: bold;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(-4px);
+      }
+      50% {
+        transform: translateY(4px);
+      }
+      100% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes slide-in {
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slide-in-stupid-fucking-image {
+      to {
+        transform: translateX(0) scale(1.125);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      hr {
+        margin-top: 12px;
+        color: #eee;
+      }
+      .container {
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .left-section {
+        background-color: rgba(0, 0, 16, 0.6);
+        padding: 2rem;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: 60vh;
+        transform: none;
+        animation: none;
+      }
+
+      .left-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 1;
+        background: var(--marti-cover);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-position-x: -300px;
+        filter: blur(2px);
+        transform: scale(1.08);
+      }
+      .links,
+      .buttons {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 0.7rem;
+      }
+
+      .right-section,
+      .right-section::before {
+        display: none;
+      }
+
+      .title {
+        font-size: 2.5rem;
+      }
+
+      .desc {
+        font-size: 1.2rem;
+      }
+
+      .btn {
+        padding: 10px 15px;
+        font-size: 1rem;
+      }
+
+      .dim {
+        opacity: 1;
+        color: #999;
+      }
+    }
+  </style>
+</Base>

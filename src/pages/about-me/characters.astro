@@ -1,0 +1,158 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/about-me/Button.astro";
+import CharacterImage from "../../components/about-me/CharacterImage.astro";
+
+import Martina1 from "../../assets/images/characters/martina/hi.png";
+import Martina2 from "../../assets/images/characters/martina/ref.png";
+import Martina3 from "../../assets/images/characters/martina/pluh.png";
+import Martina4 from "../../assets/images/characters/martina/paw.png";
+import Martina5 from "../../assets/images/characters/martina/gothiclikedts.png";
+import Martina6 from "../../assets/images/characters/martina/lesbian.png";
+import Martina7 from "../../assets/images/characters/martina/auhh.png";
+---
+
+<Base title="MYSTRINE: about me/characters">
+  <div class="section-wrapper">
+    <div class="text-section">
+      <h1 style="color: #ba99ff;">Martina</h1>
+      <p>This is the representation (sona) of my internet identity.</p>
+      <p>
+        If you plan to draw her, you are under no conditions allowed to include
+        it in <span style="color: #E57373; font-weight: bold"
+          >NSFW, suggestive or fetish illustrations,</span
+        > I am a <span style="font-weight: bold;">minor</span>. Respect my
+        wishes.
+      </p>
+      <p>
+        <img
+          src="https://preview.redd.it/lets-all-share-funny-photos-of-our-horses-v0-vr89zfmpdjua1.jpeg?width=2316&format=pjpg&auto=webp&s=279c0302fe3f0db2fa691f67f66bc52ca812baa4"
+          id="god-damn-horse"
+          style="width: 20px;"
+        />
+      </p>
+      <Button click="/about-me" label="return" />
+    </div>
+    <div class="masonry-gallery">
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina/gallery#99100255"
+        image={Martina1}
+        alt="Martina-1"
+        credit="https://youtube.com/@syberyen"
+      />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina/gallery#76726765"
+        image={Martina2}
+        alt="Martina-2"
+        credit="https://youtube.com/@syberyen"
+      />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina/gallery#99137138"
+        image={Martina3}
+        alt="Martina-3"
+        credit="https://x.com/chiruu_2"
+      />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina/gallery#99137284"
+        image={Martina4}
+        alt="Martina-4"
+        credit="https://x.com/chiruu_2"
+      />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina/gallery#99378317"
+        image={Martina5}
+        alt="Martina-5"
+        credit="https://x.com/chiruu_2"
+      />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina/gallery#106481655"
+        image={Martina6}
+        alt="Martina-6"
+        credit="https://x.com/chiruu_2"
+      />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina#108143541"
+        image={Martina7}
+        alt="Martina-7"
+        credit="https://x.com/chiruu_2"
+      />
+    </div>
+  </div>
+  <style>
+    body {
+      margin: 0;
+      background: #020202;
+      color: white;
+      overflow: hidden;
+    }
+
+    .section-wrapper {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+      align-items: center;
+    }
+
+    .text-section {
+      flex: 1;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 5%;
+      transform: translateX(-100%);
+      animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    .text-section h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .text-section p {
+      line-height: 1.6;
+      font-size: 1.5rem;
+    }
+
+    .masonry-gallery {
+      flex: 2;
+      column-count: 4;
+      column-gap: 10px;
+      padding: 40px;
+      transform: translateX(100%);
+      animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    #god-damn-horse {
+      transition: all 0.5s ease;
+      border-radius: 1px;
+    }
+
+    #god-damn-horse:hover {
+      transform: scale(15);
+    }
+
+    @keyframes slide-in {
+      to {
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .masonry-gallery {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        overflow: auto;
+      }
+      .section-wrapper {
+        flex-direction: column;
+      }
+
+      .masonry-gallery {
+        column-count: 1;
+      }
+    }
+  </style>
+</Base>

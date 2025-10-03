@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  link?: string;
+  image: ImageMetadata;
+  alt: string;
+  credit: string;
+  creditName?: string;
+}
+
+const { link = null, image, alt, credit, creditName = null } = Astro.props;
+
+let creditLabel = creditName
+  ? creditName
+  : credit.split("/").filter(Boolean).pop();
+
+if (creditLabel && !creditLabel.startsWith("@")) {
+  creditLabel = "@" + creditLabel;
+}
+---
+
+<div class="picture-container">
+  <a href={link}>
+    <Image src={image} alt={alt} />
+    <p class="credit">
+      <a href={credit}>{creditLabel}</a>
+    </p>
+  </a>
+</div>
+<style>
+  .picture-container {
+    position: relative;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    transition: all 0.5s ease;
+  }
+
+  .picture-container:hover {
+    transform: scale(0.95);
+  }
+
+  .picture-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    border: 2px solid #29b6f6;
+    background-color: #111;
+  }
+
+  .picture-container {
+    position: relative;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    will-change: transform;
+  }
+
+  .picture-container .credit {
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+    font-size: 14px;
+    background-color: rgba(0, 0, 25, 0.6);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+
+  .picture-container a {
+    cursor: crosshair;
+  }
+
+  .picture-container .credit a {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+  }
+
+  .picture-container:hover {
+    transform: scale(0.95);
+  }
+</style>
