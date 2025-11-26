@@ -5,19 +5,13 @@ import Changelog from "../../components/about-me/Changelog.astro";
 import Language from "../../components/about-me/Language.astro";
 import SocialIcon from "../../components/about-me/SocialIcon.astro";
 
-import { calcAge } from "../../utils/age.ts";
-import { getLastCommitRelativeTime } from "../../utils/git.ts";
-
 import martiCover from "../../assets/images/characters/martina/auhh.png";
-
-const curAge = calcAge("2008-08-31");
-const lastUpdate = await getLastCommitRelativeTime();
 ---
 
 <Base title="MYSTRINE: about me">
   <div class="container">
-    <p class="version" data-last-update>
-      v{import.meta.env.npm_package_version} - last update: {lastUpdate}
+    <p class="version">
+      v{import.meta.env.npm_package_version}
     </p>
     <main
       class="left-section"
@@ -31,10 +25,11 @@ const lastUpdate = await getLastCommitRelativeTime();
             >[or Mystically, although that's mainly a username]</span
           >
         </p>
-        <p class="desc" id="age">
+        <p class="desc">
           <span style="color: rgb(91, 207, 250);">she</span>/<span
             style="color: rgb(245, 171, 185);">her</span
-          >/they - {curAge}y <span class="dim">[31 August]</span>
+          >/they - <span id="age"></span>y
+          <span class="dim">[31 August]</span>
         </p>
         <p class="desc" style="font-size: 1.2rem;">
           I can speak
@@ -120,6 +115,17 @@ const lastUpdate = await getLastCommitRelativeTime();
       <Button click="/grub" label="back to grub" />
     </div>
   </div>
+  <script type="module" client:load>
+    import { calcAge } from "/src/utils/age.ts";
+
+    async function init() {
+      const age = document.getElementById("age");
+      if (!age) return;
+      age.textContent = calcAge("2008-08-31").toString();
+    }
+
+    init();
+  </script>
   <script>
     function changelog() {
       const changelog = document.querySelector(".changelog");
@@ -180,7 +186,7 @@ const lastUpdate = await getLastCommitRelativeTime();
     }
 
     .title {
-      color: #b796ff;
+      color: #d1befb;
 
       font-size: 3.5rem;
       margin-bottom: 1rem;
@@ -341,7 +347,7 @@ const lastUpdate = await getLastCommitRelativeTime();
     }
 
     .martina-text {
-      color: #b694ff;
+      color: #d1befb;
       font-weight: bold;
     }
 
@@ -366,13 +372,6 @@ const lastUpdate = await getLastCommitRelativeTime();
     @keyframes slide-in-stupid-fucking-image {
       to {
         transform: translateX(0) scale(1.125);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
       }
     }
 

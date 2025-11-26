@@ -1,0 +1,17 @@
+name: Deploy Production
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: docker
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build app
+        run: docker compose -f /home/docker-fsn1/docker-data/mystrine/docker-compose.yml build
+
+      - name: Deploy app
+        run: docker compose -f /home/docker-fsn1/docker-data/mystrine/docker-compose.yml up -d
