@@ -8,7 +8,7 @@ import SocialIcon from "../../components/about-me/SocialIcon.astro";
 import martiCover from "../../assets/images/characters/martina/auhh.png";
 ---
 
-<Base title="MYSTRINE: about me">
+<Base title="Mystical Shrine: about me">
   <div class="container">
     <p class="version">
       v{import.meta.env.npm_package_version}
@@ -21,49 +21,25 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
         <h1 class="title">hello!</h1>
         <p class="desc">
           You can call me <span class="martina-text">Martina</span>
-          <span class="dim"
-            >[or Mystically, although that's mainly a username]</span
-          >
+          <span class="dim">[or Mystically]</span>
         </p>
         <p class="desc">
           <span style="color: rgb(91, 207, 250);">she</span>/<span
             style="color: rgb(245, 171, 185);">her</span
           >/they - <span id="age"></span>y
-          <span class="dim">[31 August]</span>
         </p>
         <p class="desc" style="font-size: 1.2rem;">
-          I can speak
-          <Language
-            src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Flag_of_the_Czech_Republic.svg"
-            alt="CZ"
-            level="fluent"
-            link="https://en.wikipedia.org/wiki/Czech_language"
-          />
-          <Language
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Slovakia.svg/640px-Flag_of_Slovakia.svg.png"
-            alt="SK"
-            level="fluent"
-            link="https://en.wikipedia.org/wiki/Slovak_language"
-          />
-          <Language
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/1280px-Flag_of_the_United_Kingdom_%283-5%29.svg.png"
-            alt="EN"
-            level="C1"
-            link="https://en.wikipedia.org/wiki/English_language"
-          />
-          <Language
-            src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg"
-            alt="ZH-CN"
-            level="HSK1"
-            link="https://en.wikipedia.org/wiki/Mandarin_Chinese"
-          />
-        </p>
-        <hr color="#212121" />
-        <p class="desc" style="font-size: 1.2rem;">
-          Coder <span class="dim">["Godot", "Kotlin", "C#"]</span>
+          I code things in <b>Kotlin</b>, <b>Dart</b>, <b>HTML/CSS/JS</b> and <b
+            >PHP</b
+          >! I mainly focus on web development and android stuff
         </p>
         <p class="desc" style="font-size: 1.2rem;">
-          Occasionally i also compose music!
+          i also compose music! <span class="dim">(although rarely)</span>
+        </p>
+
+        <p class="desc" style="font-size: 1.2rem;">
+          I can speak Czech, Slovak and English, i'm also learning Mandarin
+          Chinese!
         </p>
 
         <div class="links">
@@ -94,10 +70,10 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
             <a class="btn" href="/about-me/dni">dni</a>
           </div>
           <div class="btn-floaty">
-            <a class="btn" href="/about-me/byi">byi</a>
+            <a class="btn" href="/about-me/characters">sona</a>
           </div>
           <div class="btn-floaty">
-            <a class="btn" href="/about-me/characters">characters</a>
+            <a class="btn" href="/about-me/projects">projects</a>
           </div>
           <div class="btn-floaty">
             <a class="btn" id="toggleChangelog">changelog</a>
@@ -115,16 +91,17 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       <Button click="/grub" label="back to grub" />
     </div>
   </div>
-  <script type="module" client:load>
-    import { calcAge } from "/src/utils/age.ts";
+  <script>
+    import { calcAge } from "../../utils/age.ts";
 
-    async function init() {
+    function updateAge() {
       const age = document.getElementById("age");
       if (!age) return;
       age.textContent = calcAge("2008-08-31").toString();
     }
 
-    init();
+    document.addEventListener("DOMContentLoaded", updateAge);
+    document.addEventListener("astro:page-load", updateAge);
   </script>
   <script>
     function changelog() {
@@ -178,7 +155,7 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       align-items: center;
       padding: 2rem 5%;
       transform: translateX(-80%) scale(2);
-      animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
     .content {
@@ -186,7 +163,7 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
     }
 
     .title {
-      color: #d1befb;
+      color: #c6aaff;
 
       font-size: 3.5rem;
       margin-bottom: 1rem;
@@ -324,8 +301,8 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
         #000010 100%
       );
       transform: translateX(100%) scale(1.5);
-      animation: slide-in-stupid-fucking-image 2s cubic-bezier(0.25, 1, 0.5, 1)
-        forwards;
+      animation: slide-in-stupid-fucking-image 1.5s
+        cubic-bezier(0.25, 1, 0.5, 1) forwards;
 
       -webkit-mask-image: linear-gradient(
         to right,
@@ -343,11 +320,11 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
     }
 
     .dim {
-      opacity: 0.4;
+      opacity: 0.6;
     }
 
     .martina-text {
-      color: #d1befb;
+      color: #c6aaff;
       font-weight: bold;
     }
 

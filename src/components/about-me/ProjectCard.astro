@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  title2: string;
+  description: string;
+  image: string;
+  link?: string;
+}
+const { title, title2, description, image, link } = Astro.props;
+---
+
+<div class="project-card">
+  <a href={link} class="project-link">
+    <div class="project-image">
+      <img src={image} style="aspect-ratio: 16 / 9" alt={image} />
+    </div>
+    <div class="project-content">
+      <h3>{title}</h3>
+      <small>{title2}</small>
+      <p>{description}</p>
+    </div>
+  </a>
+</div>
+<style>
+  .project-card {
+    background: #c6aaff;
+    border-radius: 12px;
+    border: 3px solid #c6aaff;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: scale(0.95);
+  }
+
+  .project-link {
+    text-decoration: none;
+    color: black;
+    display: flex;
+    flex-direction: row;
+  }
+
+  .project-image {
+    flex: 0 0 30%;
+    background: #020202;
+    padding: 16px;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .project-content {
+    flex: 1;
+    padding: 1.5rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .project-content h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.5rem;
+    color: black;
+  }
+
+  .project-content small {
+    color: #222;
+  }
+
+  .project-content p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #111;
+  }
+</style>
