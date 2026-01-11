@@ -3,13 +3,24 @@ import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 import ProjectCard from "../../components/about-me/ProjectCard.astro";
 
+import MyPayIndia from "../../assets/images/projects/mypayindia.webp";
+import Pathlet from "../../assets/images/projects/pathlet.webp";
+
 const projects = [
   {
     title: "MyPayIndia",
     title2: "Developer",
     description: "The Future of Online Banking",
-    image: "https://mypayindia.com/siteassets/images/branding/logo.png",
+    image: MyPayIndia,
     link: "https://mypayindia.com",
+  },
+
+  {
+    title: "Pathlet",
+    title2: "Developer",
+    description: "A modern step counter written in Jetpack Compose",
+    image: Pathlet,
+    link: "https://github.com/Mystically11/pathlet",
   },
 ];
 ---

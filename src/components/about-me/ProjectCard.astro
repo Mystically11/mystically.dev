@@ -1,9 +1,10 @@
 ---
+import { Image } from "astro:assets";
 interface Props {
   title: string;
   title2: string;
   description: string;
-  image: string;
+  image: ImageMetadata;
   link?: string;
 }
 const { title, title2, description, image, link } = Astro.props;
@@ -12,8 +13,9 @@ const { title, title2, description, image, link } = Astro.props;
 <div class="project-card">
   <a href={link} class="project-link">
     <div class="project-image">
-      <img src={image} style="aspect-ratio: 16 / 9" alt={image} />
+      <Image src={image} alt={title} />
     </div>
+
     <div class="project-content">
       <h3>{title}</h3>
       <small>{title2}</small>
@@ -21,6 +23,7 @@ const { title, title2, description, image, link } = Astro.props;
     </div>
   </a>
 </div>
+
 <style>
   .project-card {
     background: #c6aaff;
@@ -38,29 +41,27 @@ const { title, title2, description, image, link } = Astro.props;
     text-decoration: none;
     color: black;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
   }
 
   .project-image {
-    flex: 0 0 30%;
+    width: 100%;
+    height: 250px;
     background: #020202;
-    padding: 16px;
+    border-radius: 12px;
+    box-sizing: border-box;
   }
 
   .project-image img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    display: block;
   }
 
   .project-content {
-    flex: 1;
     padding: 1.5rem;
     text-align: left;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
   }
 
   .project-content h3 {
@@ -70,6 +71,8 @@ const { title, title2, description, image, link } = Astro.props;
   }
 
   .project-content small {
+    display: block; /* Ensures title2 sits on its own line */
+    margin-bottom: 0.5rem;
     color: #222;
   }
 
