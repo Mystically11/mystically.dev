@@ -1,6 +1,10 @@
 ---
 import { ClientRouter } from "astro:transitions";
-const { title, lcpImageSrc } = Astro.props;
+const {
+  title,
+  lcpImageSrc,
+  description = "Hello! You can call me Martina (or Mystically). I'm a developer coding in Kotlin, Dart, HTML/CSS/JS and PHP.",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -19,12 +23,15 @@ const { title, lcpImageSrc } = Astro.props;
         />
       )
     }
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,100,1..1000,100,100&display=swap"
+      rel="preload"
+      href="/fonts/googlesansflex.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
+
+    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
@@ -45,6 +52,13 @@ const { title, lcpImageSrc } = Astro.props;
 </html>
 
 <style>
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url("/fonts/googlesansflex.woff2") format("woff2");
+    font-display: block;
+    font-weight: 1 1000;
+    font-style: normal;
+  }
   html,
   body {
     margin: 0;
