@@ -2,35 +2,63 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="MYSTRINE: intersection">
-  <div class="grub-text">
-    <h1 style="text-align: center; font-weight: 100;">GRUB version 2.07</h1>
-  </div>
-  <div class="bootloader">
-    <ul>
-      <li class="active" grab-url="/about-me">About Me (/dev/nvme0n1p1)</li>
-      <li grab-url="https://www.youtube.com/watch?v=GKfr5S5Q3OY">
-        Memory test (memtest86+)
-      </li>
-      <li grab-url="https://www.youtube.com/watch?v=3z7aiZa1qO4">
-        Memory test (memtest86+, serial console 115200)
-      </li>
-      <br /><br /><br /><br /><br /><br /><br /><br />
-    </ul>
-  </div>
-  <div class="help-me-text">
-    <p>Use the ↑ and ↓ keys to select which entry is highlighted.</p>
-    <p>
-      Press enter to access the selected entry, 'e' to edit the commands before
-      booting or 'c' for a command-line.
-    </p>
-  </div>
-  <div class="mobile-controls">
-    <br />
-    <button em-key="ArrowDown" em-code="ArrowDown"> ↓ </button>
-    <button em-key="Enter" em-code="Enter">Enter</button>
-    <button em-key="ArrowUp" em-code="ArrowUp"> ↑ </button>
-  </div>
+<Base title="grub intersection">
+  <main>
+    <div class="grub-text">
+      <h1>GRUB version 2.07</h1>
+    </div>
+    <div class="bootloader" aria-live="polite" aria-atomic="true">
+      <ul role="listbox" aria-label="Boot options">
+        <li class="active" aria-selected="true" data-grab-url="/about-me">
+          mystically.dev {import.meta.env.npm_package_version} (on /dev/nvme0n1p1)
+        </li>
+        <li aria-selected="false" data-grab-url="https://mypayindia.com">
+          MyPayIndia (on https://mypayindia.com)
+        </li>
+        <li
+          aria-selected="false"
+          data-grab-url="https://www.youtube.com/watch?v=GKfr5S5Q3OY"
+        >
+          Memory test (memtest86+)
+        </li>
+        <li
+          aria-selected="false"
+          data-grab-url="https://www.youtube.com/watch?v=3z7aiZa1qO4"
+        >
+          Memory test (memtest86+, serial console 115200)
+        </li>
+      </ul>
+    </div>
+    <div class="help-me-text">
+      <p>Use the ↑ and ↓ keys to select which entry is highlighted.</p>
+      <p>
+        Press enter to access the selected entry, 'e' to edit the commands
+        before booting or 'c' for a command-line.
+      </p>
+    </div>
+    <div class="mobile-controls">
+      <br />
+      <button
+        aria-label="Move selection down"
+        data-em-key="ArrowDown"
+        data-em-code="ArrowDown"
+      >
+        ↓
+      </button>
+      <button
+        aria-label="Confirm selection"
+        data-em-key="Enter"
+        data-em-code="Enter">Enter</button
+      >
+      <button
+        aria-label="Move selection down"
+        data-em-key="ArrowUp"
+        data-em-code="ArrowUp"
+      >
+        ↑
+      </button>
+    </div>
+  </main>
   <script>
     let currentIndex = 0;
     const options = document.querySelectorAll(".bootloader ul li");
@@ -48,11 +76,13 @@ import Base from "../layouts/Base.astro";
     }
 
     document
-      .querySelectorAll(".mobile-controls button[em-key]")
+      .querySelectorAll<HTMLButtonElement>(
+        ".mobile-controls button[data-em-key]",
+      )
       .forEach((button) => {
         button.addEventListener("click", function () {
-          const key = button.getAttribute("em-key");
-          const code = button.getAttribute("em-code");
+          const key = button.getAttribute("data-em-key") ?? undefined;
+          const code = button.getAttribute("data-em-code") ?? undefined;
           const event = new KeyboardEvent("keydown", {
             bubbles: true,
             cancelable: true,
@@ -73,7 +103,7 @@ import Base from "../layouts/Base.astro";
       switch (event.key) {
         case "Enter":
           const selectedOption = options[currentIndex];
-          const url = selectedOption.getAttribute("grab-url");
+          const url = selectedOption.getAttribute("data-grab-url");
 
           if (url) {
             selectEntry(url);
@@ -106,7 +136,6 @@ import Base from "../layouts/Base.astro";
         document.body,
         NodeFilter.SHOW_TEXT,
         null,
-        false
       );
 
       let node;
@@ -120,10 +149,8 @@ import Base from "../layouts/Base.astro";
       });
     }
 
-    function selectEntry(url) {
-      //   setTimeout(() => {
+    function selectEntry(url: string) {
       window.location.href = url;
-      //   }, 500);
     }
   </script>
   <style>
@@ -133,18 +160,19 @@ import Base from "../layouts/Base.astro";
     }
 
     body {
+      margin: 0;
+      background-color: black;
+      font-family: VGA DOS !important;
+      overflow: hidden;
+    }
+
+    main {
       margin-top: 100px;
       height: 100vh;
-
       color: #ccc;
-      background-color: black;
-
       display: flex;
       align-items: center;
       flex-direction: column;
-      overflow: hidden;
-
-      font-family: VGA DOS !important;
     }
 
     .bootloader {
@@ -162,6 +190,7 @@ import Base from "../layouts/Base.astro";
     .bootloader ul {
       list-style: none;
       padding: 0;
+      padding-bottom: 8rem;
       margin: 0;
     }
 
@@ -180,6 +209,11 @@ import Base from "../layouts/Base.astro";
       content: "> ";
       color: black;
       font-weight: bold;
+    }
+
+    .grub-text h1 {
+      text-align: center;
+      font-weight: 100;
     }
 
     .help-me-text {

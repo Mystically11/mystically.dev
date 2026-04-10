@@ -2,31 +2,33 @@
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 import Changelog from "../../components/about-me/Changelog.astro";
-import Language from "../../components/about-me/Language.astro";
 import SocialIcon from "../../components/about-me/SocialIcon.astro";
 
-import martiCover from "../../assets/images/characters/martina/auhh.png";
+import martiCover from "../../assets/images/characters/martina/martina7.webp";
 ---
 
-<Base title="Mystical Shrine: about me">
+<Base title="about me" lcpImageSrc={martiCover.src}>
   <div class="container">
     <p class="version">
       v{import.meta.env.npm_package_version}
     </p>
     <main
+      id="main-content"
       class="left-section"
       style={{ "--marti-cover": `url(${martiCover.src})` }}
     >
-      <div class="content">
+      <div class="content" role="region" aria-label="About me">
         <h1 class="title">hello!</h1>
         <p class="desc">
           You can call me <span class="martina-text">Martina</span>
           <span class="dim">[or Mystically]</span>
         </p>
         <p class="desc">
-          <span style="color: rgb(91, 207, 250);">she</span>/<span
-            style="color: rgb(245, 171, 185);">her</span
-          >/they - <span id="age"></span>y
+          <span style="color: rgb(91, 207, 250);" aria-label="she pronoun"
+            >she</span
+          >/<span style="color: rgb(245, 171, 185);" aria-label="her pronoun"
+            >her</span
+          >/they - <span id="age" aria-label="age"></span>y
         </p>
         <p class="desc" style="font-size: 1.2rem;">
           I code things in <b>Kotlin</b>, <b>Dart</b>, <b>HTML/CSS/JS</b> and <b
@@ -47,25 +49,29 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
             link="https://youtube.com/Mystically"
             platform="youtube"
             hoverDirection="left"
+            label="Open my YouTube channel"
           />
           <SocialIcon
             link="https://github.com/Mystically11"
             platform="github"
             hoverDirection="right"
+            label="Open my GitHub profile"
           />
           <SocialIcon
             link="https://mystically.bsky.social"
             platform="bluesky"
             hoverDirection="left"
+            label="Open my Bluesky profile"
           />
           <SocialIcon
             link="https://x.com/Mystically25"
             platform="twitter"
             hoverDirection="right"
+            label="Open my Twitter/X profile"
           />
         </div>
 
-        <div class="buttons">
+        <div class="buttons" aria-label="Navigation buttons">
           <div class="btn-floaty">
             <a class="btn" href="/about-me/dni">dni</a>
           </div>
@@ -76,7 +82,12 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
             <a class="btn" href="/about-me/projects">projects</a>
           </div>
           <div class="btn-floaty">
-            <a class="btn" id="toggleChangelog">changelog</a>
+            <button
+              class="btn"
+              id="toggleChangelog"
+              aria-expanded="false"
+              aria-controls="changelog-section">changelog</button
+            >
           </div>
         </div>
       </div>
@@ -102,27 +113,45 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
 
     document.addEventListener("DOMContentLoaded", updateAge);
     document.addEventListener("astro:page-load", updateAge);
-  </script>
-  <script>
+
+    const leftSection = document.querySelector<HTMLElement>(".left-section");
+    leftSection?.addEventListener(
+      "animationend",
+      (e) => {
+        const target = e.target as HTMLElement;
+        if (target) target.style.willChange = "auto";
+      },
+      { once: true },
+    );
+
     function changelog() {
-      const changelog = document.querySelector(".changelog");
-      const button = document.querySelector("a#toggleChangelog");
+      const changelog = document.querySelector<HTMLElement>(".changelog");
+      const button = document.querySelector<HTMLButtonElement>(
+        "button#toggleChangelog",
+      );
+
+      if (!changelog || !button) return;
 
       button.onclick = () => {
-        if (getComputedStyle(changelog).display !== "none") {
-          changelog.style.opacity = 0;
+        const isVisible = getComputedStyle(changelog).display !== "none";
+        button.setAttribute("aria-expanded", String(!isVisible));
+        if (isVisible) {
+          changelog.style.opacity = "0";
           changelog.addEventListener(
             "transitionend",
             () => {
               changelog.style.display = "none";
             },
-            { once: true }
+            { once: true },
           );
         } else {
           changelog.style.display = "flex";
-          changelog.style.opacity = 0;
-          changelog.offsetHeight;
-          changelog.style.opacity = 1;
+          changelog.style.opacity = "0";
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              changelog.style.opacity = "1";
+            });
+          });
         }
       };
     }
@@ -156,6 +185,7 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       padding: 2rem 5%;
       transform: translateX(-80%) scale(2);
       animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      will-change: transform;
     }
 
     .content {
@@ -196,7 +226,7 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
       animation-delay: 2s;
       opacity: 0.2;
-      transition: opacity 0.5s;
+      transition: opacity 0.3s;
     }
 
     .back-to-grub:hover {
@@ -290,6 +320,7 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       top: 0;
       width: 50%;
       height: 100%;
+      will-change: transform;
       background-image: var(--marti-cover);
       background-size: cover;
       background-repeat: no-repeat;
@@ -352,6 +383,17 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .btn-floaty,
+      .left-section,
+      .right-section,
+      .back-to-grub {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+
     @media (max-width: 768px) {
       hr {
         margin-top: 12px;
@@ -363,7 +405,6 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
       }
 
       .left-section {
-        background-color: rgba(0, 0, 16, 0.6);
         padding: 2rem;
         justify-content: center;
         align-items: center;
@@ -384,7 +425,7 @@ import martiCover from "../../assets/images/characters/martina/auhh.png";
         background-position: center;
         background-repeat: no-repeat;
         background-position-x: -300px;
-        filter: blur(2px);
+        filter: blur(3px) brightness(0.5);
         transform: scale(1.08);
       }
       .links,

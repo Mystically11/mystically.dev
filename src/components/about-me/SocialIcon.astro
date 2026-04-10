@@ -3,8 +3,9 @@ interface Props {
   link: string;
   platform: string;
   hoverDirection: string;
+  label: string;
 }
-const { link, platform, hoverDirection } = Astro.props;
+const { link, platform, hoverDirection, label } = Astro.props;
 
 const icons: Record<Props["platform"], string> = {
   youtube:
@@ -19,13 +20,14 @@ const icons: Record<Props["platform"], string> = {
 const icon = icons[platform];
 ---
 
-<a href={link} target="_blank" rel="noopener noreferrer">
+<a href={link} target="_blank" rel="noopener noreferrer" aria-label={label}>
   <svg
     class={`link link-${hoverDirection}`}
     xmlns="http://www.w3.org/2000/svg"
     width="40px"
     height="40px"
     viewBox="0 0 24 24"
+    aria-hidden="true"
   >
     <path fill="currentColor" d={icon}></path>
   </svg>

@@ -21,7 +21,12 @@ if (creditLabel && !creditLabel.startsWith("@")) {
 ---
 
 <div class="picture-container">
-  <a href={link}>
+  <a
+    href={link}
+    target="_blank"
+    aria-label="View this illustration on Toyhouse (opens in new tab)"
+    rel="noopener noreferrer"
+  >
     <Image src={image} alt={alt} />
     <p class="credit">
       <a href={credit}>{creditLabel}</a>
@@ -33,7 +38,7 @@ if (creditLabel && !creditLabel.startsWith("@")) {
     position: relative;
     margin-bottom: 10px;
     break-inside: avoid;
-    transition: all 0.5s ease;
+    transition: all 0.3s ease;
   }
 
   .picture-container:hover {

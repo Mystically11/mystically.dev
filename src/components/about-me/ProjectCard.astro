@@ -2,17 +2,24 @@
 import { Image } from "astro:assets";
 interface Props {
   title: string;
-  title2: string;
+  title2?: string;
   description: string;
   image: ImageMetadata;
   link?: string;
 }
 const { title, title2, description, image, link } = Astro.props;
+const bgImageUrl = `url(${image.src})`;
 ---
 
 <div class="project-card">
-  <a href={link} class="project-link">
-    <div class="project-image">
+  <a
+    href={link}
+    class="project-link"
+    target="_blank"
+    aria-label={`Open ${title} website (opens in new tab)`}
+    rel="noopener noreferrer"
+  >
+    <div class="project-image" style={`--bg-image: ${bgImageUrl};`}>
       <Image src={image} alt={title} />
     </div>
 
@@ -47,16 +54,31 @@ const { title, title2, description, image, link } = Astro.props;
   .project-image {
     width: 100%;
     height: 250px;
-    background: #020202;
-    border-radius: 12px;
-    box-sizing: border-box;
+    background-color: #000;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-image::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(15px) brightness(0.7);
+    z-index: 0;
   }
 
   .project-image img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
   }
 
   .project-content {

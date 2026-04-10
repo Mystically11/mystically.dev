@@ -4,38 +4,53 @@ import Button from "../../components/about-me/Button.astro";
 import ProjectCard from "../../components/about-me/ProjectCard.astro";
 
 import MyPayIndia from "../../assets/images/projects/mypayindia.webp";
+import MyPayIndiaAndroid from "../../assets/images/projects/mypayindia_android.webp";
 import Pathlet from "../../assets/images/projects/pathlet.webp";
 
 const projects = [
   {
     title: "MyPayIndia",
-    title2: "Developer",
+    title2: "CEO & Lead Developer",
     description: "The Future of Online Banking",
     image: MyPayIndia,
     link: "https://mypayindia.com",
   },
 
   {
+    title: "MyPayIndia Android",
+    title2: "I made it myself",
+    description: "Android app for MyPayIndia",
+    image: MyPayIndiaAndroid,
+    link: "https://mypayindia.com/app/android",
+  },
+
+  {
     title: "Pathlet",
-    title2: "Developer",
-    description: "A modern step counter written in Jetpack Compose",
+    title2: "I made it myself",
+    description: "Step counter written in Jetpack Compose",
     image: Pathlet,
     link: "https://github.com/Mystically11/pathlet",
   },
 ];
 ---
 
-<Base title="Mystical Shrine: projects">
-  <div class="section-wrapper">
+<Base title="about-me/projects">
+  <main class="section-wrapper">
     <div class="text-section">
-      <h1 style="color: #c6aaff;">Projects</h1>
+      <h1>Projects</h1>
       <p>Here's everything i'm working on/have worked on</p>
       <Button click="/about-me" label="return" />
     </div>
-    <div class="projects-grid">
-      {projects.map((project) => <ProjectCard {...project} />)}
-    </div>
-  </div>
+    <ul class="projects-grid" role="list" aria-label="Projects list">
+      {
+        projects.map((project) => (
+          <li>
+            <ProjectCard {...project} />
+          </li>
+        ))
+      }
+    </ul>
+  </main>
 
   <style>
     body {
@@ -62,6 +77,7 @@ const projects = [
     }
 
     .text-section h1 {
+      color: #c6aaff;
       font-size: 3.5rem;
       margin-bottom: 1rem;
     }
@@ -72,13 +88,15 @@ const projects = [
     }
 
     .projects-grid {
-      flex: 1;
+      flex: 2;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 2rem;
       padding: 2rem 5% 2rem 2rem;
       transform: translateX(100%);
       animation: slide-in 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      list-style: none;
+      margin: 0;
     }
 
     @keyframes slide-in {
@@ -87,8 +105,15 @@ const projects = [
       }
     }
 
-    /* Mobile: stack vertically, one per row */
-    @media (max-width: 768px) {
+    @media (prefers-reduced-motion: reduce) {
+      .text-section,
+      .projects-grid {
+        animation: none;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 1200px) {
       body {
         overflow-y: auto;
       }
@@ -103,8 +128,6 @@ const projects = [
         width: 100%;
         text-align: center;
         padding: 2rem;
-        transform: none;
-        animation: none;
       }
 
       .text-section h1 {
@@ -117,8 +140,6 @@ const projects = [
         grid-template-columns: 1fr;
         padding: 1rem;
         gap: 1.5rem;
-        transform: none;
-        animation: none;
       }
     }
   </style>

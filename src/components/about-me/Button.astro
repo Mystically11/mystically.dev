@@ -9,7 +9,17 @@ interface Props {
 const { click, label, color = "white", id } = Astro.props;
 ---
 
-<a class="btn" id={id} href={click}>{label}</a>
+{
+  click ? (
+    <a class="btn" id={id} href={click} rel="noopener noreferrer">
+      {label}
+    </a>
+  ) : (
+    <button class="btn" id={id} type="button">
+      {label}
+    </button>
+  )
+}
 
 <style define:vars={{ color }}>
   .btn {
@@ -24,7 +34,7 @@ const { click, label, color = "white", id } = Astro.props;
     padding: 12px 24px;
     margin: 5px 5px 5px 5px;
     text-align: left;
-    transition: all 0.5s ease;
+    transition: all 0.3s ease;
     width: fit-content;
     text-decoration: none;
     display: inline-block;

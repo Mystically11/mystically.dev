@@ -1,65 +1,80 @@
 ---
-import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
 
-import trends from '/src/assets/boot/trends.png';
-import roid from '/src/assets/boot/roid.gif';
+import trends from "/src/assets/boot/trends.png";
+import roid from "/src/assets/boot/roid.gif";
 
 const intelligence = Math.floor(Math.random() * 101);
 const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
 ---
 
-<Base title="load">
-  <div class="mobile-set">
+<Base title="loading... please wait">
+  <main>
+    <div class="mobile-set">
       <p>
-          powered by<br>
-          <span style="font-weight: bold;">Andy Roid</span><br>
+        powered by<br />
+        <span style="font-weight: bold;">Andy Roid</span><br />
       </p>
-      <Image id="roid" src={roid} alt="roid" width={300} height={300} />
+      <Image
+        id="roid"
+        src={roid}
+        alt="Andy Roid mascot animated logo"
+        width={300}
+        height={300}
+      />
       <noscript>
-          <h2 style="color: yellow;">
-              please enable JavaScript for this site to work
-          </h2>
+        <h2 class="noscript-warning">
+          please enable JavaScript for this site to work
+        </h2>
       </noscript>
-  </div>
+    </div>
 
-  <div class="desktop-set">
-    <div class="megatrends">
-      <Image src={trends} alt="Trends image" width={667} />
+    <div class="desktop-set">
+      <div class="megatrends">
+        <Image src={trends} alt="Trends image" width={667} />
+      </div>
+      <div class="text">
+        <p>optimized_bootloader2</p>
+        <p>Generic Motherboard 6000 rev. 0</p>
+        <p>
+          CPU:Non-Generic functioning(?) Frontal Lobe, Immediate intelligence {
+            intelligence
+          }
+        </p>
+        <p>Speed:1 per sometimes</p><br />
+        <p>Total Memory:\0</p><br />
+        <p>Peripherals: {muscles} muscles</p><br /><br />
+        <p>Press &lt;NULL&gt; to run setup</p>
+        <noscript>
+          <p class="noscript-error">E0x01: JavaScript is not enabled.</p>
+        </noscript>
+        <p id="ok-text" aria-live="polite"></p>
+      </div>
     </div>
-    <div class="text">
-      <p>optimized_bootloader2</p>
-      <p>Generic Motherboard 6000 rev. 0</p>
-      <p>CPU:Non-Generic functioning(?) Frontal Lobe, Immediate intelligence {intelligence}</p>
-      <p>Speed:1 per sometimes</p><br />
-      <p>Total Memory:\0</p><br />
-      <p>Peripherals: {muscles} muscles</p><br /><br />
-      <p>Press &lt;NULL&gt; to run setup</p>
-      <noscript>
-        <p style="color: red;">E0x01: JavaScript is not enabled.</p>
-      </noscript>
-      <p id="ok-text"></p>
-    </div>
-  </div>
+  </main>
 
   <style>
     @font-face {
       font-family: VGA DOS;
-      src: url('/fonts/VGA.ttf') format('truetype');
+      src: url("/fonts/VGA.ttf") format("truetype");
     }
 
     @font-face {
       font-family: Figtree;
-      src: url('/fonts/figtree.ttf') format('truetype');
+      src: url("/fonts/figtree.ttf") format("truetype");
     }
 
     body {
       height: 100vh;
       background: black;
       color: white;
+      overflow: hidden;
+    }
+
+    main {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
     }
 
     .mobile-set p {
@@ -96,16 +111,31 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
       margin-left: 30px;
     }
 
+    .noscript-warning {
+      color: yellow;
+    }
+
+    .noscript-error {
+      color: red;
+    }
+
     @media (max-width: 768px) {
-      .mobile-set { display: block; }
-      .desktop-set { display: none; }
+      .mobile-set {
+        display: block;
+      }
+      .desktop-set {
+        display: none;
+      }
     }
 
     @media (min-width: 769px) {
-      .desktop-set { display: block; }
-      .mobile-set { display: none; }
+      .desktop-set {
+        display: block;
+      }
+      .mobile-set {
+        display: none;
+      }
     }
-
   </style>
 
   <script is:inline>
@@ -114,7 +144,7 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
     }, 1500);
 
     setTimeout(() => {
-        window.location.href = "grub";
+      window.location.href = "grub";
     }, 2000);
   </script>
 </Base>

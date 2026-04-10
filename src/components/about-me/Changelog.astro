@@ -2,60 +2,115 @@
 import Button from "../../components/about-me/Button.astro";
 ---
 
-<div class="changelog">
-  <h1>Changelog!</h1>
+<div
+  class="changelog"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="changelog-title"
+>
+  <h1 id="changelog-title" tabindex="-1">Changelog!</h1>
   <div class="close-changelog">
     <Button id="closeChangelog" label="close" />
   </div>
   <div class="changelog-content">
     <div class="changelog-container changelog-current">
-      <h3>3.1 <span style="opacity: 0.3;">[01/01/26]</span></h3>
-      <li>added projects page</li>
-      <li>updated some information</li>
-      <li>other small improvements</li>
+      <h3>
+        3.3 <time datetime="2026-04-10" class="changelog-date">[10/04/26]</time>
+      </h3>
+      <ul>
+        <li>optimized everything possible</li>
+        <li>improved accessibility and responsive design</li>
+        <li>new Martina drawing! Thank you Chiru</li>
+        <li>
+          upgraded to Astro v6 (Very useful informationm I know. All need to
+          thank me.)
+        </li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>3.0 <span style="opacity: 0.3;">[03/10/25]</span></h3>
-      <li>moved to Astro</li>
-      <li>rewrote most of the site</li>
+      <h3>
+        3.1 <time datetime="2026-01-01" class="changelog-date">[01/01/26]</time>
+      </h3>
+      <ul>
+        <li>added projects page</li>
+        <li>updated some information</li>
+        <li>other small improvements</li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>2.0.5 <span style="opacity: 0.3;">[02/09/25]</span></h3>
-      <li>add Somewhat actually functioning preloading of images</li>
-      <li>small fixes</li>
+      <h3>
+        3.0 <time datetime="2025-10-03" class="changelog-date">[03/10/25]</time>
+      </h3>
+      <ul>
+        <li>moved to Astro</li>
+        <li>rewrote most of the site</li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>2.0.3 <span style="opacity: 0.3;">[29/06/25]</span></h3>
+      <h3>
+        2.0.5 <time datetime="2025-09-02" class="changelog-date"
+          >[02/09/25]</time
+        >
+      </h3>
+      <ul>
+        <li>add Somewhat actually functioning preloading of images</li>
+        <li>small fixes</li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>2.0 <span style="opacity: 0.3;">[21/04/25]</span></h3>
-      <li>new ui yay!</li>
-      <li style="font-family: Eater; font-size: 10px; color: red;">
-        Removed Herobrine
-      </li>
+      <h3>
+        2.0.3 <time datetime="2025-06-29" class="changelog-date"
+          >[29/06/25]</time
+        >
+      </h3>
     </div>
     <div class="changelog-container">
-      <h3>1.2 <span style="opacity: 0.3;">[19/12/24]</span></h3>
-      <li>added changelog filtering</li>
-      <li>actually fixed the bad code (coding increased to 0)</li>
-      <li>small tweaks everywhere</li>
+      <h3>
+        2.0 <time datetime="2025-04-21" class="changelog-date">[21/04/25]</time>
+      </h3>
+      <ul>
+        <li>new ui yay!</li>
+        <li class="removed-herobrine">Removed Herobrine</li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>1.1.1 <span style="opacity: 0.3;">[18/12/24]</span></h3>
-      <li>"fixed" the horrible old code</li>
-      <li>fixed grid placements</li>
-      <li>updated social media embed</li>
+      <h3>
+        1.2 <time datetime="2024-12-19" class="changelog-date">[19/12/24]</time>
+      </h3>
+      <ul>
+        <li>added changelog filtering</li>
+        <li>actually fixed the bad code (coding increased to 0)</li>
+        <li>small tweaks everywhere</li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>1.1 <span style="opacity: 0.3;">[06/12/24]</span></h3>
-      <li>added starry backdrop</li>
-      <li>added light mode [click the moon]</li>
-      <li>revamped everything</li>
-      <li>fixed mobile layout</li>
-      <li>added the changelog (the one you're reading now)</li>
+      <h3>
+        1.1.1 <time datetime="2024-12-18" class="changelog-date"
+          >[18/12/24]</time
+        >
+      </h3>
+      <ul>
+        <li>"fixed" the horrible old code</li>
+        <li>fixed grid placements</li>
+        <li>updated social media embed</li>
+      </ul>
     </div>
     <div class="changelog-container">
-      <h3>1.0 <span style="opacity: 0.3;">[07/06/24]</span></h3>
+      <h3>
+        1.1 <time datetime="2024-12-06" class="changelog-date">[06/12/24]</time>
+      </h3>
+      <ul>
+        <li>added starry backdrop</li>
+        <li>added light mode [click the moon]</li>
+        <li>revamped everything</li>
+        <li>fixed mobile layout</li>
+        <li>added the changelog (the one you're reading now)</li>
+      </ul>
+    </div>
+    <div class="changelog-container">
+      <h3>
+        1.0 <time datetime="2024-06-07" class="changelog-date">[07/06/24]</time>
+      </h3>
     </div>
   </div>
 </div>
@@ -118,14 +173,25 @@ import Button from "../../components/about-me/Button.astro";
     padding: 8px;
   }
 
-  .changelog-container li {
-    list-style-type: none;
+  .changelog-container ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .changelog-date {
+    opacity: 0.6;
   }
 
   .close-changelog {
     position: absolute;
     top: 25px;
     right: 2.5vw;
+  }
+  .removed-herobrine {
+    font-family: Eater, sans-serif;
+    font-size: 10px;
+    color: red;
   }
 
   .changelog-current {
@@ -146,17 +212,24 @@ import Button from "../../components/about-me/Button.astro";
 
 <script>
   function closeChangelog() {
-    const changelog = document.querySelector(".changelog");
+    const changelog = document.querySelector<HTMLElement>(".changelog");
     const button = document.getElementById("closeChangelog");
+    if (!changelog || !button) return;
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && changelog.style.display !== "none") {
+        button.click();
+      }
+    });
 
     button.onclick = () => {
-      changelog.style.opacity = 0;
+      changelog.style.opacity = "0";
       changelog.addEventListener(
         "transitionend",
         () => {
           changelog.style.display = "none";
         },
-        { once: true }
+        { once: true },
       );
     };
   }

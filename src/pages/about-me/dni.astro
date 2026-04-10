@@ -3,56 +3,62 @@ import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 ---
 
-<Base title="Mystical Shrine: about me/dni">
-  <div>
-    <noscript
-      ><h2 style="color: salmon; text-align: center;">
-        Looks like you have JavaScript disabled 💔 Please enable it if you want
-        the site to work.
-      </h2></noscript
-    >
-  </div>
-  <div class="dni-header">
-    <h1>DO NOT INTERACT LIST</h1>
+<Base title="about me/dni">
+  <main>
+    <div>
+      <noscript>
+        <h2 style="color: salmon; text-align: center;">
+          JavaScript is disabled. Please enable it for the site to work.
+        </h2>
+      </noscript>
+    </div>
+    <div class="dni-header">
+      <h1>DO NOT INTERACT LIST</h1>
 
-    <p>
-      Do not interact with me if any of the following things listed apply to
-      you:
-    </p>
-  </div>
-  <div class="dni-list">
-    <li>
-      Basic do not interact criteria <span
-        >(<a id="dummy" target="_blank" href="https://dni-criteria.carrd.co/"
-          >what's that?</a
-        >)</span
-      >
-    </li>
-    <li>
-      You're much <b>older</b> than me, i have never heard of you in my life and we
-      have no common ground
-    </li>
-    <li>
-      You like to frequently start <b>arguments</b> with people and/or spread
-      <b>misinformation</b> for "fun"
-    </li>
-    <li>
-      I've <b>blocked you</b> before and i've made it clear that i want <b
-        >nothing</b
-      > to do with you
-    </li>
-    <li>
-      You're involved in any sort of <b>fetish</b> or <b>illegal activities</b>
-    </li>
-  </div>
-  <Button click="/about-me" label="return" />
+      <p>
+        Do not interact with me if any of the following things listed apply to
+        you:
+      </p>
+    </div>
+    <ul class="dni-list" role="list">
+      <li>
+        Basic do not interact criteria <span
+          >(<a
+            id="dni-criteria-link"
+            rel="noopener noreferrer"
+            target="_blank"
+            aria-label="What are basic DNI criteria? (opens in new tab)"
+            href="https://dni-criteria.carrd.co/">what's that?</a
+          >)</span
+        >
+      </li>
+      <li>
+        You're much <b>older</b> than me, i have never heard of you in my life and
+        we have no common ground
+      </li>
+      <li>
+        You like to frequently start <b>arguments</b> with people and/or spread
+        <b>misinformation</b> for "fun"
+      </li>
+      <li>
+        I've <b>blocked you</b> before and i've made it clear that i want <b
+          >nothing</b
+        > to do with you
+      </li>
+      <li>
+        You're involved in any sort of <b>fetish</b> or <b>illegal activities</b
+        >
+      </li>
+    </ul>
+    <Button click="/about-me" label="return" />
+  </main>
 
   <style>
     html,
     body {
       overflow: hidden;
     }
-    body {
+    main {
       display: flex;
       align-items: center;
       flex-direction: column;
@@ -96,7 +102,7 @@ import Button from "../../components/about-me/Button.astro";
       margin-bottom: 20px;
     }
 
-    #dummy {
+    #dni-criteria-link {
       color: black;
       background-color: white;
       border: 2px transparent solid;
@@ -106,7 +112,7 @@ import Button from "../../components/about-me/Button.astro";
       transition: all 0.3s ease;
     }
 
-    #dummy:hover {
+    #dni-criteria-link:hover {
       color: white;
       background-color: black;
       border: 2px white solid;

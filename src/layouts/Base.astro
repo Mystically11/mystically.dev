@@ -1,6 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
-const { title } = Astro.props;
+const { title, lcpImageSrc } = Astro.props;
 ---
 
 <!doctype html>
@@ -9,6 +9,22 @@ const { title } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    {
+      lcpImageSrc && (
+        <link
+          rel="preload"
+          as="image"
+          href={lcpImageSrc}
+          fetchpriority="high"
+        />
+      )
+    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,100,1..1000,100,100&display=swap"
+    />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
@@ -29,11 +45,6 @@ const { title } = Astro.props;
 </html>
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,100,1..1000,100,100&display=swap");
-  /* @font-face {
-    font-family: Funnel Display;
-    src: url("/fonts/funnel_display.ttf") format("truetype");
-  } */
   html,
   body {
     margin: 0;

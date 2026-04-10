@@ -1,0 +1,120 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/about-me/Button.astro";
+---
+
+<Base title="Mystical Shrine: about me/byi">
+  <div>
+    <noscript
+      ><h2 style="color: black; text-align: center;">
+        Looks like you have JavaScript disabled 💔 Please enable it if you want
+        the site to work.
+      </h2></noscript
+    >
+  </div>
+  <div class="byi-header">
+    <h1 style="color: black;">Just so you're not surprised</h1>
+  </div>
+  <div class="byi-list">
+    <li>
+      I can't notice social cues well. Don't say random things with hints to the
+      actual meaning, i don't have to get the hints. Get straight to your point
+    </li>
+    <li>
+      English is not my first language. i can speak and understand english well,
+      but i usually don't know the meanings of obscure or rarely used words.
+    </li>
+    <li>
+      If i don't know you or i barely know who you are, please don't vent to me
+      or ask advice from me. i don't know how to help you.
+    </li>
+    <li>
+      If you're the type of person that jokes around using insults, unless we're
+      very close and know each others' boundaries, don't make those.
+    </li>
+  </div>
+  <Button click="/about-me" label="return" />
+
+  <style>
+    html,
+    body {
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      width: 100%;
+      height: 100vh;
+      background: #f1a661;
+    }
+
+    .byi-list {
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 40px;
+      width: 100%;
+      background: #e38b29;
+      color: #fdeedc;
+      transition: all 0.3s ease;
+    }
+
+    .byi-list li {
+      background-color: #9b5f1c;
+      border-radius: 5px;
+      padding: 12px 10px;
+      margin-bottom: 5px;
+      text-align: center;
+      list-style: none;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      width: 60vw;
+    }
+
+    .byi-header {
+      text-align: center;
+      color: white;
+      transition: all 0.3s ease;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    #dummy {
+      color: black;
+      background-color: white;
+      border: 2px transparent solid;
+      border-radius: 20px;
+      padding: 0px 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    #dummy:hover {
+      color: white;
+      background-color: black;
+      border: 2px white solid;
+      border-radius: 20px;
+      padding: 0px 8px;
+      text-decoration: none;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 768px) {
+      html,
+      body {
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .byi-list li {
+        width: 90%;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</Base>
