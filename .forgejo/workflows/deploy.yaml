@@ -1,0 +1,17 @@
+name: Deploy Website
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: aspen
+    steps:
+      - name: Checkout code
+        uses: https://code.forgejo.org/actions/checkout@v4
+
+      - name: Build website
+        run: docker compose -f /opt/docker/mystically.dev/docker-compose.yml build
+
+      - name: Deploy website
+        run: docker compose -f /opt/docker/mystically.dev/docker-compose.yml up -d
