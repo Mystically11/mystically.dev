@@ -8,6 +8,13 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
 ---
 
 <Base title="about me" lcpImageSrc={martiCover.src}>
+  <noscript>
+    <p>
+      Page not loading right? <a href="basic/about-me"
+        >Click here for the basic version</a
+      >
+    </p>
+  </noscript>
   <div class="container">
     <p class="version">
       v{import.meta.env.npm_package_version}
@@ -31,9 +38,8 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
           >/they - <span id="age" aria-label="age"></span>y
         </p>
         <p class="desc" style="font-size: 1.2rem;">
-          I code things in <b>Kotlin</b>, <b>Dart</b>, <b>HTML/CSS/JS</b> and <b
-            >PHP</b
-          >! I mainly focus on web development and android stuff
+          I code in <b>Kotlin</b>, <b>Dart</b>, <b>HTML/CSS/JS</b>, <b>PHP</b> and
+          <b>C++</b>! My main focus is on web development and native apps
         </p>
         <p class="desc" style="font-size: 1.2rem;">
           i also compose music! <span class="dim">(although rarely)</span>
@@ -73,13 +79,13 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
 
         <div class="buttons" aria-label="Navigation buttons">
           <div class="btn-floaty">
-            <a class="btn" href="/about-me/dni">dni</a>
+            <a class="btn" href="/about-me/dni" tabindex="0">dni</a>
           </div>
           <div class="btn-floaty">
-            <a class="btn" href="/about-me/characters">sona</a>
+            <a class="btn" href="/about-me/characters" tabindex="0">sona</a>
           </div>
           <div class="btn-floaty">
-            <a class="btn" href="/about-me/projects">projects</a>
+            <a class="btn" href="/about-me/projects" tabindex="0">projects</a>
           </div>
           <div class="btn-floaty">
             <button
@@ -194,7 +200,6 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
 
     .title {
       color: #c6aaff;
-
       font-size: 3.5rem;
       margin-bottom: 1rem;
     }
@@ -254,7 +259,6 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       color: black;
       cursor: crosshair;
       font-size: 1.1rem;
-      font-family: "Consolas", monospace;
       font-weight: 600;
       transition: all 0.5s ease;
       padding: 12px 24px;
@@ -281,15 +285,18 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
     }
 
     .btn-floaty:first-child .btn {
-      background-color: #e57373;
+      background-color: #f29cac;
+      color: #400101;
     }
 
     .btn-floaty:nth-child(2) .btn {
-      background-color: #ffee58;
+      background-color: #a3afff;
+      color: #020f66;
     }
 
     .btn-floaty:nth-child(3) .btn {
-      background-color: #03a9f4;
+      background-color: #e7e1b1;
+      color: #312f1f;
     }
 
     .btn-floaty .btn:hover {
@@ -312,6 +319,10 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
 
     .btn-floaty:nth-child(4) .btn:hover {
       transform: scale(0.9) rotate(4deg);
+    }
+
+    #toggleChangelog {
+      font-family: inherit;
     }
 
     .right-section {
@@ -425,7 +436,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
         background-position: center;
         background-repeat: no-repeat;
         background-position-x: -300px;
-        filter: blur(3px) brightness(0.5);
+        filter: blur(10px) brightness(0.5);
         transform: scale(1.08);
       }
       .links,
