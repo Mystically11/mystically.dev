@@ -28,7 +28,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
         <h1 class="title">hello!</h1>
         <p class="desc">
           You can call me <span class="martina-text">Martina</span>
-          <span class="dim">[or Mystically]</span>
+          <span class="dim"> [or Mystically]</span>
         </p>
         <p class="desc">
           <span style="color: rgb(91, 207, 250);" aria-label="she pronoun"
@@ -39,7 +39,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
         </p>
         <p class="desc" style="font-size: 1.2rem;">
           I code in <b>Kotlin</b>, <b>Dart</b>, <b>HTML/CSS/JS</b>, <b>PHP</b> and
-          <b>C++</b>! My main focus is on web development and native apps
+          <b> C++</b>! My main focus is on web development and native apps
         </p>
         <p class="desc" style="font-size: 1.2rem;">
           i also compose music! <span class="dim">(although rarely)</span>
@@ -106,6 +106,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
     <Changelog />
     <div class="back-to-grub">
       <Button click="/grub" label="back to grub" />
+      <a class="btn" href="https://ring.0x650.com/next">next</a>
     </div>
   </div>
   <script>
@@ -234,6 +235,21 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       transition: opacity 0.3s;
     }
 
+    @media (max-width: 1024px) {
+      .back-to-grub {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        margin: 0 auto;
+        width: max-content;
+
+        animation: none;
+        transform: none;
+      }
+    }
+
     .back-to-grub:hover {
       opacity: 1;
     }
@@ -299,7 +315,8 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       color: #312f1f;
     }
 
-    .btn-floaty .btn:hover {
+    .btn-floaty .btn:hover,
+    .btn:hover {
       background-color: black;
       color: white;
       border: 2px solid white;
@@ -405,7 +422,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 1024px) {
       hr {
         margin-top: 12px;
         color: #eee;
