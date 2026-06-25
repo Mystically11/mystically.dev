@@ -95,6 +95,9 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
               aria-controls="changelog-section">changelog</button
             >
           </div>
+          <div class="btn-floaty">
+            <a class="btn" href="/spacering" tabindex="0">spacering</a>
+          </div>
         </div>
       </div>
     </main>
@@ -300,6 +303,10 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       animation-delay: 2.1s;
     }
 
+    .btn-floaty:nth-child(5) {
+      animation-delay: 2.8s;
+    }
+
     .btn-floaty:first-child .btn {
       background-color: #f29cac;
       color: #400101;
@@ -313,6 +320,16 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
     .btn-floaty:nth-child(3) .btn {
       background-color: #e7e1b1;
       color: #312f1f;
+    }
+    .btn-floaty:nth-child(5) .btn {
+      background-color: #0a0e2a;
+      color: #c6aaff;
+      background-image:
+        radial-gradient(1.5px 1.5px at 18% 32%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 72% 60%, #ffffff, transparent),
+        radial-gradient(1px 1px at 46% 78%, #cdd6ff, transparent),
+        radial-gradient(1px 1px at 88% 24%, #ffffff, transparent),
+        radial-gradient(1px 1px at 32% 64%, #aab4ff, transparent);
     }
 
     .btn-floaty .btn:hover,
@@ -336,6 +353,10 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
 
     .btn-floaty:nth-child(4) .btn:hover {
       transform: scale(0.9) rotate(4deg);
+    }
+
+    .btn-floaty:nth-child(5) .btn:hover {
+      transform: scale(0.9) rotate(-3deg);
     }
 
     #toggleChangelog {

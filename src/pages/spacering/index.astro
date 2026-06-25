@@ -1,0 +1,144 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="spacering">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spacering</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="info">
+      <h1>spacering</h1>
+      <h2>
+        made by <button data-focus-member="Mystically">Mystically</button>
+      </h2>
+      <h3>
+        data provided by <button data-focus-member="NSG650">NSG650</button> (<a
+          href="https://ring.0x650.com"
+          target="_blank"
+          rel="noopener noreferrer">ring.0x650.com</a
+        >)
+      </h3>
+      <p id="now-playing" class="now-playing" hidden>
+        ♪ <span id="now-playing-title" style="margin-right: 4px;"></span>
+        <button id="sound-toggle" type="button">mute</button>
+      </p>
+    </header>
+
+    <div id="status" class="status">please wait I am loading thanks</div>
+
+    <script>
+      import "../../scripts/spacering/main.js";
+    </script>
+  </body>
+</Base>
+
+<style is:global>
+  :root {
+    --fg: #000000;
+    --accent: #671026;
+    --bg: #c5a9ff;
+    --font: "Google Sans Flex";
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    color: var(--bg);
+    font-family: var(--font);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: radial-gradient(ellipse at center, #0a0d1a 0%, #04050a 70%);
+  }
+
+  .info {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px;
+    border-radius: 8px;
+    position: fixed;
+    z-index: 10;
+    user-select: none;
+    bottom: 1%;
+    right: 1%;
+    font-size: 0.7em;
+    text-align: right;
+
+    a,
+    button {
+      color: white;
+    }
+
+    button {
+      all: unset;
+      color: white;
+      text-decoration: underline;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+  }
+
+  .brand {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: lowercase;
+  }
+
+  .now-playing {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .now-playing[hidden] {
+    display: none;
+  }
+
+  .status {
+    position: fixed;
+    z-index: 10;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    transition: opacity 0.5s ease;
+  }
+  .status[hidden] {
+    display: none;
+  }
+
+  .card-social-link {
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .card-social-link:hover {
+    background: var(--bg);
+    color: var(--fg);
+    border-color: var(--fg);
+  }
+</style>
