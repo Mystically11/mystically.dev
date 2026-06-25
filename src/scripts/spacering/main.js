@@ -47,7 +47,7 @@ async function init() {
     statusEl.hidden = true;
   } catch (err) {
     console.error(err);
-    statusEl.textContent = `the ring is silent - ${err.message}`;
+    statusEl.textContent = `Sorry! the ring didn't come to work today because: ${err.message}. Try again later?`;
   }
 }
 
