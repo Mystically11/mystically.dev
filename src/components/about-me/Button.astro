@@ -1,57 +1,138 @@
 ---
-interface Props {
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Omit<HTMLAttributes<"a">, "href" | "type"> & {
   click?: string;
   label: string;
-  color?: string;
-  id?: string;
-}
+  icon?: string;
+  iconPos?: "left" | "right";
+  /** Which half collapses until hover (pointer: fine only). */
+  reveal?: "icon" | "text" | "none";
+  size?: "sm" | "md" | "lg";
+  type?: "button" | "submit" | "reset";
+  desc?: string;
+  disabled?: boolean;
+};
 
-const { click, label, color = "white", id } = Astro.props;
+const {
+  click,
+  label,
+  icon,
+  iconPos = "left",
+  reveal = "icon",
+  size = "md",
+  type = "button",
+  desc,
+  disabled = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = click ? "a" : "button";
+const external = click?.startsWith("http");
+
+const tagProps = click
+  ? {
+      href: disabled ? undefined : click,
+      role: "button",
+      ...(external && { target: "_blank", rel: "noopener noreferrer" }),
+      ...(disabled && { "aria-disabled": "true", tabindex: -1 }),
+    }
+  : { type, disabled };
 ---
 
-{
-  click ? (
-    <a class="btn" id={id} href={click} rel="noopener noreferrer">
-      {label}
-    </a>
-  ) : (
-    <button class="btn" id={id} type="button">
-      {label}
-    </button>
-  )
-}
+<Tag
+  class:list={["btn", className]}
+  title={desc}
+  aria-label={desc ?? label}
+  data-icon-pos={iconPos}
+  data-reveal={reveal}
+  data-size={size}
+  {...tagProps}
+  {...rest}
+>
+  {icon && <span class:list={["btn-icon", icon]} aria-hidden="true" />}
+  <span class="btn-text"><slot>{label}</slot></span>
+</Tag>
 
-<style define:vars={{ color }}>
+<style>
   .btn {
-    background-color: var(--color);
-    border: 2px solid transparent;
-    border-radius: 12px;
-    color: black;
-    cursor: crosshair;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 12px 24px;
-    margin: 5px 5px 5px 5px;
-    text-align: left;
-    transition: all 0.3s ease;
-    width: fit-content;
-    text-decoration: none;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    --reveal-gap: 8px;
+    column-gap: 0;
+    transition: all 0.5s var(--anim-emphasized);
   }
 
-  @media (hover: hover) {
-    .btn:hover {
-      background-color: black;
-      color: white;
-      border: 2px solid white;
-      transform: scale(0.95);
+  .btn[data-icon-pos="right"] {
+    flex-direction: row-reverse;
+  }
+
+  .btn[aria-disabled="true"],
+  .btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .btn[data-size="sm"] {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+  .btn[data-size="lg"] {
+    padding: 16px 32px;
+    font-size: 1.3rem;
+  }
+
+  .btn-icon {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .btn-icon,
+  .btn-text {
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+      max-inline-size 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  /* Touch: nothing collapses, so both halves are always shown. */
+  @media (pointer: coarse) {
+    .btn {
+      column-gap: var(--reveal-gap);
     }
   }
 
-  @media (max-width: 1024px) {
-    .btn {
-      padding: 10px 15px;
-      font-size: 1rem;
+  @media (pointer: fine) {
+    .btn[data-reveal="none"] {
+      column-gap: var(--reveal-gap);
+    }
+
+    .btn[data-reveal="icon"] .btn-icon,
+    .btn[data-reveal="text"] .btn-text {
+      opacity: 0;
+      max-inline-size: 0;
+    }
+
+    .btn[data-reveal="icon"]:hover,
+    .btn[data-reveal="icon"]:focus-visible,
+    .btn[data-reveal="text"]:hover,
+    .btn[data-reveal="text"]:focus-visible {
+      column-gap: var(--reveal-gap);
+    }
+
+    .btn[data-reveal="icon"]:hover .btn-icon,
+    .btn[data-reveal="icon"]:focus-visible .btn-icon {
+      opacity: 1;
+      max-inline-size: 40px;
+    }
+
+    .btn[data-reveal="text"]:hover .btn-text,
+    .btn[data-reveal="text"]:focus-visible .btn-text {
+      opacity: 1;
+      max-inline-size: 150px;
     }
   }
 </style>

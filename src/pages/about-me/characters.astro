@@ -12,29 +12,46 @@ import Martina5 from "../../assets/images/characters/martina/martina5.webp";
 import Martina6 from "../../assets/images/characters/martina/martina6.webp";
 import Martina7 from "../../assets/images/characters/martina/martina7.webp";
 import Martina8 from "../../assets/images/characters/martina/martina8.webp";
+import Martina9 from "../../assets/images/characters/martina/martina9.webp";
 import Horse from "../../assets/images/characters/martina/horse.webp";
 ---
 
 <Base title="about me/characters">
   <main class="section-wrapper">
-    <div class="text-section">
-      <h1>Martina</h1>
-      <p>This is my persona on the internet.</p>
-      <p>
+    <div
+      class="flex flex-1 flex-col gap-4 items-center text-center py-8 px-[5%]"
+    >
+      <h1 class="text-4xl text-accent font-bold">Martina</h1>
+      <p class="text-2xl">This is my persona on the internet.</p>
+      <p class="text-2xl">
         If you plan to draw this character, you are under no conditions allowed
-        to include it in <span class="nsfw-warning"
+        to include it in <span class="text-[#e57573] font-bold"
           >NSFW, suggestive or fetish illustrations,</span
-        > I am a <span class="minor-label">minor</span>. Respect my wishes.
+        > I am a <a
+          href="https://en.wikipedia.org/wiki/Minor_(law)"
+          rel="noreferrer noopener"
+          class="font-bold underline">minor</a
+        >. Respect my wishes.
       </p>
       <p>
         <Image
           src={Horse}
           alt="House looking ominously at you"
+          tabindex="0"
+          role="button"
           style="width: 20px;"
           id="god-damn-horse"
         />
       </p>
-      <Button click="/about-me" label="return" />
+      <div class="hidden lg:block">
+        <Button
+          click="/about-me"
+          label="return"
+          icon="icon-arrow-left"
+          iconPos="left"
+          reveal="text"
+        />
+      </div>
     </div>
     <section
       class="masonry-gallery"
@@ -88,16 +105,52 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
         alt="Martina Illustration 8"
         credit="https://x.com/chiruu_2"
       />
+      <CharacterImage
+        link="https://toyhou.se/25474023.martina#118142602"
+        image={Martina9}
+        alt="Martina Illustration 9"
+        credit="https://x.com/chiruu_2"
+      />
+      <div class="flex justify-center lg:hidden">
+        <Button
+          click="/about-me"
+          label="return"
+          icon="icon-arrow-left"
+          iconPos="left"
+          reveal="text"
+        />
+      </div>
     </section>
   </main>
+  <script>
+    function setupHorseSound() {
+      const horse = document.getElementById("god-damn-horse");
+      if (!horse || horse.dataset.neighBound) return;
+      horse.dataset.neighBound = "true";
+
+      const neighs = [1, 2].map((n) => {
+        const a = new Audio(`/audio/sounds/horse/${n}.mp3`);
+        a.preload = "auto";
+        return a;
+      });
+
+      horse.addEventListener("mousedown", () => {
+        const neigh = neighs[Math.floor(Math.random() * neighs.length)];
+        neigh.currentTime = 0;
+        neigh.play().catch(() => {});
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", setupHorseSound);
+    document.addEventListener("astro:page-load", setupHorseSound);
+  </script>
   <style>
     body {
       margin: 0;
-      background: #020202;
+      background: #000005;
       color: white;
       overflow: hidden;
     }
-
     .section-wrapper {
       display: flex;
       width: 100%;
@@ -105,65 +158,28 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
       align-items: center;
     }
 
-    .text-section {
-      flex: 1;
-      align-items: center;
-      text-align: center;
-      padding: 2rem 5%;
-      transform: translateX(-100%);
-      animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-
-    .text-section h1 {
-      color: #c6aaff;
-      font-size: 3.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .text-section p {
-      line-height: 1.6;
-      font-size: 1.5rem;
-    }
-
-    .nsfw-warning {
-      color: #e57373;
-      font-weight: bold;
-    }
-
-    .minor-label {
-      font-weight: bold;
-    }
-
     .masonry-gallery {
       flex: 2;
       column-width: 200px;
       column-gap: 10px;
       padding: 40px;
-      transform: translateX(100%);
-      animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
     #god-damn-horse {
+      position: relative;
+      z-index: 2;
       height: auto;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.025, 0.82, 0.165, 1);
       border-radius: 1px;
-    }
 
-    #god-damn-horse:hover {
-      transform: scale(15);
-    }
-
-    @keyframes slide-in {
-      to {
-        transform: translateX(0);
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          transform: scale(25) rotate(1440deg);
+        }
       }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      .text-section,
-      .masonry-gallery {
-        animation: none;
-        transform: none;
+      &:active {
+        transform: scale(15) rotate(720deg);
       }
     }
 

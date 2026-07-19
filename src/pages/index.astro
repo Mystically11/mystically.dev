@@ -10,12 +10,17 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
 ---
 
 <Base title="loading... please wait">
-  <main>
-    <div class="desktop-set">
-      <div class="megatrends">
+  <main
+    class="flex flex-col h-screen bg-black text-white overflow-hidden selection:bg-white selection:text-black"
+  >
+    <div class="hidden md:block">
+      <div class="flex justify-start items-start">
         <Image src={trends} alt="Trends image" width={667} />
       </div>
-      <div class="text">
+
+      <div
+        class="mt-20 ml-1 text-2xl text-[#aaa] font-['VGA_DOS'] scale-y-125 origin-left flex flex-col gap-1"
+      >
         <p>optimized_bootloader2</p>
         <p>Generic Motherboard 6000 rev. 0</p>
         <p>
@@ -23,33 +28,37 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
             intelligence
           }
         </p>
-        <p>Speed:1 per sometimes</p><br />
-        <p>Total Memory:\0</p><br />
-        <p>Peripherals: {muscles} muscles</p><br /><br />
-        <p>Press &lt;NULL&gt; to run setup</p>
+        <p>Speed:1 per sometimes</p>
+        <p class="mt-2">Total Memory:\0</p>
+        <p class="mt-2">Peripherals: {muscles} muscles</p>
+        <p class="mt-4">Press &lt;NULL&gt; to run setup</p>
+
         <noscript>
-          <p class="noscript-error">E0x01: JavaScript is not enabled.</p>
+          <p class="text-red-500">E0x01: JavaScript is not enabled.</p>
         </noscript>
         <p id="ok-text" aria-live="polite"></p>
         <noscript>
-          <p><a href="/basic/about-me">Go to about me</a></p>
+          <p><a href="/basic/about-me" class="underline">Go to about me</a></p>
         </noscript>
       </div>
     </div>
-    <div class="mobile-set">
-      <p>
+
+    <div class="block md:hidden">
+      <p class="text-center mt-[250px] font-['Google Sans Flex'] text-[26px]">
         powered by<br />
-        <span style="font-weight: bold;">Andy Roid</span><br />
+        <span class="font-bold">Andy Roid</span><br />
       </p>
-      <Image
-        id="roid"
-        src={roid}
-        alt="Andy Roid mascot animated logo"
-        width={300}
-        height={300}
-      />
+      <div class="flex justify-center items-center ml-[30px]">
+        <Image
+          id="roid"
+          src={roid}
+          alt="Andy Roid mascot animated logo"
+          width={300}
+          height={300}
+        />
+      </div>
       <noscript>
-        <h2 class="noscript-warning">
+        <h2 class="text-yellow-400 font-['Figtree'] text-[20px] text-center">
           please enable JavaScript for this site to work
         </h2>
       </noscript>
@@ -60,77 +69,6 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
     @font-face {
       font-family: VGA DOS;
       src: url("/fonts/VGA.woff2") format("woff2");
-    }
-
-    body {
-      height: 100vh;
-      background: black;
-      color: white;
-      overflow: hidden;
-    }
-
-    main {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mobile-set p {
-      text-align: center;
-      margin-top: 250px;
-      font-family: Figtree;
-      font-size: 26px;
-    }
-    .mobile-set h2 {
-      font-family: Figtree;
-      font-size: 20px;
-      text-align: center;
-    }
-
-    .megatrends {
-      display: flex;
-      justify-content: flex-start;
-      align-items: flex-start;
-    }
-
-    .text {
-      margin-left: 5px;
-      font-size: 1.6em;
-      line-height: 0.2;
-      color: #aaa;
-      font-family: VGA DOS;
-      transform: scaleY(1.2);
-    }
-
-    #roid {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-left: 30px;
-    }
-
-    .noscript-warning {
-      color: yellow;
-    }
-
-    .noscript-error {
-      color: red;
-    }
-    @media (max-width: 1024px) {
-      .mobile-set {
-        display: block;
-      }
-      .desktop-set {
-        display: none;
-      }
-    }
-
-    @media (min-width: 769px) {
-      .desktop-set {
-        display: block;
-      }
-      .mobile-set {
-        display: none;
-      }
     }
   </style>
 

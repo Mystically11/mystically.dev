@@ -136,9 +136,11 @@ import Base from "../../layouts/Base.astro";
       color 0.2s;
   }
 
-  .card-social-link:hover {
-    background: var(--bg);
-    color: var(--fg);
-    border-color: var(--fg);
+  @media (hover: hover) and (pointer: fine) {
+    .card-social-link:hover {
+      background: var(--bg);
+      color: var(--fg);
+      border-color: var(--fg);
+    }
   }
 </style>

@@ -39,8 +39,8 @@ const icon = icons[platform];
     width: 40px;
     height: 40px;
     transition:
-      transform 0.3s ease,
-      color 0.3s ease;
+      transform 0.3s cubic-bezier(0.2, 1, 0.5, 1),
+      color 0.3s cubic-bezier(0.2, 1, 0.5, 1);
   }
 
   a {
@@ -50,15 +50,17 @@ const icon = icons[platform];
     align-items: center;
   }
 
-  a:hover .link-left {
-    transform: scale(0.9) rotate(-10deg);
-    cursor: crosshair;
-    color: #c6aaff;
-  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .link-left {
+      transform: scale(0.9) rotate(-10deg);
+      cursor: pointer;
+      color: #c6aaff;
+    }
 
-  a:hover .link-right {
-    transform: scale(0.9) rotate(10deg);
-    cursor: crosshair;
-    color: #c6aaff;
+    a:hover .link-right {
+      transform: scale(0.9) rotate(10deg);
+      cursor: pointer;
+      color: #c6aaff;
+    }
   }
 </style>

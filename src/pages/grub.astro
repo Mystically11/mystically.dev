@@ -3,12 +3,20 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="grub intersection">
-  <main>
-    <div class="grub-text">
-      <h1>GRUB version 2.07</h1>
+  <main class="mt-25 h-screen text-[#ccc] flex items-center flex-col">
+    <div>
+      <h1 class="text-3xl text-center font-thin mb-4">GRUB version 2.08</h1>
     </div>
-    <div class="bootloader" aria-live="polite" aria-atomic="true">
-      <ul role="listbox" aria-label="Boot options">
+    <div
+      class="bootloader w-[90%] max-w-200 p-2.5 text-[20px] border-[3px] border-[#ccc] text-left pointer-events-none"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <ul
+        class="list-none p-0 pb-32 m-0 leading-5 *:min-h-6 *:border *:border-transparent *:transition-colors *:duration-50"
+        role="listbox"
+        aria-label="Boot options"
+      >
         <li class="active" aria-selected="true" data-grab-url="/about-me">
           mystically.dev {import.meta.env.npm_package_version} (on /dev/nvme0n1p1)
         </li>
@@ -30,16 +38,18 @@ import Base from "../layouts/Base.astro";
         </li>
       </ul>
     </div>
-    <div class="help-me-text">
-      <p>Use the ↑ and ↓ keys to select which entry is highlighted.</p>
+    <div class="text-2xl max-w-200 text-center hidden lg:block">
+      <p class="my-4">
+        Use the ↑ and ↓ keys to select which entry is highlighted.
+      </p>
       <p>
         Press enter to access the selected entry, 'e' to edit the commands
         before booting or 'c' for a command-line.
       </p>
     </div>
-    <div class="mobile-controls">
-      <br />
+    <div class="mobile-controls mt-4 lg:hidden flex gap-4">
       <button
+        class="py-2.5 px-1.25 text-[16px] border-[3px] border-[#ccc] rounded-none cursor-pointer bg-[#ccc] text-black transition-[background-color,box-shadow] duration-20 min-w-25 font-['VGA_DOS',sans-serif]"
         aria-label="Move selection down"
         data-em-key="ArrowDown"
         data-em-code="ArrowDown"
@@ -47,12 +57,14 @@ import Base from "../layouts/Base.astro";
         ↓
       </button>
       <button
+        class="py-2.5 px-1.25 text-[16px] border-[3px] border-[#ccc] rounded-none cursor-pointer bg-[#ccc] text-black transition-[background-color,box-shadow] duration-20 min-w-25 font-['VGA_DOS',sans-serif]"
         aria-label="Confirm selection"
         data-em-key="Enter"
         data-em-code="Enter">Enter</button
       >
       <button
-        aria-label="Move selection down"
+        class="py-2.5 px-1.25 text-[16px] border-[3px] border-[#ccc] rounded-none cursor-pointer bg-[#ccc] text-black transition-[background-color,box-shadow] duration-20 min-w-25 font-['VGA_DOS',sans-serif]"
+        aria-label="Move selection up"
         data-em-key="ArrowUp"
         data-em-code="ArrowUp"
       >
@@ -161,43 +173,9 @@ import Base from "../layouts/Base.astro";
     }
 
     body {
-      margin: 0;
       background-color: black;
       font-family: VGA DOS !important;
       overflow: hidden;
-    }
-
-    main {
-      margin-top: 100px;
-      height: 100vh;
-      color: #ccc;
-      display: flex;
-      align-items: center;
-      flex-direction: column;
-    }
-
-    .bootloader {
-      width: 90%;
-      max-width: 800px;
-      padding: 10px;
-      font-size: 20px;
-
-      border: 3px solid #ccc;
-
-      text-align: left;
-      pointer-events: none;
-    }
-
-    .bootloader ul {
-      list-style: none;
-      padding: 0;
-      padding-bottom: 8rem;
-      margin: 0;
-    }
-
-    .bootloader ul li {
-      border: 1px solid transparent;
-      transition: background-color 0.2s;
     }
 
     .bootloader ul li.active {
@@ -210,51 +188,6 @@ import Base from "../layouts/Base.astro";
       content: "> ";
       color: black;
       font-weight: bold;
-    }
-
-    .grub-text h1 {
-      text-align: center;
-      font-weight: 100;
-    }
-
-    .help-me-text {
-      font-size: 24px;
-      max-width: 800px;
-      text-align: center;
-    }
-
-    .mobile-controls button {
-      padding: 10px 5px;
-      font-size: 16px;
-      border: 3px solid #ccc;
-      border-radius: 0px;
-      cursor: pointer;
-      background-color: #ccc;
-      color: black;
-      transition:
-        background-color 0.02s,
-        box-shadow 0.02s;
-      font-family:
-        VGA DOS,
-        sans-serif;
-      min-width: 100px;
-    }
-
-    @media (max-width: 999px) {
-      .help-me-text {
-        display: none;
-      }
-      .mobile-controls {
-        display: block;
-      }
-    }
-    @media (min-width: 1000px) {
-      .help-me-text {
-        display: block;
-      }
-      .mobile-controls {
-        display: none;
-      }
     }
   </style>
 </Base>

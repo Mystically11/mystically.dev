@@ -10,7 +10,6 @@ import Pathlet from "../../assets/images/projects/pathlet.webp";
 const projects = [
   {
     title: "MyPayIndia",
-    title2: "CEO & Lead Developer",
     description: "The Future of Online Banking",
     image: MyPayIndia,
     link: "https://mypayindia.com",
@@ -18,7 +17,6 @@ const projects = [
 
   {
     title: "MyPayIndia Android",
-    title2: "I made it myself",
     description: "Android app for MyPayIndia",
     image: MyPayIndiaAndroid,
     link: "https://mypayindia.com/app/android",
@@ -26,7 +24,6 @@ const projects = [
 
   {
     title: "Pathlet",
-    title2: "I made it myself",
     description: "Step counter written in Jetpack Compose",
     image: Pathlet,
     link: "https://github.com/Mystically11/pathlet",
@@ -34,12 +31,22 @@ const projects = [
 ];
 ---
 
-<Base title="about-me/projects">
-  <main class="section-wrapper">
+<Base title="about-me/showcase">
+  <main
+    class="flex flex-col lg:flex-row lg:items-center w-full min-h-screen gap-6 lg:gap-0 px-4 py-8 lg:p-0 box-border"
+  >
     <div class="text-section">
-      <h1>Projects</h1>
-      <p>Here's everything i'm working on/have worked on</p>
-      <Button click="/about-me" label="return" />
+      <h1 class="text-6xl text-accent font-semibold">Showcase</h1>
+      <p>Everything I made or work on</p>
+      <div class="hidden lg:block">
+        <Button
+          click="/about-me"
+          label="return"
+          icon="icon-arrow-left"
+          iconPos="left"
+          reveal="text"
+        />
+      </div>
     </div>
     <ul class="projects-grid" role="list" aria-label="Projects list">
       {
@@ -50,36 +57,37 @@ const projects = [
         ))
       }
     </ul>
+
+    <div class="flex justify-center lg:hidden">
+      <Button
+        click="/about-me"
+        label="return"
+        icon="icon-arrow-left"
+        iconPos="left"
+        reveal="text"
+      />
+    </div>
   </main>
 
   <style>
     body {
       margin: 0;
-      background: #020202;
+      background: #000005;
       color: white;
       overflow: hidden;
     }
 
-    .section-wrapper {
-      display: flex;
-      width: 100%;
-      min-height: 100vh;
-      align-items: center;
-    }
-
     .text-section {
-      flex: 1;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      flex: 1;
+      gap: 16px;
       padding: 2rem 5%;
       transform: translateX(-100%);
       animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-
-    .text-section h1 {
-      color: #c6aaff;
-      font-size: 3.5rem;
-      margin-bottom: 1rem;
     }
 
     .text-section p {
@@ -89,14 +97,17 @@ const projects = [
 
     .projects-grid {
       flex: 2;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 2rem;
-      padding: 2rem 5% 2rem 2rem;
+      column-width: 300px;
+      column-gap: 10px;
+      padding: 40px;
       transform: translateX(100%);
       animation: slide-in 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
       list-style: none;
       margin: 0;
+    }
+
+    .projects-grid li {
+      break-inside: avoid;
     }
 
     @keyframes slide-in {
@@ -113,33 +124,31 @@ const projects = [
       }
     }
 
-    @media (max-width: 1200px) {
+    @media (max-width: 1024px) {
       body {
-        overflow-y: auto;
-      }
-
-      .section-wrapper {
-        flex-direction: column;
-        padding: 0;
+        overflow: auto;
       }
 
       .text-section {
         flex: none;
         width: 100%;
-        text-align: center;
-        padding: 2rem;
+        padding: 0;
       }
 
       .text-section h1 {
         font-size: 2rem;
       }
 
+      .text-section p {
+        font-size: 1.15rem;
+      }
+
       .projects-grid {
-        width: 80%;
-        align-items: start;
-        grid-template-columns: 1fr;
-        padding: 1rem;
-        gap: 1.5rem;
+        flex: none;
+        width: 100%;
+        column-width: auto;
+        column-count: 1;
+        padding: 0;
       }
     }
   </style>

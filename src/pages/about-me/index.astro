@@ -15,42 +15,48 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       >
     </p>
   </noscript>
-  <div class="container">
-    <p class="version">
+  <div class="about-wrap">
+    <p class="absolute top-1 w-full text-center">
       v{import.meta.env.npm_package_version}
     </p>
     <main
       id="main-content"
-      class="left-section"
+      class="left-section slide-main flex flex-1 px-[5%] items-center"
       style={{ "--marti-cover": `url(${martiCover.src})` }}
     >
-      <div class="content" role="region" aria-label="About me">
-        <h1 class="title">hello!</h1>
-        <p class="desc">
+      <div class="max-w-150" role="region" aria-label="About me">
+        <h1 class="text-6xl mb-4 text-accent font-bold">hello!</h1>
+        <p class="leading-8 text-2xl mb-2">
           You can call me <span class="martina-text">Martina</span>
-          <span class="dim"> [or Mystically]</span>
-        </p>
-        <p class="desc">
-          <span style="color: rgb(91, 207, 250);" aria-label="she pronoun"
+          <span class="opacity-60"> (or Mystically)</span>. I'm <span
+            id="age"
+            aria-label="age"></span> years old, and I go by{" "}
+          <span class="text-[hsl(196,94%,85%)]" aria-label="she pronoun"
             >she</span
-          >/<span style="color: rgb(245, 171, 185);" aria-label="her pronoun"
+          >
+          /<span class="text-[hsl(349,79%,95%)]" aria-label="her pronoun"
             >her</span
-          >/they - <span id="age" aria-label="age"></span>y
+          > pronouns!
         </p>
-        <p class="desc" style="font-size: 1.2rem;">
-          I code in <b>Kotlin</b>, <b>Dart</b>, <b>HTML/CSS/JS</b>, <b>PHP</b> and
-          <b> C++</b>! My main focus is on web development and native apps
+        <p class="leading-8 text-2xl mb-2"></p>
+        <p class="leading-8 text-xl mb-2">
+          I'm a developer if you couldn't tell..... I work on websites, Android
+          apps, Linux native apps, and whatever Swift offers. I also tried to
+          make an operating system in Rust. I don't know if I like Rust yet
         </p>
-        <p class="desc" style="font-size: 1.2rem;">
-          i also compose music! <span class="dim">(although rarely)</span>
+        <p class="leading-8 text-xl mb-2">
+          I am the CEO and lead developer of <a
+            href="https://mypayindia.com"
+            class="font-bold underline">MyPayIndia</a
+          >, the Future of Online Banking
         </p>
 
-        <p class="desc" style="font-size: 1.2rem;">
-          I can speak Czech, Slovak and English, i'm also learning Mandarin
-          Chinese!
+        <p class="leading-8 text-xl mb-2">
+          I speak Czech, Slovak, and English. I'm also learning Mandarin Chinese
+          and German!
         </p>
 
-        <div class="links">
+        <div class="flex flex-wrap justify-center xl:justify-normal gap-6 mt-5">
           <SocialIcon
             link="https://youtube.com/Mystically"
             platform="youtube"
@@ -73,30 +79,60 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
             link="https://x.com/Mystically25"
             platform="twitter"
             hoverDirection="right"
-            label="Open my Twitter/X profile"
+            label="Open my Twitter profile"
           />
         </div>
 
-        <div class="buttons" aria-label="Navigation buttons">
-          <div class="btn-floaty">
-            <a class="btn" href="/about-me/dni" tabindex="0">dni</a>
+        <div
+          class="flex flex-wrap justify-center items-center gap-2 xl:justify-normal xl:items-baseline xl:gap-4 mt-8"
+          aria-label="Navigation buttons"
+        >
+          <div class="btn-floaty mr-1">
+            <Button
+              class="btn-tilt bg-[#f29cac] text-[#400101]"
+              style={{ "--tilt": "-4deg" }}
+              click="/about-me/dni"
+              label="dni"
+              reveal="none"
+            />
           </div>
-          <div class="btn-floaty">
-            <a class="btn" href="/about-me/characters" tabindex="0">sona</a>
+          <div class="btn-floaty mr-1" style={{ "--delay": "0.7s" }}>
+            <Button
+              class="btn-tilt bg-[#a3afff] text-[#020f66]"
+              style={{ "--tilt": "-2deg" }}
+              click="/about-me/characters"
+              label="sona"
+              reveal="none"
+            />
           </div>
-          <div class="btn-floaty">
-            <a class="btn" href="/about-me/projects" tabindex="0">projects</a>
+          <div class="btn-floaty mr-1" style={{ "--delay": "1.4s" }}>
+            <Button
+              class="btn-tilt bg-[#e7e1b1] text-[#312f1f]"
+              style={{ "--tilt": "2deg" }}
+              click="/about-me/showcase"
+              label="showcase"
+              reveal="none"
+            />
           </div>
-          <div class="btn-floaty">
-            <button
-              class="btn"
+          <div class="btn-floaty mr-1" style={{ "--delay": "2.1s" }}>
+            <Button
+              class="btn-tilt"
+              style={{ "--tilt": "4deg" }}
               id="toggleChangelog"
+              label="changelog"
+              reveal="none"
               aria-expanded="false"
-              aria-controls="changelog-section">changelog</button
-            >
+              aria-controls="changelog-section"
+            />
           </div>
-          <div class="btn-floaty">
-            <a class="btn" href="/spacering" tabindex="0">spacering</a>
+          <div class="btn-floaty mr-1">
+            <Button
+              class="btn-tilt starfield text-accent"
+              style={{ "--tilt": "-4deg" }}
+              click="/spacering"
+              label="spacering"
+              reveal="none"
+            />
           </div>
         </div>
       </div>
@@ -107,406 +143,365 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
     >
     </div>
     <Changelog />
-    <div class="back-to-grub">
-      <Button click="/grub" label="back to grub" />
-      <a class="btn" href="https://ring.0x650.com/next">next</a>
+    <div class="navigation flex flex-row gap-2">
+      <button
+        type="button"
+        class="nav-handle"
+        aria-label="Show navigation links"
+        aria-expanded="false"
+        aria-controls="nav-links"><span class="nav-grabber"></span></button
+      >
+      <div id="nav-links" class="nav-links flex flex-row gap-2">
+        <Button
+          click="/grub"
+          label="grub"
+          desc="Return to the grub menu"
+          icon="icon-arrow-left"
+          reveal="text"
+        />
+        <Button
+          click="https://ring.0x650.com/next"
+          label="next"
+          desc="Next website in the 0x650 webring"
+          icon="icon-arrow-up-right"
+          reveal="text"
+        />
+      </div>
     </div>
-  </div>
-  <script>
-    import { calcAge } from "../../utils/age.ts";
+    <script>
+      import { calcAge } from "../../utils/age.ts";
 
-    function updateAge() {
-      const age = document.getElementById("age");
-      if (!age) return;
-      age.textContent = calcAge("2008-08-31").toString();
-    }
+      function updateAge() {
+        const age = document.getElementById("age");
+        if (!age) return;
+        age.textContent = calcAge("2008-08-31").toString();
+      }
 
-    document.addEventListener("DOMContentLoaded", updateAge);
-    document.addEventListener("astro:page-load", updateAge);
+      document.addEventListener("DOMContentLoaded", updateAge);
+      document.addEventListener("astro:page-load", updateAge);
 
-    const leftSection = document.querySelector<HTMLElement>(".left-section");
-    leftSection?.addEventListener(
-      "animationend",
-      (e) => {
-        const target = e.target as HTMLElement;
-        if (target) target.style.willChange = "auto";
-      },
-      { once: true },
-    );
-
-    function changelog() {
-      const changelog = document.querySelector<HTMLElement>(".changelog");
-      const button = document.querySelector<HTMLButtonElement>(
-        "button#toggleChangelog",
+      const leftSection = document.querySelector<HTMLElement>(".left-section");
+      leftSection?.addEventListener(
+        "animationend",
+        (e) => {
+          const target = e.target as HTMLElement;
+          if (target) target.style.willChange = "auto";
+        },
+        { once: true },
       );
 
-      if (!changelog || !button) return;
+      function changelog() {
+        const changelog = document.querySelector<HTMLElement>(".changelog");
+        const button = document.querySelector<HTMLButtonElement>(
+          "button#toggleChangelog",
+        );
 
-      button.onclick = () => {
-        const isVisible = getComputedStyle(changelog).display !== "none";
-        button.setAttribute("aria-expanded", String(!isVisible));
-        if (isVisible) {
-          changelog.style.opacity = "0";
-          changelog.addEventListener(
-            "transitionend",
-            () => {
-              changelog.style.display = "none";
-            },
-            { once: true },
-          );
-        } else {
-          changelog.style.display = "flex";
-          changelog.style.opacity = "0";
-          requestAnimationFrame(() => {
+        if (!changelog || !button) return;
+
+        button.onclick = () => {
+          const isVisible = getComputedStyle(changelog).display !== "none";
+          button.setAttribute("aria-expanded", String(!isVisible));
+          if (isVisible) {
+            changelog.style.opacity = "0";
+            changelog.addEventListener(
+              "transitionend",
+              () => {
+                changelog.style.display = "none";
+              },
+              { once: true },
+            );
+          } else {
+            changelog.style.display = "flex";
+            changelog.style.opacity = "0";
             requestAnimationFrame(() => {
-              changelog.style.opacity = "1";
+              requestAnimationFrame(() => {
+                changelog.style.opacity = "1";
+              });
             });
-          });
+          }
+        };
+      }
+      document.addEventListener("DOMContentLoaded", changelog);
+      document.addEventListener("astro:page-load", changelog);
+
+      function tuckNavigation() {
+        const nav = document.querySelector<HTMLElement>(".navigation");
+        const handle = nav?.querySelector<HTMLButtonElement>(".nav-handle");
+        if (!nav || !handle) return;
+
+        const setOpen = (open: boolean) => {
+          nav.classList.toggle("nav-open", open);
+          handle.setAttribute("aria-expanded", String(open));
+          handle.setAttribute(
+            "aria-label",
+            open ? "Hide navigation links" : "Show navigation links",
+          );
+        };
+
+        handle.onclick = () => setOpen(!nav.classList.contains("nav-open"));
+
+        document.addEventListener("click", (e) => {
+          if (!nav.isConnected) return;
+          if (!nav.contains(e.target as Node)) setOpen(false);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", tuckNavigation);
+      document.addEventListener("astro:page-load", tuckNavigation);
+    </script>
+    <style>
+      body {
+        background: #000010;
+        color: white;
+      }
+
+      .about-wrap {
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .slide-main {
+        transform: translateX(-80%) scale(2);
+        animation: slide-in 1.5s cubic-bezier(0.1, 1, 0.2, 1) forwards;
+      }
+
+      .btn-floaty {
+        transform: translateX(4px);
+        animation: float 5s ease-in-out infinite backwards;
+        animation-delay: var(--delay, 0s);
+      }
+
+      .btn-tilt {
+        transition: all 0.4s var(--anim-emphasized);
+
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            transform: scale(0.9) rotate(var(--tilt, 0deg));
+          }
         }
-      };
-    }
-    document.addEventListener("DOMContentLoaded", changelog);
-    document.addEventListener("astro:page-load", changelog);
-  </script>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #000010;
-      color: white;
-    }
-
-    .container {
-      display: flex;
-      width: 100%;
-      min-height: 100vh;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .left-section {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 2rem 5%;
-      transform: translateX(-80%) scale(2);
-      animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-      will-change: transform;
-    }
-
-    .content {
-      max-width: 600px;
-    }
-
-    .title {
-      color: #c6aaff;
-      font-size: 3.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .wave {
-      display: inline-block;
-      animation: wave 2s infinite;
-    }
-
-    .desc {
-      font-size: 1.5rem;
-      margin-bottom: 0.5rem;
-      line-height: 2rem;
-    }
-
-    .links {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-top: 20px;
-    }
-
-    .back-to-grub {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      transform: translateX(100%);
-      animation: slide-in 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-      animation-delay: 2s;
-      opacity: 0.7;
-      transition: opacity 0.3s;
-    }
-
-    @media (max-width: 1024px) {
-      .back-to-grub {
+      }
+      .starfield {
+        background-color: #0a0e2a;
+        background-image:
+          radial-gradient(1.5px 1.5px at 18% 32%, #ffffff, transparent),
+          radial-gradient(1.5px 1.5px at 72% 60%, #ffffff, transparent),
+          radial-gradient(1px 1px at 46% 78%, #cdd6ff, transparent),
+          radial-gradient(1px 1px at 88% 24%, #ffffff, transparent),
+          radial-gradient(1px 1px at 32% 64%, #aab4ff, transparent);
+      }
+      .navigation {
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-
-        margin: 0 auto;
-        width: max-content;
-
-        animation: none;
-        transform: none;
-      }
-    }
-
-    .back-to-grub:hover {
-      opacity: 1;
-    }
-
-    .buttons {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .btn-floaty {
-      animation: float 5s ease-in-out infinite;
-      margin-right: 5px;
-      transform: translateY(-4px);
-    }
-
-    .btn {
-      background-color: white;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      color: black;
-      cursor: crosshair;
-      font-size: 1.1rem;
-      font-weight: 600;
-      transition: all 0.5s ease;
-      padding: 12px 24px;
-      text-align: left;
-      width: fit-content;
-      text-decoration: none;
-      display: inline-block;
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-    }
-
-    .btn-floaty:nth-child(2) {
-      animation-delay: 0.7s;
-    }
-
-    .btn-floaty:nth-child(3) {
-      animation-delay: 1.4s;
-    }
-
-    .btn-floaty:nth-child(4) {
-      animation-delay: 2.1s;
-    }
-
-    .btn-floaty:nth-child(5) {
-      animation-delay: 2.8s;
-    }
-
-    .btn-floaty:first-child .btn {
-      background-color: #f29cac;
-      color: #400101;
-    }
-
-    .btn-floaty:nth-child(2) .btn {
-      background-color: #a3afff;
-      color: #020f66;
-    }
-
-    .btn-floaty:nth-child(3) .btn {
-      background-color: #e7e1b1;
-      color: #312f1f;
-    }
-    .btn-floaty:nth-child(5) .btn {
-      background-color: #0a0e2a;
-      color: #c6aaff;
-      background-image:
-        radial-gradient(1.5px 1.5px at 18% 32%, #ffffff, transparent),
-        radial-gradient(1.5px 1.5px at 72% 60%, #ffffff, transparent),
-        radial-gradient(1px 1px at 46% 78%, #cdd6ff, transparent),
-        radial-gradient(1px 1px at 88% 24%, #ffffff, transparent),
-        radial-gradient(1px 1px at 32% 64%, #aab4ff, transparent);
-    }
-
-    .btn-floaty .btn:hover,
-    .btn:hover {
-      background-color: black;
-      color: white;
-      border: 2px solid white;
-    }
-
-    .btn-floaty:first-child .btn:hover {
-      transform: scale(0.9) rotate(-4deg);
-    }
-
-    .btn-floaty:nth-child(2) .btn:hover {
-      transform: scale(0.9) rotate(-2deg);
-    }
-
-    .btn-floaty:nth-child(3) .btn:hover {
-      transform: scale(0.9) rotate(2deg);
-    }
-
-    .btn-floaty:nth-child(4) .btn:hover {
-      transform: scale(0.9) rotate(4deg);
-    }
-
-    .btn-floaty:nth-child(5) .btn:hover {
-      transform: scale(0.9) rotate(-3deg);
-    }
-
-    #toggleChangelog {
-      font-family: inherit;
-    }
-
-    .right-section {
-      position: absolute;
-      left: 55%;
-      top: 0;
-      width: 50%;
-      height: 100%;
-      will-change: transform;
-      background-image: var(--marti-cover);
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
-      mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        #000010 50%,
-        #000010 100%
-      );
-      transform: translateX(100%) scale(1.5);
-      animation: slide-in-stupid-fucking-image 1.5s
-        cubic-bezier(0.25, 1, 0.5, 1) forwards;
-
-      -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        #000010 50%,
-        #000010 100%
-      );
-    }
-
-    .version {
-      position: fixed;
-      top: 5px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .dim {
-      opacity: 0.6;
-    }
-
-    .martina-text {
-      color: #c6aaff;
-      font-weight: bold;
-    }
-
-    @keyframes float {
-      0% {
-        transform: translateY(-4px);
-      }
-      50% {
-        transform: translateY(4px);
-      }
-      100% {
-        transform: translateY(-4px);
-      }
-    }
-
-    @keyframes slide-in {
-      to {
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes slide-in-stupid-fucking-image {
-      to {
-        transform: translateX(0) scale(1.125);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn-floaty,
-      .left-section,
-      .right-section,
-      .back-to-grub {
-        animation: none;
-        transform: none;
-        opacity: 1;
-      }
-    }
-
-    @media (max-width: 1024px) {
-      hr {
-        margin-top: 12px;
-        color: #eee;
-      }
-      .container {
-        flex-direction: column;
-        justify-content: center;
+        bottom: 4px;
+        right: 4px;
+        padding: 8px 16px;
+        border-radius: 16px;
+        border: 1px solid rgb(255 255 255 / 0.08);
+        background: rgb(255 255 255 / 0.03);
+        backdrop-filter: blur(2px);
+        transform: translateX(calc(100% + 1rem));
+        animation: slide-in 2s cubic-bezier(0.1, 1, 0.5, 1) forwards;
+        opacity: 0.5;
+        transition:
+          opacity 0.3s,
+          border-color 0.3s,
+          background 0.3s;
       }
 
-      .left-section {
-        padding: 2rem;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        min-height: 60vh;
-        transform: none;
-        animation: none;
-      }
-
-      .left-section::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        opacity: 1;
-        background: var(--marti-cover);
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-position-x: -300px;
-        filter: blur(10px) brightness(0.5);
-        transform: scale(1.08);
-      }
-      .links,
-      .buttons {
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        gap: 0.7rem;
-      }
-
-      .right-section,
-      .right-section::before {
+      .nav-handle {
         display: none;
       }
 
-      .title {
-        font-size: 2.5rem;
+      @media (max-width: 1280px) {
+        .navigation {
+          position: fixed;
+          z-index: 10;
+          left: 0;
+          right: 0;
+          bottom: 0;
+
+          margin: 0 auto;
+          width: max-content;
+
+          flex-direction: column;
+          align-items: center;
+          gap: 0.25rem;
+          padding: 0.35rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+          border-radius: 16px 16px 0 0;
+
+          opacity: 1;
+
+          animation: none;
+          transform: translateY(calc(100% - 1.75rem));
+          transition: transform 0.35s var(--anim-emphasized, ease);
+        }
+
+        .navigation.nav-open {
+          transform: translateY(0);
+        }
+
+        .nav-handle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 5rem;
+          height: 1.5rem;
+          padding: 0;
+          border: none;
+          background: none;
+          cursor: pointer;
+        }
+
+        .nav-grabber {
+          display: block;
+          width: 2.5rem;
+          height: 4px;
+          border-radius: 999px;
+          background: rgb(255 255 255 / 0.45);
+          transition: background 0.3s;
+        }
+
+        .navigation.nav-open .nav-grabber {
+          background: rgb(255 255 255 / 0.8);
+        }
       }
 
-      .desc {
-        font-size: 1.2rem;
+      @media (prefers-reduced-motion: reduce) {
+        .navigation {
+          transition: none;
+        }
       }
 
-      .btn {
-        padding: 10px 15px;
-        font-size: 1rem;
+      @media (hover: hover) and (pointer: fine) {
+        .navigation:hover {
+          opacity: 1;
+          border-color: rgb(255 255 255 / 0.18);
+          background: rgb(255 255 255 / 0.06);
+        }
       }
 
-      .dim {
-        opacity: 1;
-        color: #999;
+      .right-section {
+        position: absolute;
+        left: 55%;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        background-image: var(--marti-cover);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000010 50%,
+          #000010 100%
+        );
+        transform: translateX(100%) scale(1.5);
+        animation: slide-in-stupid-fucking-image 1.5s
+          cubic-bezier(0.1, 1, 0.25, 1) forwards;
+
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000010 50%,
+          #000010 100%
+        );
       }
-    }
-  </style>
+
+      @keyframes float {
+        0% {
+          transform: translateX(4px) translateY(-4px);
+        }
+        50% {
+          transform: translateX(4px) translateY(4px);
+        }
+        100% {
+          transform: translateX(4px) translateY(-4px);
+        }
+      }
+
+      @keyframes slide-in {
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slide-in-stupid-fucking-image {
+        to {
+          transform: translateX(0) scale(1.125);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn-floaty,
+        .left-section,
+        .right-section {
+          animation: none;
+          transform: none;
+          opacity: 1;
+        }
+
+        .navigation {
+          animation: none;
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) and (min-width: 1281px) {
+        .navigation {
+          transform: none;
+        }
+      }
+
+      @media (max-width: 1280px) {
+        .about-wrap {
+          flex-direction: column;
+          justify-content: flex-start;
+          overflow: visible;
+          min-height: 100svh;
+        }
+
+        .left-section {
+          padding: 2rem;
+          padding-bottom: 3.5rem;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          min-height: 60vh;
+          transform: none;
+          animation: none;
+        }
+
+        .left-section::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          opacity: 1;
+          background: var(--marti-cover);
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          filter: blur(5px) brightness(0.4);
+          transform: scale(1.08);
+        }
+
+        .right-section,
+        .right-section::before {
+          display: none;
+        }
+
+        .desc {
+          font-size: 1.2rem;
+        }
+
+        .btn {
+          padding: 10px 15px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </div>
 </Base>

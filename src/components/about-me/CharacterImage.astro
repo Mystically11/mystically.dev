@@ -27,61 +27,116 @@ if (creditLabel && !creditLabel.startsWith("@")) {
     aria-label="View this illustration on Toyhouse (opens in new tab)"
     rel="noopener noreferrer"
   >
-    <Image src={image} alt={alt} />
-    <p class="credit">
-      <a href={credit}>{creditLabel}</a>
-    </p>
+    <div class="frame">
+      <Image src={image} alt={alt} />
+    </div>
+    <a href={credit} target="_blank" class="credit">
+      {creditLabel}
+      <span class="icon-arrow-up-right ml-1 align-middle"></span>
+    </a>
   </a>
+  <style>
+    .picture-container {
+      position: relative;
+      margin-bottom: 10px;
+      display: flow-root;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      break-inside: avoid;
+
+      a {
+        cursor: pointer;
+      }
+    }
+
+    .frame {
+      overflow: hidden;
+      border-radius: 12px;
+      transform: translateZ(0);
+      isolation: isolate;
+      border: 2px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+      background-color: #111;
+      line-height: 0;
+
+      transition:
+        border-radius 0.5s var(--anim-emphasized),
+        border-color 0.5s var(--anim-emphasized),
+        box-shadow 0.5s var(--anim-emphasized);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .picture-container:hover .frame {
+        border-radius: 24px;
+        border-color: var(--color-accent);
+      }
+    }
+
+    .picture-container:active .frame {
+      border-radius: 20px;
+    }
+
+    .picture-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: inherit;
+      transform: scale(1.05);
+      transition: transform 0.5s var(--anim-emphasized);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .picture-container:hover img {
+        transform: scale(1.12);
+      }
+    }
+
+    .picture-container:active img {
+      transform: scale(1.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .frame,
+      .picture-container img {
+        transition: none;
+      }
+
+      .picture-container:hover img,
+      .picture-container:active img {
+        transform: none;
+      }
+    }
+
+    .picture-container .credit {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 14px;
+      background-color: rgba(0, 0, 25, 0.6);
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(2px);
+      transition: all 0.2s var(--anim-emphasized);
+      text-decoration: none;
+      color: white;
+      cursor: pointer;
+      border: 2px solid transparent;
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          padding: 10px 20px;
+          border-radius: 12px;
+          border-color: white;
+          background-color: black;
+        }
+
+        &:hover span {
+          transform: rotate(12deg);
+        }
+      }
+
+      span {
+        transition: transform 0.5s var(--anim-emphasized);
+      }
+    }
+  </style>
 </div>
-<style>
-  .picture-container {
-    position: relative;
-    margin-bottom: 10px;
-    break-inside: avoid;
-    transition: all 0.3s ease;
-  }
-
-  .picture-container:hover {
-    transform: scale(0.95);
-  }
-
-  .picture-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 10px;
-    border: 2px solid #29b6f6;
-    background-color: #111;
-  }
-
-  .picture-container {
-    position: relative;
-    margin-bottom: 10px;
-    break-inside: avoid;
-    will-change: transform;
-  }
-
-  .picture-container .credit {
-    position: absolute;
-    bottom: 0;
-    right: 10px;
-    font-size: 14px;
-    background-color: rgba(0, 0, 25, 0.6);
-    padding: 5px 10px;
-    border-radius: 4px;
-  }
-
-  .picture-container a {
-    cursor: crosshair;
-  }
-
-  .picture-container .credit a {
-    text-decoration: none;
-    color: white;
-    cursor: pointer;
-  }
-
-  .picture-container:hover {
-    transform: scale(0.95);
-  }
-</style>
