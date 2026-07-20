@@ -8,6 +8,59 @@
   --on-container: color-mix(in srgb, var(--accent) 88%, #ffffff);
 }
 
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(morph-dni),
+::view-transition-new(morph-dni),
+::view-transition-old(morph-sona),
+::view-transition-new(morph-sona),
+::view-transition-old(morph-showcase),
+::view-transition-new(morph-showcase) {
+  height: 100%;
+  animation-duration: 700ms;
+  animation-timing-function: var(--anim-emphasized);
+}
+
+::view-transition-group(morph-dni),
+::view-transition-group(morph-sona),
+::view-transition-group(morph-showcase) {
+  animation-duration: 700ms;
+  animation-timing-function: var(--anim-emphasized);
+  z-index: 1;
+}
+
+::view-transition-old(page-left),
+::view-transition-old(page-right),
+::view-transition-old(page-nav) {
+  animation: vt-fade-out 300ms ease both;
+}
+
+::view-transition-new(page-content) {
+  animation: vt-fade-in 450ms ease 350ms both;
+}
+
+::view-transition-old(page-content) {
+  animation: vt-fade-out 300ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @layer components {
   .btn {
     background-color: white;

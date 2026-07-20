@@ -17,11 +17,11 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
 ---
 
 <Base title="about me/characters">
-  <main class="section-wrapper">
+  <main class="section-wrapper" style={{ viewTransitionName: "page-content" }}>
     <div
       class="flex flex-1 flex-col gap-4 items-center text-center py-8 px-[5%]"
     >
-      <h1 class="text-4xl text-accent font-bold">Martina</h1>
+      <h1 class="text-4xl lg:text-5xl text-accent font-bold">Martina</h1>
       <p class="text-2xl">This is my persona on the internet.</p>
       <p class="text-2xl">
         If you plan to draw this character, you are under no conditions allowed
@@ -37,6 +37,8 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
         <Image
           src={Horse}
           alt="House looking ominously at you"
+          width={600}
+          quality={80}
           tabindex="0"
           role="button"
           style="width: 20px;"
@@ -50,6 +52,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
           icon="icon-arrow-left"
           iconPos="left"
           reveal="text"
+          transitionName="morph-sona"
         />
       </div>
     </div>
@@ -118,6 +121,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
           icon="icon-arrow-left"
           iconPos="left"
           reveal="text"
+          transitionName="morph-sona"
         />
       </div>
     </section>
@@ -143,6 +147,30 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
 
     document.addEventListener("DOMContentLoaded", setupHorseSound);
     document.addEventListener("astro:page-load", setupHorseSound);
+
+    function staggerGallery() {
+      const gallery = document.querySelector<HTMLElement>(".masonry-gallery");
+      if (!gallery || gallery.dataset.staggered) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      gallery.dataset.staggered = "true";
+      gallery.classList.add("stagger");
+
+      const images = [...gallery.querySelectorAll("img")];
+      const decoded = Promise.all(
+        images.map((img) => img.decode().catch(() => {})),
+      );
+      const bailout = new Promise((resolve) => setTimeout(resolve, 2500));
+
+      Promise.race([decoded, bailout]).then(() => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => gallery.classList.add("gallery-ready"));
+        });
+      });
+    }
+
+    staggerGallery();
+    document.addEventListener("astro:page-load", staggerGallery);
   </script>
   <style>
     body {
@@ -163,6 +191,56 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
       column-width: 200px;
       column-gap: 10px;
       padding: 40px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .masonry-gallery.stagger > :global(*) {
+        opacity: 0;
+      }
+
+      .masonry-gallery.stagger.gallery-ready > :global(*) {
+        animation: card-in 500ms var(--anim-emphasized) both;
+        animation-delay: calc(var(--i, 0) * 70ms);
+      }
+
+      .masonry-gallery > :global(*:nth-child(2)) {
+        --i: 1;
+      }
+      .masonry-gallery > :global(*:nth-child(3)) {
+        --i: 2;
+      }
+      .masonry-gallery > :global(*:nth-child(4)) {
+        --i: 3;
+      }
+      .masonry-gallery > :global(*:nth-child(5)) {
+        --i: 4;
+      }
+      .masonry-gallery > :global(*:nth-child(6)) {
+        --i: 5;
+      }
+      .masonry-gallery > :global(*:nth-child(7)) {
+        --i: 6;
+      }
+      .masonry-gallery > :global(*:nth-child(8)) {
+        --i: 7;
+      }
+      .masonry-gallery > :global(*:nth-child(9)) {
+        --i: 8;
+      }
+      .masonry-gallery > :global(*:nth-child(n + 10)) {
+        --i: 9;
+      }
+    }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     #god-damn-horse {

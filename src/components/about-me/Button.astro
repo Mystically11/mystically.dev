@@ -12,6 +12,7 @@ type Props = Omit<HTMLAttributes<"a">, "href" | "type"> & {
   type?: "button" | "submit" | "reset";
   desc?: string;
   disabled?: boolean;
+  transitionName?: string;
 };
 
 const {
@@ -24,9 +25,18 @@ const {
   type = "button",
   desc,
   disabled = false,
+  transitionName,
   class: className,
+  style,
   ...rest
 } = Astro.props;
+
+const mergedStyle = transitionName
+  ? {
+      ...(style as Record<string, unknown>),
+      viewTransitionName: transitionName,
+    }
+  : style;
 
 const Tag = click ? "a" : "button";
 const external = click?.startsWith("http");
@@ -42,12 +52,14 @@ const tagProps = click
 ---
 
 <Tag
+  tabindex="0"
   class:list={["btn", className]}
   title={desc}
   aria-label={desc ?? label}
   data-icon-pos={iconPos}
   data-reveal={reveal}
   data-size={size}
+  style={mergedStyle}
   {...tagProps}
   {...rest}
 >

@@ -15,6 +15,12 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       >
     </p>
   </noscript>
+  <script is:inline>
+    if (!sessionStorage.getItem("about-intro-seen")) {
+      sessionStorage.setItem("about-intro-seen", "1");
+      document.documentElement.classList.add("about-intro");
+    }
+  </script>
   <div class="about-wrap">
     <p class="absolute top-1 w-full text-center">
       v{import.meta.env.npm_package_version}
@@ -22,7 +28,10 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
     <main
       id="main-content"
       class="left-section slide-main flex flex-1 px-[5%] items-center"
-      style={{ "--marti-cover": `url(${martiCover.src})` }}
+      style={{
+        "--marti-cover": `url(${martiCover.src})`,
+        viewTransitionName: "page-left",
+      }}
     >
       <div class="max-w-150" role="region" aria-label="About me">
         <h1 class="text-6xl mb-4 text-accent font-bold">hello!</h1>
@@ -47,7 +56,8 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
         <p class="leading-8 text-xl mb-2">
           I am the CEO and lead developer of <a
             href="https://mypayindia.com"
-            class="font-bold underline">MyPayIndia</a
+            class="font-bold underline"
+            tabindex="0">MyPayIndia</a
           >, the Future of Online Banking
         </p>
 
@@ -94,6 +104,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
               click="/about-me/dni"
               label="dni"
               reveal="none"
+              transitionName="morph-dni"
             />
           </div>
           <div class="btn-floaty mr-1" style={{ "--delay": "0.7s" }}>
@@ -103,6 +114,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
               click="/about-me/characters"
               label="sona"
               reveal="none"
+              transitionName="morph-sona"
             />
           </div>
           <div class="btn-floaty mr-1" style={{ "--delay": "1.4s" }}>
@@ -112,6 +124,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
               click="/about-me/showcase"
               label="showcase"
               reveal="none"
+              transitionName="morph-showcase"
             />
           </div>
           <div class="btn-floaty mr-1" style={{ "--delay": "2.1s" }}>
@@ -139,7 +152,10 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
     </main>
     <div
       class="right-section"
-      style={{ "--marti-cover": `url(${martiCover.src})` }}
+      style={{
+        "--marti-cover": `url(${martiCover.src})`,
+        viewTransitionName: "page-right",
+      }}
     >
     </div>
     <Changelog />
@@ -179,6 +195,10 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
 
       document.addEventListener("DOMContentLoaded", updateAge);
       document.addEventListener("astro:page-load", updateAge);
+
+      document.addEventListener("astro:after-swap", () => {
+        document.documentElement.classList.remove("about-intro");
+      });
 
       const leftSection = document.querySelector<HTMLElement>(".left-section");
       leftSection?.addEventListener(
@@ -263,9 +283,16 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
         position: relative;
       }
 
-      .slide-main {
-        transform: translateX(-80%) scale(2);
-        animation: slide-in 1.5s cubic-bezier(0.1, 1, 0.2, 1) forwards;
+      @media (prefers-reduced-motion: no-preference) and (min-width: 1281px) {
+        :global(html.about-intro) .slide-main {
+          transform: translateX(-80%) scale(2);
+          animation: slide-in 1.5s cubic-bezier(0.1, 1, 0.2, 1) forwards;
+        }
+
+        :global(html.about-intro) .right-section {
+          transform: translateX(100%) scale(1.5);
+          animation: slide-in 1.5s cubic-bezier(0.1, 1, 0.25, 1) forwards;
+        }
       }
 
       .btn-floaty {
@@ -308,6 +335,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
           opacity 0.3s,
           border-color 0.3s,
           background 0.3s;
+        view-transition-name: page-nav;
       }
 
       .nav-handle {
@@ -389,7 +417,7 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
         width: 50%;
         height: 100%;
         background-image: var(--marti-cover);
-        background-size: cover;
+        background-size: 150% auto;
         background-repeat: no-repeat;
         background-position: center;
         mask-image: linear-gradient(
@@ -398,9 +426,6 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
           #000010 50%,
           #000010 100%
         );
-        transform: translateX(100%) scale(1.5);
-        animation: slide-in-stupid-fucking-image 1.5s
-          cubic-bezier(0.1, 1, 0.25, 1) forwards;
 
         -webkit-mask-image: linear-gradient(
           to right,
@@ -425,12 +450,6 @@ import martiCover from "../../assets/images/characters/martina/martina7.webp";
       @keyframes slide-in {
         to {
           transform: translateX(0);
-        }
-      }
-
-      @keyframes slide-in-stupid-fucking-image {
-        to {
-          transform: translateX(0) scale(1.125);
         }
       }
 

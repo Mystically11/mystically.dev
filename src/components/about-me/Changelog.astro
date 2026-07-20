@@ -13,18 +13,20 @@ const entries: Entry[] = [
     version: "3.6",
     date: "2026-07-19",
     current: true,
-    changes: ["ui and ux updates"],
+    changes: [
+      "serious UI and UX updates",
+      "new transitions",
+      "remade the projects (now showcase) page",
+    ],
   },
   {
     version: "3.5",
     date: "2026-06-25",
-    current: true,
     changes: ["spacering"],
   },
   {
     version: "3.4.1",
     date: "2026-06-23",
-    current: true,
     changes: [
       "improvements",
       "added 0x650 webring next button",
@@ -123,8 +125,11 @@ const formatDate = (iso: string) => {
   aria-labelledby="changelog-title"
 >
   <header class="changelog-header">
-    <h1 id="changelog-title" tabindex="-1" class="text-2xl">Changelog!</h1>
+    <h1 id="changelog-title" tabindex="-1" class="text-3xl font-semibold">
+      Changelog!
+    </h1>
     <Button
+      class="px-2 py-1"
       id="closeChangelog"
       icon="icon-close"
       reveal="text"

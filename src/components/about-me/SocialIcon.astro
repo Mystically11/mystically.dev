@@ -20,7 +20,13 @@ const icons: Record<Props["platform"], string> = {
 const icon = icons[platform];
 ---
 
-<a href={link} target="_blank" rel="noopener noreferrer" aria-label={label}>
+<a
+  href={link}
+  tabindex="0"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={label}
+>
   <svg
     class={`link link-${hoverDirection}`}
     xmlns="http://www.w3.org/2000/svg"

@@ -28,7 +28,15 @@ if (creditLabel && !creditLabel.startsWith("@")) {
     rel="noopener noreferrer"
   >
     <div class="frame">
-      <Image src={image} alt={alt} />
+      <Image
+        src={image}
+        alt={alt}
+        width={720}
+        widths={[240, 480, 720]}
+        sizes="(max-width: 1024px) 90vw, 260px"
+        quality={78}
+        loading="eager"
+      />
     </div>
     <a href={credit} target="_blank" class="credit">
       {creditLabel}

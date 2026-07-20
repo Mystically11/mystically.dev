@@ -34,9 +34,10 @@ const projects = [
 <Base title="about-me/showcase">
   <main
     class="flex flex-col lg:flex-row lg:items-center w-full min-h-screen gap-6 lg:gap-0 px-4 py-8 lg:p-0 box-border"
+    style={{ viewTransitionName: "page-content" }}
   >
     <div class="text-section">
-      <h1 class="text-6xl text-accent font-semibold">Showcase</h1>
+      <h1 class="text-4xl lg:text-5xl text-accent font-semibold">Showcase</h1>
       <p>Everything I made or work on</p>
       <div class="hidden lg:block">
         <Button
@@ -45,13 +46,14 @@ const projects = [
           icon="icon-arrow-left"
           iconPos="left"
           reveal="text"
+          transitionName="morph-showcase"
         />
       </div>
     </div>
     <ul class="projects-grid" role="list" aria-label="Projects list">
       {
-        projects.map((project) => (
-          <li>
+        projects.map((project, i) => (
+          <li style={`--i: ${i}`}>
             <ProjectCard {...project} />
           </li>
         ))
@@ -65,6 +67,7 @@ const projects = [
         icon="icon-arrow-left"
         iconPos="left"
         reveal="text"
+        transitionName="morph-showcase"
       />
     </div>
   </main>
@@ -86,8 +89,6 @@ const projects = [
       flex: 1;
       gap: 16px;
       padding: 2rem 5%;
-      transform: translateX(-100%);
-      animation: slide-in 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
     .text-section p {
@@ -100,8 +101,6 @@ const projects = [
       column-width: 300px;
       column-gap: 10px;
       padding: 40px;
-      transform: translateX(100%);
-      animation: slide-in 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
       list-style: none;
       margin: 0;
     }
@@ -110,16 +109,20 @@ const projects = [
       break-inside: avoid;
     }
 
-    @keyframes slide-in {
-      to {
-        transform: translateX(0);
+    @media (prefers-reduced-motion: no-preference) {
+      .projects-grid li {
+        animation: card-in 500ms var(--anim-emphasized) both;
+        animation-delay: calc(350ms + var(--i, 0) * 60ms);
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .text-section,
-      .projects-grid {
-        animation: none;
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
         transform: none;
       }
     }
