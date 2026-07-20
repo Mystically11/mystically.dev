@@ -1,0 +1,169 @@
+---
+type Props = {
+  desktop?: "pill" | "hidden";
+};
+
+const { desktop = "hidden" } = Astro.props;
+---
+
+<div class="navigation flex flex-row gap-2" data-desktop={desktop}>
+  <button
+    type="button"
+    class="nav-handle"
+    aria-label="Show navigation links"
+    aria-expanded="false"
+    aria-controls="nav-links"><span class="nav-grabber"></span></button
+  >
+  <div id="nav-links" class="nav-links flex flex-row gap-2">
+    <slot />
+  </div>
+</div>
+
+<script>
+  function tuckNavigation() {
+    const nav = document.querySelector<HTMLElement>(".navigation");
+    const handle = nav?.querySelector<HTMLButtonElement>(".nav-handle");
+    if (!nav || !handle) return;
+
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle("nav-open", open);
+      handle.setAttribute("aria-expanded", String(open));
+      handle.setAttribute(
+        "aria-label",
+        open ? "Hide navigation links" : "Show navigation links",
+      );
+    };
+
+    handle.onclick = () => setOpen(!nav.classList.contains("nav-open"));
+
+    document.addEventListener("click", (e) => {
+      if (!nav.isConnected) return;
+      if (!nav.contains(e.target as Node)) setOpen(false);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", tuckNavigation);
+  document.addEventListener("astro:page-load", tuckNavigation);
+</script>
+
+<style>
+  .navigation {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    margin: 0 auto;
+    width: max-content;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-bottom: none;
+    background: rgb(255 255 255 / 0.03);
+    backdrop-filter: blur(2px);
+
+    transform: translateY(calc(100% - 1.75rem));
+    transition: transform 0.35s var(--anim-emphasized, ease);
+  }
+
+  .navigation.nav-open {
+    transform: translateY(0);
+  }
+
+  .nav-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .nav-grabber {
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.45);
+    transition: background 0.3s;
+  }
+
+  .navigation.nav-open .nav-grabber {
+    background: rgb(255 255 255 / 0.8);
+  }
+
+  @media (min-width: 1024px) {
+    .navigation[data-desktop="hidden"] {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1281px) {
+    .navigation[data-desktop="pill"] {
+      position: absolute;
+      z-index: auto;
+      left: auto;
+      right: 4px;
+      bottom: 4px;
+
+      margin: 0;
+      flex-direction: row;
+      gap: 0.5rem;
+      padding: 8px 16px;
+      border: 1px solid rgb(255 255 255 / 0.08);
+      border-radius: 16px;
+
+      opacity: 0.5;
+      transform: translateX(calc(100% + 1rem));
+      animation: slide-in 2s cubic-bezier(0.1, 1, 0.5, 1) forwards;
+      transition:
+        opacity 0.3s,
+        border-color 0.3s,
+        background 0.3s;
+      view-transition-name: page-nav;
+    }
+
+    .navigation[data-desktop="pill"] .nav-handle {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1281px) and (hover: hover) and (pointer: fine) {
+    .navigation[data-desktop="pill"]:hover {
+      opacity: 1;
+      border-color: rgb(255 255 255 / 0.18);
+      background: rgb(255 255 255 / 0.06);
+    }
+  }
+
+  @keyframes slide-in {
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navigation {
+      transition: none;
+    }
+
+    .navigation[data-desktop="pill"] {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) and (min-width: 1281px) {
+    .navigation[data-desktop="pill"] {
+      transform: none;
+    }
+  }
+</style>

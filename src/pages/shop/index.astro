@@ -1,0 +1,241 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/about-me/Button.astro";
+import TuckedNav from "../../components/TuckedNav.astro";
+
+export const prerender = false;
+---
+
+<Base title="shop">
+  <canvas id="scene"></canvas>
+
+  <header class="hud">
+    <h1 class="flex items-center">
+      <span class="icon-map-pin-heart mr-2"></span>Martina's Shop
+    </h1>
+    <div class="hidden lg:block pointer-events-auto">
+      <Button
+        class="py-1"
+        click="/about-me"
+        label="return"
+        icon="icon-arrow-left"
+        iconPos="left"
+        reveal="text"
+        transitionName="morph-shop"
+      />
+    </div>
+  </header>
+
+  <div id="status" class="status">Hello I am loading please wait Thank you</div>
+
+  <aside id="panel" class="panel" hidden>
+    <button
+      id="panel-close"
+      class="panel-close"
+      type="button"
+      aria-label="close">×</button
+    >
+    <h2 id="panel-name"></h2>
+    <p id="panel-desc"></p>
+    <p id="panel-price" class="price"></p>
+
+    <form id="buy-form">
+      <p id="buy-error" class="error" hidden></p>
+      <Button
+        id="buy-button"
+        class="w-full flex justify-center bg-[var(--warm)] text-[var(--panel)]"
+        type="submit"
+        label="purchase"
+        iconPos="left"
+        transitionName="morph-shop"
+      />
+    </form>
+  </aside>
+
+  <TuckedNav>
+    <Button
+      click="/about-me"
+      label="return"
+      desc="Return to the about me page"
+      icon="icon-arrow-left"
+      iconPos="left"
+      reveal="none"
+    />
+  </TuckedNav>
+
+  <script>
+    import "../../scripts/store/main.js";
+  </script>
+</Base>
+
+<style is:global>
+  :root {
+    --paper: #f6e6d2;
+    --dim: #c9ae95;
+    --warm: #ffb27a;
+    --panel: rgba(28, 19, 26, 0.88);
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    color: var(--paper);
+    background: #1a1218;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+
+  #scene:active {
+    cursor: grabbing;
+  }
+
+  .hud {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1024px) {
+    .hud {
+      left: unset;
+      inset-inline: 0;
+      margin-inline: auto;
+      width: max-content;
+    }
+  }
+
+  .hud h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .hud p {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .status {
+    position: fixed;
+    z-index: 10;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: var(--dim);
+    transition: opacity 0.5s ease;
+  }
+
+  .status[hidden] {
+    display: none;
+  }
+
+  .panel {
+    position: fixed;
+    z-index: 20;
+    right: 24px;
+    bottom: 24px;
+    width: min(340px, calc(100vw - 48px));
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid rgba(255, 178, 122, 0.22);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel h2 {
+    font-size: 19px;
+    font-weight: 600;
+    padding-right: 24px;
+  }
+
+  .panel p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--dim);
+  }
+
+  .panel .price {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--warm);
+  }
+
+  .panel-close {
+    all: unset;
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--dim);
+    cursor: pointer;
+  }
+
+  #buy-form {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #buy-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  #buy-form input {
+    font: inherit;
+    font-size: 14px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 178, 122, 0.25);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--paper);
+    outline: none;
+  }
+
+  #buy-form input:focus {
+    border-color: var(--warm);
+  }
+
+  #buy-button:disabled {
+    filter: grayscale(0.6);
+    cursor: default;
+  }
+
+  .dim {
+    opacity: 0.65;
+  }
+
+  .error {
+    color: #ff9a8f !important;
+    font-size: 12px;
+  }
+
+  .error[hidden] {
+    display: none;
+  }
+</style>

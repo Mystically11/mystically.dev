@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/about-me/Button.astro";
+import { settleOrder } from "../../lib/settle";
+
+export const prerender = false;
+
+const sessionId = Astro.url.searchParams.get("session_id");
+const order = sessionId ? await settleOrder(sessionId) : null;
+
+const headline = !order
+  ? "You're supposed to buy something..."
+  : order.status === "confirmed"
+    ? "Thank you"
+    : order.status === "pending"
+      ? "Thank you Hey wait"
+      : "Don't thank you";
+
+const detail = order
+  ? order.status === "confirmed"
+    ? "Your money may or may not be"
+    : order.status === "pending"
+      ? "I haven't received the Money. I need that first. Thanks"
+      : "Hi your payment didn't go through you need to try again"
+  : null;
+---
+
+<Base title="shop">
+  <main>
+    <h1 class="text-4xl font-semibold">{headline}</h1>
+    {detail && <p class="text-[#c9ae95]">{detail}</p>}
+    <Button class="py-1" click="/shop">Return to the shop</Button>
+  </main>
+</Base>
+
+<style>
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #1a1218;
+    color: #f6e6d2;
+    text-align: center;
+    padding: 24px;
+  }
+</style>

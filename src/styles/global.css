@@ -25,7 +25,9 @@
 ::view-transition-old(morph-sona),
 ::view-transition-new(morph-sona),
 ::view-transition-old(morph-showcase),
-::view-transition-new(morph-showcase) {
+::view-transition-new(morph-showcase),
+::view-transition-old(morph-shop),
+::view-transition-new(morph-shop) {
   height: 100%;
   animation-duration: 700ms;
   animation-timing-function: var(--anim-emphasized);
@@ -33,7 +35,8 @@
 
 ::view-transition-group(morph-dni),
 ::view-transition-group(morph-sona),
-::view-transition-group(morph-showcase) {
+::view-transition-group(morph-showcase),
+::view-transition-group(morph-shop) {
   animation-duration: 700ms;
   animation-timing-function: var(--anim-emphasized);
   z-index: 1;

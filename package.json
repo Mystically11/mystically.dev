@@ -6,16 +6,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@astrojs/node": "^11.0.2",
     "@tailwindcss/vite": "^4.3.1",
     "astro": "^7.0.0",
+    "drizzle-orm": "^0.45.2",
+    "postgres": "^3.4.9",
     "sharp": "^0.34.5",
     "tailwindcss": "^4.3.1",
     "three": "0.161.0"
   },
   "devDependencies": {
+    "drizzle-kit": "^0.31.10",
     "prettier-plugin-astro": "^0.14.1"
   }
 }

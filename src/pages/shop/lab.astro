@@ -1,0 +1,313 @@
+---
+import Base from "../../layouts/Base.astro";
+
+export const prerender = false;
+
+if (!import.meta.env.DEV) return new Response(null, { status: 404 });
+---
+
+<Base title="model lab">
+  <main class="lab">
+    <section class="viewport">
+      <canvas id="scene"></canvas>
+      <p class="keys">
+        <b id="mode">Translate</b> (<b id="space">local</b>
+        <b> space</b>) - [w][e][r] to move, rotate, scale - [x] for space
+        changing - [esc] to deselect
+      </p>
+      <p id="stats" class="stats"></p>
+    </section>
+
+    <aside class="panel">
+      <div class="row flex-wrap">
+        <label>
+          model
+          <select id="preset">
+            <option value="horse">horse</option>
+            <option value="ps30">ps30</option>
+            <option value="paws">paws</option>
+            <option value="blahaj">blahaj</option>
+            <option value="blank">blank</option>
+          </select>
+        </label>
+        <label>
+          fit axis
+          <select id="axis">
+            <option value="x">x</option>
+            <option value="y">y</option>
+            <option value="z">z</option>
+          </select>
+        </label>
+        <label>
+          span
+          <input id="span" type="number" step="0.1" min="0.1" value="2.6" />
+        </label>
+        <label>
+          snap
+          <select id="snap">
+            <option value="0.05">0.05</option>
+            <option value="0.01">0.01</option>
+            <option value="0.1">0.1</option>
+            <option value="0">off</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="stack">
+        materials
+        <textarea id="materials-input" spellcheck="false" rows="6"></textarea>
+      </label>
+
+      <label class="stack grow">
+        parts
+        <textarea id="parts-input" spellcheck="false"></textarea>
+      </label>
+
+      <p id="parse-error" class="error" hidden></p>
+
+      <div class="row toggles">
+        <label><input id="wireframe" type="checkbox" /> wireframe</label>
+        <label><input id="grid" type="checkbox" checked /> grid</label>
+        <label><input id="spin" type="checkbox" /> spin</label>
+      </div>
+
+      <div id="part-list" class="part-list"></div>
+
+      <div class="row">
+        <label class="grow">
+          name
+          <input id="model-name" type="text" placeholder="ps30" />
+        </label>
+        <button id="copy" type="button">copy module</button>
+      </div>
+      <p id="copy-note" class="note" hidden></p>
+    </aside>
+  </main>
+  <p class="text-white xl:hidden">
+    You must be crazy if you think this is supposed to work on mobile
+  </p>
+
+  <script>
+    import "../../scripts/store/lab.js";
+  </script>
+</Base>
+
+<style is:global>
+  :root {
+    --paper: #ffffff;
+    --dim: #ffffff;
+    --warm: #ffffff;
+    --panel: rgba(28, 19, 26, 0.88);
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    color: white;
+    background: #1a1218;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .lab {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+  }
+
+  @media (max-width: 1280px) {
+    .lab {
+      display: none;
+    }
+  }
+
+  .viewport {
+    position: relative;
+    min-width: 0;
+  }
+
+  #scene {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+
+  #scene:active {
+    cursor: grabbing;
+  }
+
+  .keys {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    font-size: 12px;
+    color: white;
+    opacity: 0.6;
+  }
+
+  .keys b {
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  .stats {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-size: 12px;
+    font-family: ui-monospace, monospace;
+    color: white;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    overflow-y: auto;
+    background: var(--panel);
+    border-left: 1px solid rgba(255, 178, 122, 0.22);
+  }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .row.toggles {
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 12px;
+    color: white;
+  }
+
+  .row.toggles label {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  p::first-letter {
+    text-transform: capitalize;
+  }
+
+  .panel label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: white;
+  }
+
+  .panel .grow {
+    flex: 1;
+  }
+
+  .panel select,
+  .panel input[type="text"],
+  .panel input[type="number"],
+  .panel textarea {
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 178, 122, 0.25);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    outline: none;
+    width: 100%;
+  }
+
+  .panel select:focus,
+  .panel input:focus,
+  .panel textarea:focus {
+    border-color: white;
+  }
+
+  .panel .stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panel .stack.grow {
+    flex: 1;
+    min-height: 200px;
+  }
+
+  #materials-input,
+  #parts-input {
+    resize: vertical;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  #parts-input {
+    flex: 1;
+    min-height: 180px;
+  }
+
+  .part-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
+
+  .part-row {
+    all: unset;
+    padding: 4px 7px;
+    border-radius: 6px;
+    min-height: 15px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .part-row:hover {
+    background: rgba(255, 178, 122, 0.1);
+  }
+
+  .part-row.on {
+    background: rgba(255, 178, 122, 0.22);
+    color: white;
+  }
+
+  #copy {
+    all: unset;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: white;
+    color: #1c131a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .note {
+    font-size: 12px;
+    color: white;
+  }
+
+  .error {
+    font-size: 12px;
+    color: #ff9a8f;
+    font-family: ui-monospace, monospace;
+  }
+
+  .error[hidden],
+  .note[hidden] {
+    display: none;
+  }
+</style>
