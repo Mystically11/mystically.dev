@@ -19,7 +19,7 @@ export default defineConfig({
       }),
       MYPAYINDIA_API_BASE: envField.string({
         context: "server",
-        access: "public",
+        access: "secret",
         default: "https://staging.mypayindia.com",
       }),
     },
