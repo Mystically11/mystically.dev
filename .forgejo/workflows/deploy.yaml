@@ -14,6 +14,7 @@ jobs:
         run: |
           APP_VERSION=$(grep '"version"' package.json | head -n 1 | awk -F '"' '{print $4}') 
           DOCKER_BUILDKIT=1 docker compose -f /opt/docker/mystically-dev/compose.yaml build \
+            --progress=plain \
             --build-arg IMAGE_VERSION=${{ github.sha }} \
             --build-arg APP_VERSION=$APP_VERSION
 
