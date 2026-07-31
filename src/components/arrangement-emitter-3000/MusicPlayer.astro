@@ -1,0 +1,412 @@
+---
+import Button from "../about-me/Button.astro";
+
+export type Track = {
+  title: string;
+  artist?: string;
+  src: string;
+};
+
+interface Props {
+  tracks: Track[];
+}
+
+const { tracks } = Astro.props;
+---
+
+<section class="player" data-player>
+  <div class="now-playing">
+    <p class="title" data-title>{tracks[0]?.title ?? "nothing loaded"}</p>
+    <p class="artist" data-artist>{tracks[0]?.artist ?? ""}</p>
+  </div>
+
+  <div class="seek">
+    <input
+      type="range"
+      min="0"
+      max="0"
+      step="0.01"
+      value="0"
+      data-seek
+      aria-label="Seek"
+    />
+    <div class="times">
+      <span data-current>0:00</span>
+      <span data-duration>0:00</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <Button
+      data-prev
+      size="sm"
+      reveal="none"
+      label="prev"
+      desc="Previous track"
+      icon="icon-fast-rewind"
+      reveal="text"
+    />
+    <Button
+      data-toggle
+      size="sm"
+      reveal="none"
+      label="play"
+      desc="Play or pause"
+      icon="icon-play"
+      reveal="text"
+    />
+    <Button
+      data-next
+      size="sm"
+      reveal="none"
+      label="next"
+      desc="Next track"
+      icon="icon-fast-forward"
+      reveal="text"
+    />
+    <div class="ml-auto flex items-center">
+      <span class="icon-volume-up text-2xl mr-1"></span>
+      <input
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        value="1"
+        data-volume
+        aria-label="Volume"
+      />
+    </div>
+  </div>
+
+  <ol class="tracklist" data-tracklist>
+    {
+      tracks.map((track, i) => (
+        <li>
+          <button type="button" class="track" data-track={i}>
+            <span>{track.title}</span>
+            {track.artist && <span class="artist">{track.artist}</span>}
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+
+  <label class="btn upload" data-size="sm">
+    <span class="icon-playlist-add align-middle mr-1 text-2xl"></span>
+    add files
+    <input type="file" accept="audio/*" multiple data-upload />
+  </label>
+
+  <script
+    type="application/json"
+    data-tracks
+    set:html={JSON.stringify(tracks)}
+  />
+</section>
+
+<style>
+  .player {
+    width: min(560px, 90vw);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    background-color: rgba(0, 0, 16, 0.5);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid white;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    transition:
+      border-radius 0.5s var(--anim-emphasized),
+      border-color 0.5s var(--anim-emphasized);
+  }
+
+  .player[data-dragging] {
+    border-radius: 24px;
+    border-color: var(--color-accent);
+  }
+
+  .player[data-dragging] * {
+    pointer-events: none;
+  }
+
+  .now-playing .title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .now-playing .artist,
+  .track .artist {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.6;
+  }
+
+  .seek {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .controls input[type="range"] {
+    width: 100px;
+    margin-left: auto;
+  }
+
+  .tracklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 40vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .track {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+
+    color: white;
+    background-color: rgba(0, 0, 16, 0.7);
+    border: 2px solid white;
+    border-radius: 12px;
+    padding: 10px 14px;
+
+    transition:
+      border-radius 0.5s var(--anim-emphasized),
+      border-color 0.5s var(--anim-emphasized);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .track:hover {
+      border-radius: 20px;
+    }
+  }
+
+  .track:active {
+    border-radius: 16px;
+  }
+
+  .track[aria-current="true"] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .upload {
+    align-self: flex-start;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .upload input {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Track = { title: string; artist?: string; src: string };
+
+  function setup() {
+    const root = document.querySelector<HTMLElement>("[data-player]");
+    if (!root || root.dataset.ready === "1") return;
+    root.dataset.ready = "1";
+
+    const tracks: Track[] = JSON.parse(
+      root.querySelector<HTMLScriptElement>("[data-tracks]")?.textContent ||
+        "[]",
+    );
+    const title = root.querySelector<HTMLElement>("[data-title]")!;
+    const artist = root.querySelector<HTMLElement>("[data-artist]")!;
+    const seek = root.querySelector<HTMLInputElement>("[data-seek]")!;
+    const volume = root.querySelector<HTMLInputElement>("[data-volume]")!;
+    const current = root.querySelector<HTMLElement>("[data-current]")!;
+    const duration = root.querySelector<HTMLElement>("[data-duration]")!;
+    const toggle = root.querySelector<HTMLElement>("[data-toggle]")!;
+    const toggleIcon = toggle.querySelector<HTMLElement>(".btn-icon")!;
+    const toggleText = toggle.querySelector<HTMLElement>(".btn-text")!;
+
+    const audio = new Audio();
+    audio.preload = "metadata";
+    let index = -1;
+    let scrubbing = false;
+
+    const fmt = (s: number) =>
+      Number.isFinite(s)
+        ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
+        : "0:00";
+
+    function load(i: number, play: boolean) {
+      if (!tracks.length) return;
+      index = (i + tracks.length) % tracks.length;
+      const track = tracks[index];
+      audio.src = track.src;
+      title.textContent = track.title;
+      artist.textContent = track.artist ?? "";
+      seek.value = "0";
+      seek.max = "0";
+      current.textContent = "0:00";
+      duration.textContent = "0:00";
+
+      root.querySelectorAll<HTMLElement>("[data-track]").forEach((el) => {
+        el.setAttribute(
+          "aria-current",
+          String(Number(el.dataset.track) === index),
+        );
+      });
+
+      if (play) audio.play();
+    }
+
+    toggle.addEventListener("click", () => {
+      if (index === -1) load(0, true);
+      else if (audio.paused) audio.play();
+      else audio.pause();
+    });
+
+    root
+      .querySelector("[data-prev]")!
+      .addEventListener("click", () => load(index - 1, !audio.paused));
+    root
+      .querySelector("[data-next]")!
+      .addEventListener("click", () => load(index + 1, !audio.paused));
+
+    const tracklist = root.querySelector<HTMLElement>("[data-tracklist]")!;
+    const upload = root.querySelector<HTMLInputElement>("[data-upload]")!;
+
+    function row(el: HTMLElement) {
+      el.addEventListener("click", () => load(Number(el.dataset.track), true));
+    }
+
+    root.querySelectorAll<HTMLElement>("[data-track]").forEach(row);
+
+    function addFiles(files: Iterable<File>) {
+      for (const file of files) {
+        if (!file.type.startsWith("audio/")) continue;
+        const track = {
+          title: file.name.replace(/\.[^.]+$/, ""),
+          src: URL.createObjectURL(file),
+        };
+        tracks.push(track);
+
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "track";
+        button.dataset.track = String(tracks.length - 1);
+        const name = document.createElement("span");
+        name.textContent = track.title;
+        button.append(name);
+        item.append(button);
+        tracklist.append(item);
+        row(button);
+      }
+    }
+
+    upload.addEventListener("change", () => {
+      addFiles(upload.files ?? []);
+      upload.value = "";
+    });
+
+    let dragDepth = 0;
+
+    root.addEventListener("dragenter", (e) => {
+      e.preventDefault();
+      dragDepth++;
+      root.dataset.dragging = "true";
+    });
+    root.addEventListener("dragover", (e) => e.preventDefault());
+    root.addEventListener("dragleave", () => {
+      if (--dragDepth <= 0) delete root.dataset.dragging;
+    });
+    root.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      delete root.dataset.dragging;
+      if (e.dataTransfer) addFiles(e.dataTransfer.files);
+    });
+
+    seek.addEventListener("input", () => {
+      scrubbing = true;
+      current.textContent = fmt(Number(seek.value));
+    });
+    seek.addEventListener("change", () => {
+      audio.currentTime = Number(seek.value);
+      scrubbing = false;
+    });
+
+    volume.addEventListener("input", () => {
+      audio.volume = Number(volume.value);
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      seek.max = String(audio.duration || 0);
+      duration.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (scrubbing) return;
+      seek.value = String(audio.currentTime);
+      current.textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener(
+      "play",
+      () => (
+        (toggleText.textContent = "pause"),
+        toggleIcon.classList.replace("icon-play", "icon-pause")
+      ),
+    );
+    audio.addEventListener(
+      "pause",
+      () => (
+        (toggleText.textContent = "play"),
+        toggleIcon.classList.replace("icon-pause", "icon-play")
+      ),
+    );
+    audio.addEventListener("ended", () => load(index + 1, true));
+
+    document.addEventListener("astro:before-swap", () => audio.pause(), {
+      once: true,
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", setup);
+  document.addEventListener("astro:page-load", setup);
+</script>

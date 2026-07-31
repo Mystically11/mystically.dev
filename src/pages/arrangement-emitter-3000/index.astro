@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import MusicPlayer from "../../components/arrangement-emitter-3000/MusicPlayer.astro";
+import type { Track } from "../../components/arrangement-emitter-3000/MusicPlayer.astro";
+
+const tracks: Track[] = [];
+---
+
+<Base title="ARRANGEMENT EMITTER 3000™">
+  <main
+    class="bg-black flex flex-col min-h-screen items-center justify-center text-white"
+  >
+    <div>
+      <h1 class="mb-5 text-3xl font-semibold">ARRANGEMENT EMITTER 3000™</h1>
+    </div>
+    <MusicPlayer tracks={tracks} />
+  </main>
+</Base>
