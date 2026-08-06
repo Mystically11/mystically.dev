@@ -1,0 +1,185 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="mesh">
+  <canvas id="mesh"></canvas>
+
+  <aside id="panel" class="panel" hidden>
+    <header>
+      <span data-panel-id></span>
+      <span class="signal" data-panel-signal></span>
+      <span class="dbm" data-panel-dbm></span>
+      <button type="button" data-panel-close>exit</button>
+    </header>
+    <div data-panel-body></div>
+  </aside>
+
+  <script>
+    import "../../scripts/mesh/main.js";
+  </script>
+</Base>
+
+<style is:global>
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: #05070d;
+    color: #c5a9ff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #mesh {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  .info {
+    position: fixed;
+    z-index: 10;
+    bottom: 1%;
+    right: 1%;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    font-size: 0.7em;
+    text-align: right;
+    user-select: none;
+  }
+
+  .info h1 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .info p {
+    margin: 4px 0 0;
+    opacity: 0.7;
+  }
+
+  .panel {
+    position: fixed;
+    z-index: 10;
+    top: 1%;
+    left: 1%;
+    width: min(360px, 92vw);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid rgba(197, 169, 255, 0.25);
+    border-radius: 8px;
+    background: rgba(5, 7, 13, 0.92);
+    font-size: 14px;
+  }
+
+  .panel[hidden] {
+    display: none;
+  }
+
+  .panel > header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+
+  .panel h2 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+
+  .panel p {
+    margin: 0 0 8px;
+    line-height: 1.5;
+  }
+
+  .panel p.caption {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  .panel img,
+  .panel canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  .panel .scope {
+    display: block;
+    width: 100%;
+    height: 120px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    background: #05070d;
+    image-rendering: pixelated;
+  }
+
+  .panel .feed {
+    position: relative;
+    background: #000;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .panel .feed video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    opacity: 0.01;
+    pointer-events: none;
+  }
+
+  .dbm {
+    margin-right: auto;
+    vertical-align: middle;
+    font-size: 11px;
+    opacity: 0.65;
+  }
+
+  .signal {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 11px;
+  }
+
+  .signal i {
+    display: block;
+    width: 3px;
+    background: #9ae6a0;
+    border-radius: 1px;
+  }
+
+  .signal i.off {
+    background: rgba(197, 169, 255, 0.2);
+  }
+
+  .signal[data-level="2"] i:not(.off) {
+    background: #ffd9a0;
+  }
+
+  .signal[data-level="1"] i:not(.off) {
+    background: #ff8a8a;
+  }
+
+  .panel button {
+    all: unset;
+    color: #c5a9ff;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
