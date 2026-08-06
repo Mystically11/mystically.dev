@@ -15,87 +15,99 @@ const { tracks } = Astro.props;
 ---
 
 <section class="player" data-player>
-  <div class="now-playing">
-    <p class="title" data-title>{tracks[0]?.title ?? "nothing loaded"}</p>
-    <p class="artist" data-artist>{tracks[0]?.artist ?? ""}</p>
-  </div>
-
-  <div class="seek">
-    <input
-      type="range"
-      min="0"
-      max="0"
-      step="0.01"
-      value="0"
-      data-seek
-      aria-label="Seek"
-    />
-    <div class="times">
-      <span data-current>0:00</span>
-      <span data-duration>0:00</span>
+  <div class="deck">
+    <div class="now-playing">
+      <p class="title" data-title>{tracks[0]?.title ?? "nothing loaded"}</p>
+      <p class="artist" data-artist>{tracks[0]?.artist ?? ""}</p>
     </div>
-  </div>
 
-  <div class="controls">
-    <Button
-      data-prev
-      size="sm"
-      reveal="none"
-      label="prev"
-      desc="Previous track"
-      icon="icon-fast-rewind"
-      reveal="text"
-    />
-    <Button
-      data-toggle
-      size="sm"
-      reveal="none"
-      label="play"
-      desc="Play or pause"
-      icon="icon-play"
-      reveal="text"
-    />
-    <Button
-      data-next
-      size="sm"
-      reveal="none"
-      label="next"
-      desc="Next track"
-      icon="icon-fast-forward"
-      reveal="text"
-    />
-    <div class="ml-auto flex items-center">
-      <span class="icon-volume-up text-2xl mr-1"></span>
+    <div class="seek">
       <input
         type="range"
         min="0"
-        max="1"
+        max="0"
         step="0.01"
-        value="1"
-        data-volume
-        aria-label="Volume"
+        value="0"
+        data-seek
+        aria-label="Seek"
       />
+      <div class="times">
+        <span data-current>0:00</span>
+        <span data-duration>0:00</span>
+      </div>
     </div>
+
+    <div class="controls">
+      <Button
+        data-prev
+        size="sm"
+        reveal="none"
+        label="prev"
+        desc="Previous track"
+        icon="icon-fast-rewind"
+        reveal="text"
+      />
+      <Button
+        data-toggle
+        size="sm"
+        reveal="none"
+        label="play"
+        desc="Play or pause"
+        icon="icon-play"
+        reveal="text"
+      />
+      <Button
+        data-next
+        size="sm"
+        reveal="none"
+        label="next"
+        desc="Next track"
+        icon="icon-fast-forward"
+        reveal="text"
+      />
+      <div class="ml-auto flex items-center">
+        <span class="icon-volume-up text-2xl mr-1"></span>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.01"
+          value="1"
+          data-volume
+          aria-label="Volume"
+        />
+      </div>
+    </div>
+
+    <ol class="tracklist" data-tracklist>
+      {
+        tracks.map((track, i) => (
+          <li>
+            <button type="button" class="track" data-track={i}>
+              <span>{track.title}</span>
+              {track.artist && <span class="artist">{track.artist}</span>}
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+
+    <label class="btn upload" data-size="sm">
+      <span class="icon-playlist-add align-middle mr-1 text-2xl"></span>
+      add files
+      <input
+        type="file"
+        accept="audio/*,.lrc,.json,.txt"
+        multiple
+        data-upload
+      />
+    </label>
   </div>
 
-  <ol class="tracklist" data-tracklist>
-    {
-      tracks.map((track, i) => (
-        <li>
-          <button type="button" class="track" data-track={i}>
-            <span>{track.title}</span>
-            {track.artist && <span class="artist">{track.artist}</span>}
-          </button>
-        </li>
-      ))
-    }
-  </ol>
-
-  <label class="btn upload" data-size="sm">
-    <span class="icon-playlist-add align-middle mr-1 text-2xl"></span>
-    add files
-    <input type="file" accept="audio/*" multiple data-upload />
-  </label>
+  <aside class="lyrics" data-lyrics hidden>
+    <p class="lyrics-status" data-lyrics-status></p>
+    <div class="lines" data-lines></div>
+  </aside>
 
   <script
     type="application/json"
@@ -106,10 +118,9 @@ const { tracks } = Astro.props;
 
 <style>
   .player {
-    width: min(560px, 90vw);
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    align-items: stretch;
+    gap: 20px;
 
     background-color: rgba(0, 0, 16, 0.5);
     backdrop-filter: blur(10px);
@@ -133,6 +144,13 @@ const { tracks } = Astro.props;
 
   .player[data-dragging] * {
     pointer-events: none;
+  }
+
+  .deck {
+    width: min(560px, 90vw);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .now-playing .title {
@@ -176,6 +194,75 @@ const { tracks } = Astro.props;
   .controls input[type="range"] {
     width: 100px;
     margin-left: auto;
+  }
+
+  .lyrics {
+    width: min(380px, 90vw);
+    height: min(60vh, 520px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .lyrics[hidden] {
+    display: none;
+  }
+
+  .lyrics-status {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.6;
+  }
+
+  .lyrics-status:empty {
+    display: none;
+  }
+
+  .lines {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 40%;
+    line-height: 1.4;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 18%,
+      black 82%,
+      transparent
+    );
+  }
+
+  .lines:empty {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    .player {
+      flex-direction: column;
+    }
+
+    .lyrics {
+      width: auto;
+      height: auto;
+      padding-left: 0;
+      padding-top: 16px;
+      border-left: none;
+      border-top: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lines {
+      flex: none;
+      max-height: 34vh;
+    }
   }
 
   .tracklist {
@@ -242,8 +329,87 @@ const { tracks } = Astro.props;
   }
 </style>
 
+<style is:global>
+  .lyrics .line {
+    margin: 0;
+    opacity: 0.3;
+    transition: opacity 0.3s var(--anim-emphasized);
+  }
+
+  .lyrics .line[data-active] {
+    opacity: 1;
+    font-weight: 500;
+  }
+
+  .lyrics .token {
+    --bump: 1.28;
+    display: inline-block;
+    white-space: pre-wrap;
+    transform-origin: center bottom;
+    border-radius: 6px;
+    padding: 0 0.15em;
+    margin: 0 -0.15em;
+    transition:
+      color 0.15s linear,
+      background-color 0.15s linear;
+  }
+
+  .lyrics .line[data-plain] .token {
+    --bump: 1.05;
+    transform-origin: left center;
+  }
+
+  .lyrics .token[data-sung] {
+    color: var(--color-accent);
+  }
+
+  .lyrics .token[data-sung="now"] {
+    color: #000;
+    background-color: var(--color-accent);
+    animation: lyric-bump 0.45s var(--anim-emphasized);
+  }
+
+  .lyrics .line[data-plain] .token[data-sung="now"] {
+    color: white;
+    background-color: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+  @keyframes lyric-bump {
+    0% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(var(--bump));
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lyrics .line {
+      transition: none;
+    }
+
+    .lyrics .token[data-sung="now"] {
+      animation: none;
+    }
+  }
+</style>
+
 <script>
-  type Track = { title: string; artist?: string; src: string };
+  import { activeLine, parse, type Lyrics } from "../../lib/lyrics";
+
+  type Track = { title: string; artist?: string; src: string; file?: File };
+
+  const AUDIO = /\.(mp3|m4a|aac|flac|ogg|opus|wav|weba?)$/i;
+  const LYRIC = /\.(lrc|json|txt)$/i;
+
+  const stem = (name: string) => name.replace(/\.[^.]+$/, "");
+  const key = (name: string) =>
+    stem(name)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
 
   function setup() {
     const root = document.querySelector<HTMLElement>("[data-player]");
@@ -264,10 +430,185 @@ const { tracks } = Astro.props;
     const toggleIcon = toggle.querySelector<HTMLElement>(".btn-icon")!;
     const toggleText = toggle.querySelector<HTMLElement>(".btn-text")!;
 
+    const panel = root.querySelector<HTMLElement>("[data-lyrics]")!;
+    const linesBox = root.querySelector<HTMLElement>("[data-lines]")!;
+    const status = root.querySelector<HTMLElement>("[data-lyrics-status]")!;
+
     const audio = new Audio();
     audio.preload = "metadata";
     let index = -1;
     let scrubbing = false;
+
+    const cache = new Map<number, Lyrics | null>();
+    const dropped = new Map<string, Lyrics>();
+    let shown: Lyrics | null = null;
+    let lineEls: HTMLElement[] = [];
+    let tokenEls: HTMLElement[][] = [];
+    let litLine = -1;
+    let litToken = -1;
+    let ticking = false;
+
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function say(text: string) {
+      status.textContent = text;
+      panel.hidden = !text && !lineEls.length;
+    }
+
+    function render(lyrics: Lyrics | null) {
+      shown = lyrics;
+      linesBox.replaceChildren();
+      lineEls = [];
+      tokenEls = [];
+      litLine = -1;
+      litToken = -1;
+
+      if (!lyrics) {
+        panel.hidden = !status.textContent;
+        return;
+      }
+
+      for (const line of lyrics.lines) {
+        const el = document.createElement("p");
+        el.className = "line";
+        if (!lyrics.words) el.dataset.plain = "";
+        if (!lyrics.synced) el.dataset.active = "";
+
+        const spans = line.tokens.map((token) => {
+          const span = document.createElement("span");
+          span.className = "token";
+          span.textContent = token.text;
+          el.append(span);
+          return span;
+        });
+
+        lineEls.push(el);
+        tokenEls.push(spans);
+        linesBox.append(el);
+      }
+
+      panel.hidden = false;
+      paint(audio.currentTime);
+    }
+
+    function paint(time: number) {
+      if (!shown?.synced) return;
+
+      const line = activeLine(shown, time);
+
+      if (line !== litLine) {
+        if (litLine >= 0) {
+          delete lineEls[litLine].dataset.active;
+          for (const span of tokenEls[litLine]) delete span.dataset.sung;
+        }
+        litToken = -1;
+        litLine = line;
+
+        if (line >= 0) {
+          const el = lineEls[line];
+          el.dataset.active = "";
+          if (!shown.words) tokenEls[line][0].dataset.sung = "now";
+          linesBox.scrollTo({
+            top: el.offsetTop - linesBox.clientHeight / 2 + el.offsetHeight / 2,
+            behavior: smooth ? "smooth" : "auto",
+          });
+        }
+      }
+
+      if (line < 0 || !shown.words) return;
+
+      const tokens = shown.lines[line].tokens;
+      let at = -1;
+      for (let i = 0; i < tokens.length; i++) {
+        if (tokens[i].start <= time) at = i;
+        else break;
+      }
+      if (at === litToken) return;
+
+      const spans = tokenEls[line];
+      for (let i = 0; i < spans.length; i++) {
+        if (i < at) spans[i].dataset.sung = "";
+        else if (i === at) spans[i].dataset.sung = "now";
+        else delete spans[i].dataset.sung;
+      }
+      litToken = at;
+    }
+
+    function tick() {
+      if (!ticking) return;
+      paint(audio.currentTime);
+      requestAnimationFrame(tick);
+    }
+
+    function startTicking() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(tick);
+    }
+
+    async function metadata(track: Track) {
+      if (!track.file) {
+        return { title: track.title, artist: track.artist, album: undefined };
+      }
+      try {
+        const { parseBlob } = await import("music-metadata");
+        const { common } = await parseBlob(track.file, { duration: false });
+        return {
+          title: common.title || track.title,
+          artist: common.artist,
+          album: common.album,
+        };
+      } catch {
+        return { title: track.title, artist: track.artist, album: undefined };
+      }
+    }
+
+    async function lookup(i: number) {
+      const track = tracks[i];
+      const tags = await metadata(track);
+      if (index !== i) return null;
+
+      const query = new URLSearchParams({ track: tags.title });
+      if (tags.artist) query.set("artist", tags.artist);
+      if (tags.album) query.set("album", tags.album);
+      if (Number.isFinite(audio.duration)) {
+        query.set("duration", String(audio.duration));
+      }
+
+      const response = await fetch(`/api/lyrics?${query}`);
+      if (!response.ok) return null;
+      return (await response.json()) as Lyrics;
+    }
+
+    async function lyricsFor(i: number) {
+      if (cache.has(i)) {
+        render(cache.get(i)!);
+        say(cache.get(i) ? "" : "no lyrics found");
+        return;
+      }
+
+      const name = key(tracks[i].title);
+      for (const [from, local] of dropped) {
+        if (!near(name, from)) continue;
+        attach(i, local);
+        return;
+      }
+
+      render(null);
+      say("looking for lyrics…");
+
+      let found: Lyrics | null = null;
+      try {
+        found = await lookup(i);
+      } catch {
+        found = null;
+      }
+      if (index !== i || cache.has(i)) return;
+
+      cache.set(i, found);
+      render(found);
+      say(found ? "" : "no lyrics found");
+    }
 
     const fmt = (s: number) =>
       Number.isFinite(s)
@@ -292,6 +633,8 @@ const { tracks } = Astro.props;
           String(Number(el.dataset.track) === index),
         );
       });
+
+      lyricsFor(index);
 
       if (play) audio.play();
     }
@@ -318,12 +661,53 @@ const { tracks } = Astro.props;
 
     root.querySelectorAll<HTMLElement>("[data-track]").forEach(row);
 
+    function near(a: string, b: string) {
+      return a === b || (a.length > 3 && b.length > 3 && (a.includes(b) || b.includes(a)));
+    }
+
+    function attach(i: number, lyrics: Lyrics) {
+      cache.set(i, lyrics);
+      if (i !== index) return;
+      render(lyrics);
+      say("");
+    }
+
+    async function addLyricFile(file: File) {
+      let lyrics: Lyrics;
+      try {
+        lyrics = parse(await file.text());
+      } catch {
+        return;
+      }
+      if (!lyrics.lines.length) {
+        say(`${file.name}: no timed lines in there`);
+        return;
+      }
+
+      const name = key(file.name);
+      dropped.set(name, lyrics);
+
+      const hits = tracks.filter((track, i) => {
+        if (!near(key(track.title), name)) return false;
+        attach(i, lyrics);
+        return true;
+      });
+
+      if (!hits.length && index >= 0) attach(index, lyrics);
+      else if (!hits.length) say(`${file.name}: load a track to see it`);
+    }
+
     function addFiles(files: Iterable<File>) {
       for (const file of files) {
-        if (!file.type.startsWith("audio/")) continue;
-        const track = {
-          title: file.name.replace(/\.[^.]+$/, ""),
+        if (LYRIC.test(file.name)) {
+          addLyricFile(file);
+          continue;
+        }
+        if (!file.type.startsWith("audio/") && !AUDIO.test(file.name)) continue;
+        const track: Track = {
+          title: stem(file.name),
           src: URL.createObjectURL(file),
+          file,
         };
         tracks.push(track);
 
@@ -371,6 +755,7 @@ const { tracks } = Astro.props;
     seek.addEventListener("change", () => {
       audio.currentTime = Number(seek.value);
       scrubbing = false;
+      paint(audio.currentTime);
     });
 
     volume.addEventListener("input", () => {
@@ -386,25 +771,26 @@ const { tracks } = Astro.props;
       seek.value = String(audio.currentTime);
       current.textContent = fmt(audio.currentTime);
     });
-    audio.addEventListener(
-      "play",
-      () => (
-        (toggleText.textContent = "pause"),
-        toggleIcon.classList.replace("icon-play", "icon-pause")
-      ),
-    );
-    audio.addEventListener(
-      "pause",
-      () => (
-        (toggleText.textContent = "play"),
-        toggleIcon.classList.replace("icon-pause", "icon-play")
-      ),
-    );
+    audio.addEventListener("play", () => {
+      toggleText.textContent = "pause";
+      toggleIcon.classList.replace("icon-play", "icon-pause");
+      startTicking();
+    });
+    audio.addEventListener("pause", () => {
+      toggleText.textContent = "play";
+      toggleIcon.classList.replace("icon-pause", "icon-play");
+      ticking = false;
+    });
     audio.addEventListener("ended", () => load(index + 1, true));
 
-    document.addEventListener("astro:before-swap", () => audio.pause(), {
-      once: true,
-    });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        ticking = false;
+        audio.pause();
+      },
+      { once: true },
+    );
   }
 
   document.addEventListener("DOMContentLoaded", setup);
