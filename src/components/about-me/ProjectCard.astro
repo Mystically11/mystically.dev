@@ -6,13 +6,10 @@ interface Props {
   description?: string;
   image?: ImageMetadata;
   link?: string;
-  icon?: string;
 }
 
-const { title, description, image, link, icon } = Astro.props;
+const { title, description, image, link } = Astro.props;
 
-/* Phone screenshots (9:16 and taller) blow out a masonry column, so cap how
-   portrait the media is allowed to render and crop the rest from the bottom. */
 const MIN_MEDIA_RATIO = 4 / 5;
 const mediaRatio = image
   ? Math.max(image.width / image.height, MIN_MEDIA_RATIO)
@@ -52,7 +49,6 @@ const wrapperProps = link
 
     <div class="content">
       <h3 class="headline">
-        {icon && <span class={`${icon} headline-icon`} aria-hidden="true" />}
         {title}
       </h3>
       {description && <p class="text-sm">{description}</p>}
@@ -171,12 +167,6 @@ const wrapperProps = link
 
   .card[data-plain="true"] .headline {
     color: var(--on-container);
-  }
-
-  .headline-icon {
-    font-size: 1.4rem;
-    flex-shrink: 0;
-    color: var(--color-accent);
   }
 
   .fab {

@@ -6,8 +6,34 @@ import ProjectCard from "../../components/about-me/ProjectCard.astro";
 import MyPayIndia from "../../assets/images/projects/mypayindia.webp";
 import MyPayIndiaAndroid from "../../assets/images/projects/mypayindia_android.webp";
 import Pathlet from "../../assets/images/projects/pathlet.webp";
+import Mystically from "../../assets/images/projects/mystically_dev.webp";
+import MartinasShop from "../../assets/images/projects/martinas_shop.webp";
+import Spacering from "../../assets/images/projects/spacering.webp";
+import Sipcolon3 from "../../assets/images/projects/sipcolon3.webp";
+import Flutterkiosk from "../../assets/images/projects/flutterkiosk.webp";
 
 const projects = [
+  {
+    title: "this website!",
+    description: "you're here right now",
+    image: Mystically,
+  },
+
+  {
+    title: "spacering",
+    description:
+      'I wanted to make a literal web "ring". A WebGL practice project',
+    image: Spacering,
+    link: "../../spacering",
+  },
+
+  {
+    title: "Martina's Shop",
+    description: "Also a WebGL and MyPayIndia Merchants API practice project",
+    image: MartinasShop,
+    link: "../../shop",
+  },
+
   {
     title: "MyPayIndia",
     description: "The Future of Online Banking",
@@ -27,6 +53,20 @@ const projects = [
     description: "Step counter written in Jetpack Compose",
     image: Pathlet,
     link: "https://github.com/Mystically11/pathlet",
+  },
+
+  {
+    title: "sip:3",
+    description: "Linux SIP client written in Qt (work in progress)",
+    image: Sipcolon3,
+  },
+
+  {
+    title: "Flutterkiosk",
+    description:
+      "Google Home alternative written in Flutter (work in progress, I don't know if I'll finish this one)",
+    image: Flutterkiosk,
+    link: "https://cdn.mystically.dev/videos/projects/fk/showcase.mp4",
   },
 ];
 ---
