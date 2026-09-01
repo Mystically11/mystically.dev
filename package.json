@@ -12,14 +12,14 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@astrojs/node": "^11.0.2",
-    "@tailwindcss/vite": "^4.3.1",
-    "astro": "^7.0.0",
+    "@astrojs/node": "^11.1.5",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.10",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
     "postgres": "^3.4.9",
     "sharp": "^0.34.5",
-    "tailwindcss": "^4.3.1",
+    "tailwindcss": "^4.3.3",
     "three": "0.161.0"
   },
   "devDependencies": {
