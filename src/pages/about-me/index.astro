@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 import Changelog from "../../components/about-me/Changelog.astro";
+import EmbedBadge from "../../components/about-me/EmbedBadge.astro";
 import SocialIcon from "../../components/about-me/SocialIcon.astro";
 import TuckedNav from "../../components/TuckedNav.astro";
 
@@ -160,12 +161,11 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
         <div
           class="mt-8 flex flex-wrap items-center justify-center gap-2 xl:fixed xl:bottom-4 xl:left-4 xl:z-10 xl:m-0 xl:items-end xl:justify-start xl:gap-4"
         >
-          <a href="https://mystically.dev"
-            ><img
-              src="https://cdn.mystically.dev/martina8831.gif"
-              alt="Mystically.dev 88x31"
-            /></a
-          >
+          <EmbedBadge
+            href="https://mystically.dev"
+            src="https://cdn.mystically.dev/martina8831.gif"
+            alt="mystically.dev 88x31"
+          />
         </div>
       </div>
     </main>

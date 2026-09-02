@@ -1,0 +1,143 @@
+---
+import Button from "./Button.astro";
+
+type Props = {
+  href: string;
+  src: string;
+  alt: string;
+  title?: string;
+};
+
+const { href, src, alt, title = "Put me on your site!" } = Astro.props;
+
+const code = `<a href="${href}">
+<img 
+src="${src}" 
+alt="${alt}"/>
+</a>`;
+---
+
+<div class="embed-badge">
+  <button
+    type="button"
+    class="embed-badge-open"
+    aria-haspopup="dialog"
+    aria-label={`${alt} embed code`}
+  >
+    <img src={src} alt={alt} />
+  </button>
+
+  <dialog class="embed-badge-dialog" aria-labelledby="embed-badge-title">
+    <header class="embed-badge-header">
+      <h2 id="embed-badge-title" tabindex="-1" class="text-2xl font-semibold">
+        {title}
+      </h2>
+      <Button
+        class="embed-badge-close px-2 py-1"
+        icon="icon-close"
+        reveal="text"
+        label="close"
+        desc="Close the embed code"
+      />
+    </header>
+
+    <pre class="embed-badge-code"><code>{code}</code></pre>
+
+    <div class="embed-badge-actions">
+      <Button class="embed-badge-copy" label="copy" reveal="none" />
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .embed-badge-open {
+    cursor: pointer;
+  }
+
+  .embed-badge-dialog {
+    margin: auto;
+    max-width: min(90vw, 40rem);
+    color: white;
+    background-color: rgba(0, 0, 16, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid white;
+  }
+
+  .embed-badge-dialog::backdrop {
+    background: rgba(0, 0, 16, 0.4);
+  }
+
+  .embed-badge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .embed-badge-code {
+    margin: 12px 0;
+    padding: 10px 14px;
+    text-align: left;
+    overflow-x: auto;
+    border: 2px solid white;
+    border-radius: 12px;
+  }
+
+  .embed-badge-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .embed-badge-actions :global(.btn) {
+    padding: 8px 16px;
+  }
+</style>
+
+<script>
+  function embedBadge() {
+    const root = document.querySelector<HTMLElement>(".embed-badge");
+    const dialog = root?.querySelector<HTMLDialogElement>(
+      ".embed-badge-dialog",
+    );
+    const open = root?.querySelector<HTMLButtonElement>(".embed-badge-open");
+    const close = root?.querySelector<HTMLButtonElement>(".embed-badge-close");
+    const copy = root?.querySelector<HTMLButtonElement>(".embed-badge-copy");
+    const code = root?.querySelector<HTMLElement>(".embed-badge-code code");
+
+    if (!dialog || !open || !close || !copy || !code) return;
+
+    const label = copy.querySelector<HTMLElement>(".btn-text");
+    let resetLabel: ReturnType<typeof setTimeout>;
+
+    open.onclick = () => {
+      dialog.showModal();
+      dialog
+        .querySelector<HTMLElement>("#embed-badge-title")
+        ?.focus({ preventScroll: true });
+    };
+
+    close.onclick = () => dialog.close();
+
+    dialog.onclose = () => {
+      open.focus();
+      if (label) label.textContent = "copy";
+    };
+
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        if (label) label.textContent = "copied!";
+      } catch {
+        if (label) label.textContent = "failed to copy";
+      }
+      clearTimeout(resetLabel);
+      resetLabel = setTimeout(() => {
+        if (label) label.textContent = "copy";
+      }, 2000);
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", embedBadge);
+  document.addEventListener("astro:page-load", embedBadge);
+</script>
