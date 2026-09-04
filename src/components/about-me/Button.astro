@@ -147,4 +147,12 @@ const tagProps = click
       max-inline-size: 150px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn-icon,
+    .btn-text {
+      transition: none;
+    }
+  }
 </style>

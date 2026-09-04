@@ -491,14 +491,15 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
       }
       .right-section {
         position: absolute;
-        left: 55%;
+        right: -6rem;
         top: 0;
-        width: 50%;
+        width: 60rem;
         height: 100%;
         background-image: var(--marti-cover);
-        background-size: 150% auto;
+        background-size: auto 140%;
         background-repeat: no-repeat;
         background-position: 10% 10%;
+        animation: floatBg 3s ease-in-out infinite alternate;
         mask-image: linear-gradient(
           to right,
           transparent 0%,
@@ -512,6 +513,15 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
           #000010 50%,
           #000010 100%
         );
+      }
+
+      @keyframes floatBg {
+        0% {
+          background-position: 10% 10%;
+        }
+        100% {
+          background-position: 10% 15%;
+        }
       }
 
       @keyframes float {
@@ -568,11 +578,10 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
           z-index: -1;
           opacity: 1;
           background: var(--marti-cover);
-          background-size: cover;
-          background-position: 25%;
+          background-size: auto 125%;
+          background-position: 25% 0%;
           background-repeat: no-repeat;
-          filter: blur(3px) brightness(0.4);
-          transform: scale(1.08);
+          filter: blur(4px) brightness(0.5);
         }
 
         .right-section,

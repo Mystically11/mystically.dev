@@ -69,4 +69,15 @@ const icon = icons[platform];
       color: #c6aaff;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link {
+      transition: none;
+    }
+
+    a:hover .link-left,
+    a:hover .link-right {
+      transform: none;
+    }
+  }
 </style>
