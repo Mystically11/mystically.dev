@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 
 import trends from "/src/assets/boot/trends.png";
-import roid from "/src/assets/boot/roid.gif";
 
 const intelligence = Math.floor(Math.random() * 101);
 const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
@@ -43,25 +42,17 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
       </div>
     </div>
 
-    <div class="block md:hidden">
-      <p class="text-center mt-[250px] font-['Google Sans Flex'] text-[26px]">
-        powered by<br />
-        <span class="font-bold">Andy Roid</span><br />
-      </p>
-      <div class="flex justify-center items-center ml-[30px]">
-        <Image
-          id="roid"
-          src={roid}
-          alt="Andy Roid mascot animated logo"
-          width={300}
-          height={300}
-        />
+    <div
+      class="flex flex-col justify-center items-center min-h-screen md:hidden"
+    >
+      <p class="icon-paw text-accent text-4xl mb-4"></p>
+      <div class="w-48 bg-neutral-900 rounded-full h-1 overflow-hidden">
+        <div
+          id="mobile-progress"
+          class="bg-accent h-1 rounded-full w-0 transition-all duration-400 ease-out"
+        >
+        </div>
       </div>
-      <noscript>
-        <h2 class="text-yellow-400 font-['Figtree'] text-[20px] text-center">
-          please enable JavaScript for this site to work
-        </h2>
-      </noscript>
     </div>
   </main>
 
@@ -75,6 +66,7 @@ const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
   <script is:inline>
     setTimeout(() => {
       document.getElementById("ok-text").innerHTML += "<br><br><br><br>ALL OK";
+      document.getElementById("mobile-progress").style.width = "100%";
     }, 1500);
 
     setTimeout(() => {
