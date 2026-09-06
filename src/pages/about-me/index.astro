@@ -10,13 +10,6 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
 ---
 
 <Base title="about me" lcpImageSrc={martiCover.src}>
-  <noscript>
-    <p>
-      Page not loading right? <a href="basic/about-me"
-        >Click here for the basic version</a
-      >
-    </p>
-  </noscript>
   <script is:inline>
     if (!sessionStorage.getItem("about-intro-seen")) {
       sessionStorage.setItem("about-intro-seen", "1");
@@ -36,6 +29,10 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
       }}
     >
       <div class="max-w-150" role="region" aria-label="About me">
+        <noscript>
+          Hey! Your browser does not seem to support JavaScript. Some things may
+          not work as intended.
+        </noscript>
         <h1 class="text-6xl mb-4 text-accent font-bold">
           <button type="button" id="greeting" class="greeting" aria-label="Hi"
             >hello!</button
@@ -425,7 +422,9 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
 
         :global(html.about-intro) .right-section {
           transform: translateX(100%) scale(1.5);
-          animation: slide-in 1.5s cubic-bezier(0.1, 1, 0.25, 1) forwards;
+          animation:
+            slide-in 1.5s cubic-bezier(0.1, 1, 0.25, 1) forwards,
+            floatBg 3s ease-in-out 1.5s infinite alternate;
         }
       }
 
@@ -496,9 +495,9 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
         width: 60rem;
         height: 100%;
         background-image: var(--marti-cover);
-        background-size: auto 140%;
+        background-size: auto 145%;
         background-repeat: no-repeat;
-        background-position: 10% 10%;
+        background-position: 0% 10%;
         animation: floatBg 3s ease-in-out infinite alternate;
         mask-image: linear-gradient(
           to right,
@@ -517,10 +516,10 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
 
       @keyframes floatBg {
         0% {
-          background-position: 10% 10%;
+          background-position: 0% 10%;
         }
         100% {
-          background-position: 10% 15%;
+          background-position: 0% 15%;
         }
       }
 
