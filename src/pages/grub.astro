@@ -2,18 +2,20 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="grub intersection">
+<Base title="Intersection">
   <main class="mt-25 h-screen text-[#ccc] flex items-center flex-col">
     <div>
-      <h1 class="text-3xl text-center font-thin mb-4">GRUB version 2.08</h1>
+      <h1 class="text-3xl text-center font-thin mb-4">
+        Please pick a destination
+      </h1>
     </div>
     <div
-      class="bootloader w-[90%] max-w-200 p-2.5 text-[20px] border-[3px] border-[#ccc] text-left pointer-events-none"
+      class="bootloader w-[90%] max-w-200 p-2.5 text-[20px] border-[3px] border-white rounded-lg text-left pointer-events-none"
       aria-live="polite"
       aria-atomic="true"
     >
       <ul
-        class="list-none p-0 pb-32 m-0 leading-5 *:min-h-6 *:border *:border-transparent *:transition-colors *:duration-50"
+        class="list-none p-0 pb-32 m-0 leading-5 *:min-h-6"
         role="listbox"
         aria-label="Boot options"
       >
@@ -40,7 +42,7 @@ import Base from "../layouts/Base.astro";
         </li>
       </ul>
     </div>
-    <div class="text-2xl max-w-200 text-center hidden lg:block">
+    <div class="text-xl max-w-200 text-center hidden lg:block">
       <p class="my-4">
         Use the ↑ and ↓ keys to select which entry is highlighted.
       </p>
@@ -49,9 +51,11 @@ import Base from "../layouts/Base.astro";
         before booting or 'c' for a command-line.
       </p>
     </div>
-    <div class="mobile-controls mt-4 lg:hidden flex gap-4">
+    <div
+      class="mobile-controls max-w-[90%] mt-4 lg:hidden flex gap-4 w-full font-bold"
+    >
       <button
-        class="py-2.5 px-1.25 text-[16px] border-[3px] border-[#ccc] rounded-none cursor-pointer bg-[#ccc] text-black transition-[background-color,box-shadow] duration-20 min-w-25 font-['VGA_DOS',sans-serif]"
+        class="mobile-button"
         aria-label="Move selection down"
         data-em-key="ArrowDown"
         data-em-code="ArrowDown"
@@ -59,13 +63,13 @@ import Base from "../layouts/Base.astro";
         ↓
       </button>
       <button
-        class="py-2.5 px-1.25 text-[16px] border-[3px] border-[#ccc] rounded-none cursor-pointer bg-[#ccc] text-black transition-[background-color,box-shadow] duration-20 min-w-25 font-['VGA_DOS',sans-serif]"
+        class="mobile-button"
         aria-label="Confirm selection"
         data-em-key="Enter"
         data-em-code="Enter">Enter</button
       >
       <button
-        class="py-2.5 px-1.25 text-[16px] border-[3px] border-[#ccc] rounded-none cursor-pointer bg-[#ccc] text-black transition-[background-color,box-shadow] duration-20 min-w-25 font-['VGA_DOS',sans-serif]"
+        class="mobile-button"
         aria-label="Move selection up"
         data-em-key="ArrowUp"
         data-em-code="ArrowUp"
@@ -169,27 +173,37 @@ import Base from "../layouts/Base.astro";
     }
   </script>
   <style>
-    @font-face {
-      font-family: VGA DOS;
-      src: url("/fonts/VGA.woff2") format("woff2");
-    }
-
     body {
       background-color: black;
-      font-family: VGA DOS !important;
+      color: white;
       overflow: hidden;
     }
 
+    .bootloader ul li {
+      border: 2px solid transparent;
+      color: #bbb;
+    }
+
     .bootloader ul li.active {
-      border: 2px solid #ccc;
-      background-color: #ccc;
+      border: 2px solid white;
+      background-color: white;
+      border-radius: 8px;
       color: black;
+      font-weight: bold;
     }
 
     .bootloader ul li.active::before {
       content: "> ";
       color: black;
       font-weight: bold;
+    }
+
+    .mobile-button {
+      background-color: white;
+      padding-block: 1rem;
+      color: black;
+      flex: 1;
+      border-radius: var(--radius-lg);
     }
   </style>
 </Base>

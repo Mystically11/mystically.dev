@@ -1,76 +1,91 @@
 ---
-import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-
-import trends from "/src/assets/boot/trends.png";
-
-const intelligence = Math.floor(Math.random() * 101);
-const muscles = Math.floor(Math.random() * (850 - 600 + 1) + 600);
 ---
 
-<Base title="loading... please wait">
-  <main
-    class="flex flex-col h-screen bg-black text-white overflow-hidden selection:bg-white selection:text-black"
-  >
-    <div class="hidden md:block">
-      <div class="flex justify-start items-start">
-        <Image src={trends} alt="Trends image" width={667} />
-      </div>
-
-      <div
-        class="mt-20 ml-1 text-2xl text-[#aaa] font-['VGA_DOS'] scale-y-125 origin-left flex flex-col gap-1"
+<Base title="mystically.dev">
+  <main class="flex flex-col h-screen bg-black text-white overflow-hidden">
+    <div class="flex flex-col justify-center items-center min-h-screen">
+      <svg
+        class="paw text-accent"
+        viewBox="0 0 256 256"
+        fill="currentColor"
+        aria-hidden="true"
       >
-        <p>optimized_bootloader2</p>
-        <p>Generic Motherboard 6000 rev. 0</p>
-        <p>
-          CPU:Non-Generic functioning(?) Frontal Lobe, Immediate intelligence {
-            intelligence
-          }
-        </p>
-        <p>Speed:1 per sometimes</p>
-        <p class="mt-2">Total Memory:\0</p>
-        <p class="mt-2">Peripherals: {muscles} muscles</p>
-        <p class="mt-4">Press &lt;NULL&gt; to run setup</p>
-
-        <noscript>
-          <p class="text-red-500">E0x01: JavaScript is not enabled.</p>
-        </noscript>
-        <p id="ok-text" aria-live="polite"></p>
-        <noscript>
-          <p><a href="/about-me" class="underline">Go to about me</a></p>
-        </noscript>
-      </div>
-    </div>
-
-    <div
-      class="flex flex-col justify-center items-center min-h-screen md:hidden"
-    >
-      <p class="icon-paw text-accent text-4xl mb-4"></p>
-      <div class="w-48 bg-neutral-900 rounded-full h-1 overflow-hidden">
-        <div
-          id="mobile-progress"
-          class="bg-accent h-1 rounded-full w-0 transition-all duration-400 ease-out"
-        >
-        </div>
-      </div>
+        <path
+          class="base"
+          d="M187.12 148.86a35.3 35.3 0 0 1-16.87-21.14a44 44 0 0 0-84.5 0A35.25 35.25 0 0 1 69 148.82A40 40 0 0 0 88 224a39.5 39.5 0 0 0 15.52-3.13a64.1 64.1 0 0 1 48.87 0a40 40 0 0 0 34.73-72Z"
+        ></path>
+        <circle class="thing1" cx="44" cy="108" r="28"></circle>
+        <circle class="thing2" cx="92" cy="60" r="28"></circle>
+        <circle class="thing3" cx="164" cy="60" r="28"></circle>
+        <circle class="thing4" cx="212" cy="108" r="28"></circle>
+      </svg>
+      <noscript
+        ><p class="text-center">
+          Hey! Your browser doesn't seem to support JavaScript. Things may not
+          work as intended, like automatic redirects. Click <a href="/about-me"
+            >here</a
+          > to go to the main page
+        </p></noscript
+      >
     </div>
   </main>
 
   <style>
-    @font-face {
-      font-family: VGA DOS;
-      src: url("/fonts/VGA.woff2") format("woff2");
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+    .paw {
+      width: 6rem;
+      height: 6rem;
+    }
+
+    .paw > * {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-name: paw-in;
+      animation-duration: 400ms;
+      animation-timing-function: var(
+        --anim-emphasized,
+        cubic-bezier(0.2, 0, 0, 1)
+      );
+      animation-fill-mode: both;
+    }
+    .thing1 {
+      animation-delay: 300ms;
+    }
+    .thing2 {
+      animation-delay: 350ms;
+    }
+    .thing3 {
+      animation-delay: 450ms;
+    }
+    .thing4 {
+      animation-delay: 500ms;
+    }
+
+    @keyframes paw-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .paw > * {
+        opacity: 1;
+        animation: none;
+      }
     }
   </style>
 
   <script is:inline>
     setTimeout(() => {
-      document.getElementById("ok-text").innerHTML += "<br><br><br><br>ALL OK";
-      document.getElementById("mobile-progress").style.width = "100%";
-    }, 1500);
-
-    setTimeout(() => {
       window.location.href = "grub";
-    }, 2000);
+    }, 1000);
   </script>
 </Base>

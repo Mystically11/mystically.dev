@@ -10,13 +10,35 @@ import Mystically from "../../assets/images/projects/mystically_dev.webp";
 import MartinasShop from "../../assets/images/projects/martinas_shop.webp";
 import Spacering from "../../assets/images/projects/spacering.webp";
 import Sipcolon3 from "../../assets/images/projects/sipcolon3.webp";
-import Flutterkiosk from "../../assets/images/projects/flutterkiosk.webp";
+import Composite from "../../assets/images/projects/composite.webp";
 
 const projects = [
   {
     title: "this website!",
     description: "you're here right now",
     image: Mystically,
+  },
+
+  {
+    title: "Composite",
+    description:
+      "Audio manipulation extension I made out of frustration because one I used to use asked me to pay to use it",
+    image: Composite,
+    link: "https://github.com/Mystically11/composite",
+  },
+
+  {
+    title: "MyPayIndia",
+    description: "The Future of Online Banking",
+    image: MyPayIndia,
+    link: "https://mypayindia.com",
+  },
+
+  {
+    title: "MyPayIndia Android",
+    description: "Android app for MyPayIndia",
+    image: MyPayIndiaAndroid,
+    link: "https://mypayindia.com/app/android",
   },
 
   {
@@ -35,20 +57,6 @@ const projects = [
   },
 
   {
-    title: "MyPayIndia",
-    description: "The Future of Online Banking",
-    image: MyPayIndia,
-    link: "https://mypayindia.com",
-  },
-
-  {
-    title: "MyPayIndia Android",
-    description: "Android app for MyPayIndia",
-    image: MyPayIndiaAndroid,
-    link: "https://mypayindia.com/app/android",
-  },
-
-  {
     title: "Pathlet",
     description: "Step counter written in Jetpack Compose",
     image: Pathlet,
@@ -59,14 +67,6 @@ const projects = [
     title: "sip:3",
     description: "Linux SIP client written in Qt (work in progress)",
     image: Sipcolon3,
-  },
-
-  {
-    title: "Flutterkiosk",
-    description:
-      "Google Home alternative written in Flutter (work in progress, I don't know if I'll finish this one)",
-    image: Flutterkiosk,
-    link: "https://cdn.mystically.dev/videos/projects/fk/showcase.mp4",
   },
 ];
 ---
@@ -112,6 +112,21 @@ const projects = [
     </div>
   </main>
 
+  <script>
+    const grid = document.querySelector(".projects-grid");
+
+    grid.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          grid.scrollLeft += e.deltaY;
+        }
+      },
+      { passive: false },
+    );
+  </script>
+
   <style>
     body {
       margin: 0;
@@ -141,12 +156,22 @@ const projects = [
       column-width: 300px;
       column-gap: 10px;
       padding: 40px;
+      height: 100vh;
       list-style: none;
       margin: 0;
+      overflow-x: auto;
     }
 
     .projects-grid li {
       break-inside: avoid;
+    }
+
+    .projects-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .projects-grid {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -189,9 +214,11 @@ const projects = [
       .projects-grid {
         flex: none;
         width: 100%;
+        height: auto;
         column-width: auto;
         column-count: 1;
         padding: 0;
+        overflow-x: visible;
       }
     }
   </style>
