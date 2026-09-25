@@ -7,6 +7,9 @@ import node from "@astrojs/node";
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      target: "es2015",
+    },
   },
   site: "https://mystically.dev",
   adapter: node({ mode: "standalone" }),
@@ -20,7 +23,7 @@ export default defineConfig({
       MYPAYINDIA_API_BASE: envField.string({
         context: "server",
         access: "secret",
-        default: "https://staging.mypayindia.com",
+        default: "https://mypayindia.com",
       }),
     },
   },

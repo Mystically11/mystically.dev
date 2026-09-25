@@ -4,7 +4,8 @@ import "../styles/global.css";
 const {
   title,
   lcpImageSrc,
-  description = "Hello! You can call me Martina (or Mystically). I'm a developer coding in Kotlin, Dart, HTML/CSS/JS and PHP.",
+  description = "Hello! You can call me Martina",
+  noRouter = false,
 } = Astro.props;
 ---
 
@@ -26,7 +27,7 @@ const {
     }
     <link
       rel="preload"
-      href="/fonts/googlesansflex.woff2"
+      href="/fonts/googlesansflex-basic.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -39,7 +40,7 @@ const {
     <meta property="og:title" content="mystically.dev" />
     <meta property="og:description" content=":3" />
     <meta property="og:image" content="https://mystically.dev/favicon.png" />
-    <ClientRouter />
+    {!noRouter && <ClientRouter />}
   </head>
   <body>
     <slot />
@@ -49,7 +50,7 @@ const {
 <style>
   @font-face {
     font-family: "Google Sans Flex";
-    src: url("/fonts/googlesansflex.woff2") format("woff2");
+    src: url("/fonts/googlesansflex-basic.woff2") format("woff2");
     font-display: block;
     font-weight: 1 1000;
     font-style: normal;

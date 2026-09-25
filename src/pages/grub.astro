@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Intersection">
+<Base title="Intersection" noRouter={true}>
   <main class="mt-25 h-screen text-[#ccc] flex items-center flex-col">
     <div>
       <h1 class="text-3xl text-center font-thin mb-4">
@@ -10,7 +10,7 @@ import Base from "../layouts/Base.astro";
       </h1>
     </div>
     <div
-      class="bootloader w-[90%] max-w-200 p-2.5 text-[20px] border-[3px] border-white rounded-lg text-left pointer-events-none"
+      class="bootloader w-[90%] max-w-200 p-2.5 text-[20px] border-[3px] border-white rounded-lg text-left"
       aria-live="polite"
       aria-atomic="true"
     >
@@ -19,26 +19,53 @@ import Base from "../layouts/Base.astro";
         role="listbox"
         aria-label="Boot options"
       >
-        <li class="active" aria-selected="true" data-grab-url="/about-me">
-          mystically.dev {import.meta.env.npm_package_version} (on /dev/nvme0n1p1)
+        <li
+          class="active"
+          role="option"
+          aria-selected="true"
+          data-grab-url="/about-me"
+        >
+          <a href="/about-me" aria-current="page">
+            mystically.dev {import.meta.env.npm_package_version} (on /dev/nvme0n1p1)
+          </a>
         </li>
-        <li data-grab-url="https://cdn.mystically.dev">
-          cdn.mystically.dev (on /dev/nvme0n1p2)
-        </li>
-        <li aria-selected="false" data-grab-url="https://mypayindia.com">
-          MyPayIndia (on https://mypayindia.com)
+        <li role="option" data-grab-url="https://cdn.mystically.dev">
+          <a href="https://cdn.mystically.dev">
+            cdn.mystically.dev (on /dev/nvme0n1p2)
+          </a>
         </li>
         <li
+          role="option"
+          aria-selected="false"
+          data-grab-url="https://mypayindia.com"
+        >
+          <a href="https://mypayindia.com">
+            MyPayIndia (on https://mypayindia.com)
+          </a>
+        </li>
+        <li
+          role="option"
           aria-selected="false"
           data-grab-url="https://www.youtube.com/watch?v=GKfr5S5Q3OY"
         >
-          Memory test (memtest86+)
+          <a
+            href="https://www.youtube.com/watch?v=GKfr5S5Q3OY"
+            rel="noopener noreferrer"
+          >
+            Memory test (memtest86+)
+          </a>
         </li>
         <li
+          role="option"
           aria-selected="false"
           data-grab-url="https://www.youtube.com/watch?v=3z7aiZa1qO4"
         >
-          Memory test (memtest86+, serial console 115200)
+          <a
+            href="https://www.youtube.com/watch?v=3z7aiZa1qO4"
+            rel="noopener noreferrer"
+          >
+            Memory test (memtest86+, serial console 115200)
+          </a>
         </li>
       </ul>
     </div>
@@ -203,6 +230,7 @@ import Base from "../layouts/Base.astro";
       padding-block: 1rem;
       color: black;
       flex: 1;
+      cursor: pointer;
       border-radius: var(--radius-lg);
     }
   </style>
