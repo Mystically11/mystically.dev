@@ -19,14 +19,12 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
 
 <Base title="about me/characters">
   <main class="section-wrapper" style={{ viewTransitionName: "page-content" }}>
-    <div
-      class="flex flex-1 flex-col gap-4 items-center text-center py-8 px-[5%]"
-    >
-      <h1 class="text-4xl lg:text-5xl text-accent font-bold">Martina</h1>
-      <p class="text-2xl">This is my persona on the internet.</p>
-      <p class="text-2xl">
+    <div class="intro">
+      <h1 class="title">Martina</h1>
+      <p class="lead">This is my persona on the internet.</p>
+      <p class="lead">
         If you plan to draw this character, you are under no conditions allowed
-        to include it in <span class="text-[#e57573] font-bold"
+        to include it in <span class="warning"
           >NSFW or fetish illustrations.</span
         >
       </p>
@@ -42,7 +40,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
           id="god-damn-horse"
         />
       </p>
-      <div class="hidden lg:block">
+      <div class="return-desktop">
         <Button
           click="/about-me"
           label="return"
@@ -117,7 +115,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
         alt="Martina Illustration 10"
         credit="https://bsky.app/profile/syberyen.bsky.social"
       />
-      <div class="flex justify-center lg:hidden">
+      <div class="return-mobile">
         <Button
           click="/about-me"
           label="return"
@@ -187,6 +185,57 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
       width: 100%;
       min-height: 100vh;
       align-items: center;
+    }
+
+    .intro {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem 5%;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 2.25rem;
+      line-height: 1.1111;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .lead {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .warning {
+      font-weight: 700;
+      color: #e57573;
+    }
+
+    .return-desktop {
+      display: none;
+    }
+
+    .return-mobile {
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (min-width: 1024px) {
+      .title {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .return-desktop {
+        display: block;
+      }
+
+      .return-mobile {
+        display: none;
+      }
     }
 
     .masonry-gallery {

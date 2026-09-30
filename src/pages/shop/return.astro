@@ -27,9 +27,9 @@ const detail = order
 
 <Base title="shop">
   <main>
-    <h1 class="text-4xl font-semibold">{headline}</h1>
-    {detail && <p class="text-[#c9ae95]">{detail}</p>}
-    <Button class="py-1" click="/shop">Return to the shop</Button>
+    <h1>{headline}</h1>
+    {detail && <p>{detail}</p>}
+    <Button class="return" click="/shop">Return to the shop</Button>
   </main>
 </Base>
 
@@ -45,5 +45,19 @@ const detail = order
     color: #f6e6d2;
     text-align: center;
     padding: 24px;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.1111;
+    font-weight: 600;
+  }
+
+  p {
+    color: #c9ae95;
+  }
+
+  .return {
+    padding-block: 0.25rem;
   }
 </style>

@@ -51,7 +51,7 @@ const wrapperProps = link
       <h3 class="headline">
         {title}
       </h3>
-      {description && <p class="text-sm">{description}</p>}
+      {description && <p>{description}</p>}
     </div>
 
     <span class="state" aria-hidden="true"></span>
@@ -141,6 +141,11 @@ const wrapperProps = link
 
   .content {
     padding: 16px 20px 20px 20px;
+  }
+
+  .content p {
+    font-size: 0.875rem;
+    line-height: 1.4286;
   }
 
   .card:not([data-plain="true"]) .content {

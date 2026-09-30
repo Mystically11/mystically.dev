@@ -82,13 +82,13 @@ const projects = [
 
 <Base title="about-me/showcase">
   <main
-    class="flex flex-col lg:flex-row lg:items-center w-full min-h-screen gap-6 lg:gap-0 px-4 py-8 lg:p-0 box-border"
+    class="page"
     style={{ viewTransitionName: "page-content" }}
   >
     <div class="text-section">
-      <h1 class="text-4xl lg:text-5xl text-accent font-semibold">Showcase</h1>
+      <h1 class="title">Showcase</h1>
       <p>Everything I made or work on</p>
-      <div class="hidden lg:block">
+      <div class="return-desktop">
         <Button
           click="/about-me"
           label="return"
@@ -109,7 +109,7 @@ const projects = [
       }
     </ul>
 
-    <div class="flex justify-center lg:hidden">
+    <div class="return-mobile">
       <Button
         click="/about-me"
         label="return"
@@ -142,6 +142,53 @@ const projects = [
       background: #000005;
       color: white;
       overflow: hidden;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      width: 100%;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .title {
+      font-size: 2.25rem;
+      line-height: 1.1111;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .return-desktop {
+      display: none;
+    }
+
+    .return-mobile {
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (min-width: 1024px) {
+      .page {
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+        padding: 0;
+      }
+
+      .title {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .return-desktop {
+        display: block;
+      }
+
+      .return-mobile {
+        display: none;
+      }
     }
 
     .text-section {

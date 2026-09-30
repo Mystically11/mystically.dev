@@ -40,7 +40,7 @@ if (creditLabel && !creditLabel.startsWith("@")) {
     </div>
     <a href={credit} target="_blank" class="credit">
       {creditLabel}
-      <span class="icon-arrow-up-right ml-1 align-middle"></span>
+      <span class="icon-arrow-up-right"></span>
     </a>
   </a>
   <style>
@@ -143,6 +143,8 @@ if (creditLabel && !creditLabel.startsWith("@")) {
       }
 
       span {
+        margin-left: 0.25rem;
+        vertical-align: middle;
         transition: transform 0.5s var(--anim-emphasized);
       }
     }

@@ -64,8 +64,8 @@ const { tracks } = Astro.props;
       icon="icon-fast-forward"
       reveal="text"
     />
-    <div class="ml-auto flex items-center">
-      <span class="icon-volume-up text-2xl mr-1"></span>
+    <div class="volume">
+      <span class="icon-volume-up"></span>
       <input
         type="range"
         min="0"
@@ -92,7 +92,7 @@ const { tracks } = Astro.props;
   </ol>
 
   <label class="btn upload" data-size="sm">
-    <span class="icon-playlist-add align-middle mr-1 text-2xl"></span>
+    <span class="icon-playlist-add"></span>
     add files
     <input type="file" accept="audio/*" multiple data-upload />
   </label>
@@ -176,6 +176,23 @@ const { tracks } = Astro.props;
   .controls input[type="range"] {
     width: 100px;
     margin-left: auto;
+  }
+
+  .volume {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .volume span,
+  .upload span {
+    margin-right: 0.25rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .upload span {
+    vertical-align: middle;
   }
 
   .tracklist {

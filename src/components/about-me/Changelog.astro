@@ -126,11 +126,11 @@ const formatDate = (iso: string) => {
   aria-labelledby="changelog-title"
 >
   <header class="changelog-header">
-    <h1 id="changelog-title" tabindex="-1" class="text-3xl font-semibold">
+    <h1 id="changelog-title" tabindex="-1">
       Changelog!
     </h1>
     <Button
-      class="px-2 py-1"
+      class="changelog-close"
       id="closeChangelog"
       icon="icon-close"
       reveal="text"
@@ -211,6 +211,13 @@ const formatDate = (iso: string) => {
 
   .changelog-header h1 {
     margin: 0;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  .changelog-close {
+    padding: 0.25rem 0.5rem;
   }
 
   .changelog-content {

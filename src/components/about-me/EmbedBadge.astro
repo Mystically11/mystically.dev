@@ -29,11 +29,11 @@ alt="${alt}"/>
 
   <dialog class="embed-badge-dialog" aria-labelledby="embed-badge-title">
     <header class="embed-badge-header">
-      <h2 id="embed-badge-title" tabindex="-1" class="text-2xl font-semibold">
+      <h2 id="embed-badge-title" tabindex="-1">
         {title}
       </h2>
       <Button
-        class="embed-badge-close px-2 py-1"
+        class="embed-badge-close"
         icon="icon-close"
         reveal="text"
         label="close"
@@ -73,6 +73,16 @@ alt="${alt}"/>
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  .embed-badge-header h2 {
+    font-size: 1.5rem;
+    line-height: 1.3333;
+    font-weight: 600;
+  }
+
+  .embed-badge-close {
+    padding: 0.25rem 0.5rem;
   }
 
   .embed-badge-code {

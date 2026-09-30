@@ -17,32 +17,32 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
     }
   </script>
   <div class="about-wrap">
-    <p class="absolute top-1 w-full text-center">
+    <p class="version">
       v{import.meta.env.npm_package_version}
     </p>
     <main
       id="main-content"
-      class="left-section slide-main flex flex-1 px-[5%] items-center"
+      class="left-section slide-main"
       style={{
         "--marti-cover": `url(${martiCover.src})`,
         viewTransitionName: "page-left",
       }}
     >
-      <div class="max-w-150" role="region" aria-label="About me">
+      <div class="intro" role="region" aria-label="About me">
         <noscript>
           Your browser doesn't seem to support JavaScript. Things may not work
           as intended.
         </noscript>
-        <h1 class="text-6xl mb-4 text-accent font-bold">
+        <h1 class="title">
           <button type="button" id="greeting" class="greeting" aria-label="Hi"
             >hello!</button
           >
         </h1>
-        <p class="leading-8 text-2xl mb-2">
-          You can call me <span class="text-accent font-bold">Martina</span>!
+        <p class="lead">
+          You can call me <span class="name">Martina</span>!
         </p>
-        <p class="leading-8 text-2xl mb-2"></p>
-        <p class="leading-8 text-xl mb-2">
+        <p class="lead"></p>
+        <p class="bio">
           I'm an 18 year old developer, artist, and musician. I primarily work
           on websites, Swift apps and Linux apps. I've also worked on Android
           apps and one time I tried to make an operating system in Rust
@@ -50,20 +50,20 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
           I'm also into 3D graphics and design!
         </p>
 
-        <p class="leading-8 text-xl mb-2">
+        <p class="bio">
           I can speak Czech, Slovak, and English, and I'm learning Mandarin
           Chinese and German!
         </p>
 
-        <p class="leading-8 text-xl mb-2">
+        <p class="bio">
           I am the CEO and lead developer of <a
             href="https://mypayindia.com"
-            class="font-bold underline"
+            class="link"
             tabindex="0">MyPayIndia</a
           >, the Future of Online Banking
         </p>
 
-        <div class="flex flex-wrap justify-center xl:justify-normal gap-6 mt-5">
+        <div class="socials">
           <SocialIcon
             link="https://youtube.com/Mystically"
             platform="youtube"
@@ -90,60 +90,73 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
           />
         </div>
 
-        <div
-          class="flex flex-wrap justify-center items-center gap-2 xl:justify-normal xl:items-baseline xl:gap-4 mt-8"
-          aria-label="Navigation buttons"
-        >
-          <div class="btn-floaty mr-1">
+        <div class="nav-buttons" aria-label="Navigation buttons">
+          <div class="btn-floaty">
             <Button
-              class="btn-tilt bg-[#f29cac] text-[#400101]"
-              style={{ "--tilt": "-4deg" }}
+              class="btn-tilt"
+              style={{
+                "--tilt": "-4deg",
+                backgroundColor: "#f29cac",
+                color: "#400101",
+              }}
               click="/about-me/dni"
               label="dni"
               reveal="none"
               transitionName="morph-dni"
             />
           </div>
-          <div class="btn-floaty mr-1" style={{ "--delay": "0.7s" }}>
+          <div class="btn-floaty" style={{ "--delay": "0.7s" }}>
             <Button
-              class="btn-tilt bg-[#a3afff] text-[#020f66]"
-              style={{ "--tilt": "-2deg" }}
+              class="btn-tilt"
+              style={{
+                "--tilt": "-2deg",
+                backgroundColor: "#a3afff",
+                color: "#020f66",
+              }}
               click="/about-me/characters"
               label="sona"
               reveal="none"
               transitionName="morph-sona"
             />
           </div>
-          <div class="btn-floaty mr-1" style={{ "--delay": "1.4s" }}>
+          <div class="btn-floaty" style={{ "--delay": "1.4s" }}>
             <Button
-              class="btn-tilt bg-[#e7e1b1] text-[#312f1f]"
-              style={{ "--tilt": "2deg" }}
+              class="btn-tilt"
+              style={{
+                "--tilt": "2deg",
+                backgroundColor: "#e7e1b1",
+                color: "#312f1f",
+              }}
               click="/about-me/showcase"
               label="showcase"
               reveal="none"
               transitionName="morph-showcase"
             />
           </div>
-          <div class="btn-floaty mr-1" style={{ "--delay": "2.1s" }}>
+          <div class="btn-floaty" style={{ "--delay": "2.1s" }}>
             <Button
-              class="btn-tilt bg-[#ffb27a] text-black"
-              style={{ "--tilt": "-2deg" }}
+              class="btn-tilt"
+              style={{
+                "--tilt": "-2deg",
+                backgroundColor: "#ffb27a",
+                color: "black",
+              }}
               click="/shop"
               label="shop"
               reveal="none"
               transitionName="morph-shop"
             />
           </div>
-          <div class="btn-floaty mr-1">
+          <div class="btn-floaty">
             <Button
-              class="btn-tilt starfield text-accent"
+              class="btn-tilt starfield"
               style={{ "--tilt": "-4deg" }}
               click="/spacering"
               label="spacering"
               reveal="none"
             />
           </div>
-          <div class="btn-floaty mr-1" style={{ "--delay": "0.7s" }}>
+          <div class="btn-floaty" style={{ "--delay": "0.7s" }}>
             <Button
               class="btn-tilt"
               style={{ "--tilt": "4deg" }}
@@ -155,9 +168,7 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
             />
           </div>
         </div>
-        <div
-          class="mt-8 flex flex-wrap items-center justify-center gap-2 xl:fixed xl:bottom-4 xl:left-4 xl:z-10 xl:m-0 xl:items-end xl:justify-start xl:gap-4"
-        >
+        <div class="badges">
           <EmbedBadge
             href="https://mystically.dev"
             src="https://cdn.mystically.dev/martina8831.gif"
@@ -414,6 +425,94 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
         position: relative;
       }
 
+      .version {
+        position: absolute;
+        top: 0.25rem;
+        width: 100%;
+        text-align: center;
+      }
+
+      .left-section {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        padding-inline: 5%;
+      }
+
+      .intro {
+        max-width: 37.5rem;
+      }
+
+      .title {
+        margin-bottom: 1rem;
+        font-size: 3.75rem;
+        line-height: 1;
+        font-weight: 700;
+        color: var(--color-accent);
+      }
+
+      .lead,
+      .bio {
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+        line-height: 2rem;
+      }
+
+      .bio {
+        font-size: 1.25rem;
+      }
+
+      .name {
+        font-weight: 700;
+        color: var(--color-accent);
+      }
+
+      .link {
+        font-weight: 700;
+        text-decoration-line: underline;
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 1.25rem;
+      }
+
+      .nav-buttons,
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      @media (min-width: 1280px) {
+        .socials {
+          justify-content: normal;
+        }
+
+        .nav-buttons {
+          justify-content: normal;
+          align-items: baseline;
+          gap: 1rem;
+        }
+
+        .badges {
+          position: fixed;
+          bottom: 1rem;
+          left: 1rem;
+          z-index: 10;
+          margin: 0;
+          align-items: flex-end;
+          justify-content: flex-start;
+          gap: 1rem;
+        }
+      }
+
       @media (prefers-reduced-motion: no-preference) and (min-width: 1281px) {
         :global(html.about-intro) .slide-main {
           transform: translateX(-80%) scale(2);
@@ -465,6 +564,7 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
       }
 
       .btn-floaty {
+        margin-right: 0.25rem;
         transform: translateX(4px);
         animation: float 5s ease-in-out infinite backwards;
         animation-delay: var(--delay, 0s);
@@ -480,6 +580,7 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
         }
       }
       .starfield {
+        color: var(--color-accent);
         background-color: #0a0e2a;
         background-image:
           radial-gradient(1.5px 1.5px at 18% 32%, #ffffff, transparent),

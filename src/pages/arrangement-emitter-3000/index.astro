@@ -7,12 +7,29 @@ const tracks: Track[] = [];
 ---
 
 <Base title="ARRANGEMENT EMITTER 3000™">
-  <main
-    class="bg-black flex flex-col min-h-screen items-center justify-center text-white"
-  >
+  <main>
     <div>
-      <h1 class="mb-5 text-3xl font-semibold">ARRANGEMENT EMITTER 3000™</h1>
+      <h1>ARRANGEMENT EMITTER 3000™</h1>
     </div>
     <MusicPlayer tracks={tracks} />
   </main>
 </Base>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: black;
+    color: white;
+  }
+
+  h1 {
+    margin-bottom: 1.25rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+</style>

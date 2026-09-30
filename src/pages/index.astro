@@ -3,10 +3,10 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="mystically.dev">
-  <main class="flex flex-col h-screen bg-black text-white overflow-hidden">
-    <div class="flex flex-col justify-center items-center min-h-screen">
+  <main class="landing">
+    <div class="center">
       <svg
-        class="paw text-accent"
+        class="paw"
         viewBox="0 0 256 256"
         fill="currentColor"
         aria-hidden="true"
@@ -21,7 +21,7 @@ import Base from "../layouts/Base.astro";
         <circle class="thing4" cx="212" cy="108" r="28"></circle>
       </svg>
       <noscript
-        ><p class="text-center">
+        ><p>
           Hey! Your browser doesn't seem to support JavaScript. Things may not
           work as intended, like automatic redirects. Click <a href="/about-me"
             >here</a
@@ -36,7 +36,26 @@ import Base from "../layouts/Base.astro";
       color: var(--color-accent);
       text-decoration: underline;
     }
+    .landing {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background-color: black;
+      color: white;
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
     .paw {
+      color: var(--color-accent);
       width: 6rem;
       height: 6rem;
     }

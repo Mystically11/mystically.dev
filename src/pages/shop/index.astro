@@ -10,12 +10,11 @@ export const prerender = false;
   <canvas id="scene"></canvas>
 
   <header class="hud">
-    <h1 class="flex items-center">
-      <span class="icon-map-pin-heart mr-2"></span>Martina's Shop
+    <h1>
+      <span class="icon-map-pin-heart"></span>Martina's Shop
     </h1>
-    <div class="hidden lg:block pointer-events-auto">
+    <div class="hud-return">
       <Button
-        class="py-1"
         click="/about-me"
         label="return"
         icon="icon-arrow-left"
@@ -43,7 +42,6 @@ export const prerender = false;
       <p id="buy-error" class="error" hidden></p>
       <Button
         id="buy-button"
-        class="w-full flex justify-center bg-[var(--warm)] text-[var(--panel)]"
         type="submit"
         label="purchase"
         iconPos="left"
@@ -116,9 +114,30 @@ export const prerender = false;
   }
 
   .hud h1 {
+    display: flex;
+    align-items: center;
     font-size: 22px;
     font-weight: 600;
     letter-spacing: 0.02em;
+  }
+
+  .hud h1 .icon-map-pin-heart {
+    margin-right: 0.5rem;
+  }
+
+  .hud-return {
+    display: none;
+    pointer-events: auto;
+  }
+
+  .hud-return .btn {
+    padding-block: 0.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hud-return {
+      display: block;
+    }
   }
 
   .hud p {
@@ -219,6 +238,13 @@ export const prerender = false;
 
   #buy-form input:focus {
     border-color: var(--warm);
+  }
+
+  #buy-button {
+    width: 100%;
+    justify-content: center;
+    background-color: var(--warm);
+    color: var(--panel);
   }
 
   #buy-button:disabled {

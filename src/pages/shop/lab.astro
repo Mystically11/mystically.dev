@@ -19,7 +19,7 @@ if (!import.meta.env.DEV) return new Response(null, { status: 404 });
     </section>
 
     <aside class="panel">
-      <div class="row flex-wrap">
+      <div class="row wrap">
         <label>
           model
           <select id="preset">
@@ -83,7 +83,7 @@ if (!import.meta.env.DEV) return new Response(null, { status: 404 });
       <p id="copy-note" class="note" hidden></p>
     </aside>
   </main>
-  <p class="text-white xl:hidden">
+  <p class="mobile-note">
     You must be crazy if you think this is supposed to work on mobile
   </p>
 
@@ -175,6 +175,20 @@ if (!import.meta.env.DEV) return new Response(null, { status: 404 });
     display: flex;
     gap: 10px;
     align-items: flex-end;
+  }
+
+  .row.wrap {
+    flex-wrap: wrap;
+  }
+
+  .mobile-note {
+    color: white;
+  }
+
+  @media (min-width: 1280px) {
+    .mobile-note {
+      display: none;
+    }
   }
 
   .row.toggles {
