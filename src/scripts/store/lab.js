@@ -303,7 +303,6 @@ export const PARTS = [
 ${formatParts(parts)}
 ];
 
-// src/scripts/store/models/${slug}.js, then add it to models/index.js
 `;
 }
 

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 
 interface Props {
   link?: string;
@@ -7,9 +7,17 @@ interface Props {
   alt: string;
   credit: string;
   creditName?: string;
+  transparent?: boolean;
 }
 
-const { link = null, image, alt, credit, creditName = null } = Astro.props;
+const {
+  link = null,
+  image,
+  alt,
+  credit,
+  creditName = null,
+  transparent = false,
+} = Astro.props;
 
 let creditLabel = creditName
   ? creditName
@@ -28,9 +36,11 @@ if (creditLabel && !creditLabel.startsWith("@")) {
     rel="noopener noreferrer"
   >
     <div class="frame">
-      <Image
+      <Picture
         src={image}
         alt={alt}
+        formats={["webp"]}
+        fallbackFormat={transparent ? "png" : "jpg"}
         width={720}
         widths={[240, 480, 720]}
         sizes="(max-width: 1024px) 90vw, 260px"

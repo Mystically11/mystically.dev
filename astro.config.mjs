@@ -5,8 +5,16 @@ import node from "@astrojs/node";
 // https://astro.build/config
 export default defineConfig({
   vite: {
+    plugins: [
+      {
+        name: "client-target",
+        configEnvironment(name) {
+          if (name === "client") return { build: { target: "es2015" } };
+        },
+      },
+    ],
     build: {
-      target: "es2015",
+      cssTarget: ["safari12", "ios12", "chrome80", "edge80", "firefox78"],
     },
   },
   site: "https://mystically.dev",

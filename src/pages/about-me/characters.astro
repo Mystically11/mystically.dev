@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 import CharacterImage from "../../components/about-me/CharacterImage.astro";
@@ -29,8 +29,10 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
         >
       </p>
       <p>
-        <Image
+        <Picture
           src={Horse}
+          formats={["webp"]}
+          fallbackFormat="jpg"
           alt="House looking ominously at you"
           width={600}
           quality={80}
@@ -89,6 +91,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
         link="https://toyhou.se/25474023.martina/gallery#106481655"
         image={Martina6}
         alt="Martina Illustration 6"
+        transparent
         credit="https://x.com/chiruu_2"
       />
       <CharacterImage

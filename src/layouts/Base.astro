@@ -4,6 +4,7 @@ import "../styles/global.css";
 const {
   title,
   lcpImageSrc,
+  lcpImageType,
   description = "Hello! You can call me Martina",
   noRouter = false,
 } = Astro.props;
@@ -21,6 +22,7 @@ const {
           rel="preload"
           as="image"
           href={lcpImageSrc}
+          type={lcpImageType}
           fetchpriority="high"
         />
       )

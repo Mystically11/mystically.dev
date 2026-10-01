@@ -1,14 +1,15 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 
 interface Props {
   title: string;
   description?: string;
   image?: ImageMetadata;
   link?: string;
+  transparent?: boolean;
 }
 
-const { title, description, image, link } = Astro.props;
+const { title, description, image, link, transparent = false } = Astro.props;
 
 const MIN_MEDIA_RATIO = 4 / 5;
 const mediaRatio = image
@@ -34,7 +35,13 @@ const wrapperProps = link
     {
       image && (
         <div class="media" style={`--media-ratio: ${mediaRatio}`}>
-          <Image src={image} alt={title} loading="lazy" />
+          <Picture
+            src={image}
+            alt={title}
+            formats={["webp"]}
+            fallbackFormat={transparent ? "png" : "jpg"}
+            loading="lazy"
+          />
         </div>
       )
     }

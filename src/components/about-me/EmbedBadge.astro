@@ -65,6 +65,21 @@ alt="${alt}"/>
     border: 2px solid white;
   }
 
+  .embed-badge-dialog:not([open]) {
+    display: none;
+  }
+
+  .embed-badge-fallback[open] {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 50;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 16, 0.9);
+  }
+
   .embed-badge-dialog::backdrop {
     background: rgba(0, 0, 16, 0.4);
   }
@@ -120,19 +135,36 @@ alt="${alt}"/>
     const label = copy.querySelector<HTMLElement>(".btn-text");
     let resetLabel: ReturnType<typeof setTimeout>;
 
+    const modal = typeof dialog.showModal === "function";
+
+    const onClosed = () => {
+      open.focus();
+      if (label) label.textContent = "copy";
+    };
+
     open.onclick = () => {
-      dialog.showModal();
+      if (modal) {
+        dialog.showModal();
+      } else {
+        dialog.classList.add("embed-badge-fallback");
+        document.body.appendChild(dialog);
+        dialog.setAttribute("open", "");
+      }
       dialog
         .querySelector<HTMLElement>("#embed-badge-title")
         ?.focus({ preventScroll: true });
     };
 
-    close.onclick = () => dialog.close();
-
-    dialog.onclose = () => {
-      open.focus();
-      if (label) label.textContent = "copy";
+    close.onclick = () => {
+      if (modal) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute("open");
+        onClosed();
+      }
     };
+
+    dialog.onclose = onClosed;
 
     copy.onclick = async () => {
       try {

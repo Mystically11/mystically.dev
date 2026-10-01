@@ -1,12 +1,9 @@
-// Background music. Browsers block autoplay-with-sound until a user gesture, so
-// we start on the first interaction anywhere (a click/tap/key). Once playing, the
-// "now playing" line is revealed with the track title and a mute/unmute button.
 export function initAudio({
   src,
   title = "",
-  nowPlayingEl, // container revealed while playing
-  labelEl, // gets the track title
-  toggleEl, // mute / unmute button
+  nowPlayingEl,
+  labelEl,
+  toggleEl,
   volume = 0.45,
 }) {
   const audio = new Audio(src);
