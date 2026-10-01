@@ -1,4 +1,12 @@
-import { FORGEJO_API_BASE, FORGEJO_REPO, FORGEJO_TOKEN } from "astro:env/server";
+import { existsSync } from "node:fs";
+
+if (!process.env.FORGEJO_TOKEN && existsSync(".env")) process.loadEnvFile();
+
+const {
+  FORGEJO_TOKEN,
+  FORGEJO_API_BASE = "https://forge.mystically.dev/api/v1",
+  FORGEJO_REPO = "mystically/mystically.dev",
+} = process.env;
 
 export type Release = {
   version: string;

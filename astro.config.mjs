@@ -31,21 +31,6 @@ export default defineConfig({
         access: "secret",
         default: "https://mypayindia.com",
       }),
-      FORGEJO_TOKEN: envField.string({
-        context: "server",
-        access: "secret",
-        optional: true,
-      }),
-      FORGEJO_API_BASE: envField.string({
-        context: "server",
-        access: "secret",
-        default: "https://forge.mystically.dev/api/v1",
-      }),
-      FORGEJO_REPO: envField.string({
-        context: "server",
-        access: "secret",
-        default: "mystically/mystically.dev",
-      }),
     },
   },
 });
