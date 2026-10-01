@@ -1,46 +1,33 @@
 ---
 import Button from "../../components/about-me/Button.astro";
+import { getReleases } from "../../lib/releases";
 
 type Entry = {
   version: string;
-  date: string; // ISO, rendered as [DD/MM/YY]
-  current?: boolean;
+  date?: string;
+  hidden?: boolean;
   changes?: (string | { text: string; class: string })[];
 };
 
-const entries: Entry[] = [
+const overrides: Entry[] = [
   {
-    version: "3.6",
-    date: "2026-07-19",
-    current: true,
-    changes: [
-      "added the shop",
-      "serious UI and UX updates",
-      "new transitions",
-      "remade the projects (now showcase) page",
-    ],
+    version: "3.6.2",
+    hidden: true,
   },
   {
-    version: "3.5",
-    date: "2026-06-25",
-    changes: ["spacering"],
+    version: "3.6.1",
+    hidden: true,
   },
   {
-    version: "3.4.1",
-    date: "2026-06-23",
-    changes: [
-      "improvements",
-      "added 0x650 webring next button",
-      "upgraded to Astro v7",
-    ],
+    version: "3.3.3",
+    hidden: true,
   },
   {
-    version: "3.4",
-    date: "2026-05-23",
-    changes: ["basic version", "improvements", "added herobrine"],
+    version: "3.3.2",
+    hidden: true,
   },
   {
-    version: "3.3",
+    version: "3.3.0",
     date: "2026-04-10",
     changes: [
       "optimized everything possible",
@@ -50,7 +37,7 @@ const entries: Entry[] = [
     ],
   },
   {
-    version: "3.1",
+    version: "3.1.0",
     date: "2026-01-01",
     changes: [
       "added projects page",
@@ -59,7 +46,7 @@ const entries: Entry[] = [
     ],
   },
   {
-    version: "3.0",
+    version: "3.0.0",
     date: "2025-10-03",
     changes: ["moved to Astro", "rewrote most of the site"],
   },
@@ -73,7 +60,7 @@ const entries: Entry[] = [
   },
   { version: "2.0.3", date: "2025-06-29" },
   {
-    version: "2.0",
+    version: "2.0.0",
     date: "2025-04-21",
     changes: [
       "new ui yay!",
@@ -81,7 +68,7 @@ const entries: Entry[] = [
     ],
   },
   {
-    version: "1.2",
+    version: "1.2.0",
     date: "2024-12-19",
     changes: [
       "added changelog filtering",
@@ -99,7 +86,7 @@ const entries: Entry[] = [
     ],
   },
   {
-    version: "1.1",
+    version: "1.1.0",
     date: "2024-12-06",
     changes: [
       "added starry backdrop",
@@ -109,8 +96,24 @@ const entries: Entry[] = [
       "added the changelog (the one you're reading now)",
     ],
   },
-  { version: "1.0", date: "2024-06-07" },
+  { version: "1.0.0", date: "2024-06-07" },
 ];
+
+const merged = new Map<string, Entry>();
+for (const release of await getReleases()) merged.set(release.version, release);
+for (const entry of overrides) {
+  merged.set(entry.version, { ...merged.get(entry.version), ...entry });
+}
+
+const entries = [...merged.values()]
+  .filter(
+    (entry): entry is Entry & { date: string } => !!entry.date && !entry.hidden,
+  )
+  .sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      b.version.localeCompare(a.version, undefined, { numeric: true }),
+  );
 
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split("-");
@@ -126,9 +129,7 @@ const formatDate = (iso: string) => {
   aria-labelledby="changelog-title"
 >
   <header class="changelog-header">
-    <h1 id="changelog-title" tabindex="-1">
-      Changelog!
-    </h1>
+    <h1 id="changelog-title" tabindex="-1">Changelog!</h1>
     <Button
       class="changelog-close"
       id="closeChangelog"
@@ -140,12 +141,9 @@ const formatDate = (iso: string) => {
   </header>
   <div class="changelog-content">
     {
-      entries.map((entry) => (
+      entries.map((entry, i) => (
         <div
-          class:list={[
-            "changelog-container",
-            entry.current && "changelog-current",
-          ]}
+          class:list={["changelog-container", i === 0 && "changelog-current"]}
         >
           <h3>
             <span>{entry.version}</span>
