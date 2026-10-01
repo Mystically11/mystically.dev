@@ -12,11 +12,7 @@ import martiCover from "../../assets/images/characters/martina/martina10.webp";
 const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
 ---
 
-<Base
-  title="about me"
-  lcpImageSrc={martiCover.src}
-  lcpImageType="image/webp"
->
+<Base title="about me" lcpImageSrc={martiCover.src} lcpImageType="image/webp">
   <script is:inline>
     if (!sessionStorage.getItem("about-intro-seen")) {
       sessionStorage.setItem("about-intro-seen", "1");
@@ -111,6 +107,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
               label="dni"
               reveal="none"
               transitionName="morph-dni"
+              icon="icon-prohibit"
             />
           </div>
           <div class="btn-floaty" style={{ "--delay": "0.7s" }}>
@@ -125,6 +122,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
               label="sona"
               reveal="none"
               transitionName="morph-sona"
+              icon="icon-paw"
             />
           </div>
           <div class="btn-floaty" style={{ "--delay": "1.4s" }}>
@@ -139,6 +137,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
               label="showcase"
               reveal="none"
               transitionName="morph-showcase"
+              icon="icon-book"
             />
           </div>
           <div class="btn-floaty" style={{ "--delay": "2.1s" }}>
@@ -153,6 +152,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
               label="shop"
               reveal="none"
               transitionName="morph-shop"
+              icon="icon-storefront"
             />
           </div>
           <div class="btn-floaty">
@@ -162,6 +162,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
               click="/spacering"
               label="spacering"
               reveal="none"
+              icon="icon-planet"
             />
           </div>
           <div class="btn-floaty" style={{ "--delay": "0.7s" }}>
@@ -173,6 +174,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
               reveal="none"
               aria-expanded="false"
               aria-controls="changelog-section"
+              icon="icon-newspaper"
             />
           </div>
         </div>
@@ -597,6 +599,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
       }
 
       .btn-tilt {
+        will-change: transform;
         transition: all 0.4s var(--anim-emphasized);
 
         @media (hover: hover) and (pointer: fine) {

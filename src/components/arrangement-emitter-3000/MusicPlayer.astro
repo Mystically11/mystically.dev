@@ -43,7 +43,7 @@ const { tracks } = Astro.props;
       reveal="none"
       label="prev"
       desc="Previous track"
-      icon="icon-fast-rewind"
+      icon="icon-rewind"
       reveal="text"
     />
     <Button
@@ -65,7 +65,7 @@ const { tracks } = Astro.props;
       reveal="text"
     />
     <div class="volume">
-      <span class="icon-volume-up"></span>
+      <span class="icon-speaker-high"></span>
       <input
         type="range"
         min="0"
@@ -92,7 +92,7 @@ const { tracks } = Astro.props;
   </ol>
 
   <label class="btn upload" data-size="sm">
-    <span class="icon-playlist-add"></span>
+    <span class="icon-music-notes-plus"></span>
     add files
     <input type="file" accept="audio/*" multiple data-upload />
   </label>

@@ -11,7 +11,7 @@ interface Props {
 
 const { title, description, image, link, transparent = false } = Astro.props;
 
-const MIN_MEDIA_RATIO = 4 / 5;
+const MIN_MEDIA_RATIO = 5 / 4;
 const mediaRatio = image
   ? Math.max(image.width / image.height, MIN_MEDIA_RATIO)
   : undefined;
@@ -67,7 +67,7 @@ const wrapperProps = link
 
 <style>
   .card {
-    --container: color-mix(in srgb, var(--color-accent) 20%, #0c0c11);
+    --container: color-mix(in srgb, var(--color-accent) 15%, #0c0c11);
     --on-container: color-mix(in srgb, var(--color-accent) 88%, #ffffff);
 
     margin-bottom: 12px;
@@ -133,19 +133,6 @@ const wrapperProps = link
     }
   }
 
-  .media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(6, 6, 10, 0.92) 0%,
-      rgba(6, 6, 10, 0.72) 22%,
-      rgba(6, 6, 10, 0.1) 55%,
-      transparent 78%
-    );
-  }
-
   .content {
     padding: 16px 20px 20px 20px;
   }
@@ -153,13 +140,6 @@ const wrapperProps = link
   .content p {
     font-size: 0.875rem;
     line-height: 1.4286;
-  }
-
-  .card:not([data-plain="true"]) .content {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
   }
 
   .card[data-plain="true"] .content {
@@ -171,13 +151,10 @@ const wrapperProps = link
     align-items: center;
     gap: 4px;
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    max-width: 75%;
     font-weight: 500;
     letter-spacing: -0.01em;
-    color: white;
-  }
-
-  .card[data-plain="true"] .headline {
     color: var(--on-container);
   }
 

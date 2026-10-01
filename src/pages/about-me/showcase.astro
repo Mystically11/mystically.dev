@@ -12,6 +12,7 @@ import MartinasShop from "../../assets/images/projects/martinas_shop.webp";
 import Spacering from "../../assets/images/projects/spacering.webp";
 import Sipcolon3 from "../../assets/images/projects/sipcolon3.webp";
 import Composite from "../../assets/images/projects/composite.webp";
+import AE3000 from "../../assets/images/projects/ae3000.webp";
 
 const projects = [
   {
@@ -74,6 +75,14 @@ const projects = [
   },
 
   {
+    title: "Arrangement Emitter 3000",
+    description:
+      "I made this in 10 minutes to prove making a usable music player in a browser wasn't hard",
+    image: AE3000,
+    link: "../../arrangement-emitter-3000",
+  },
+
+  {
     title: "sip:3",
     description: "Linux SIP client written in Qt (work in progress)",
     image: Sipcolon3,
@@ -83,10 +92,7 @@ const projects = [
 ---
 
 <Base title="about-me/showcase">
-  <main
-    class="page"
-    style={{ viewTransitionName: "page-content" }}
-  >
+  <main class="page" style={{ viewTransitionName: "page-content" }}>
     <div class="text-section">
       <h1 class="title">Showcase</h1>
       <p>Everything I made or work on</p>
@@ -210,7 +216,7 @@ const projects = [
     }
 
     .projects-grid {
-      flex: 2;
+      flex: 4;
       column-width: 300px;
       column-gap: 10px;
       padding: 40px;
