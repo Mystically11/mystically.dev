@@ -6,7 +6,6 @@ type Props = Omit<HTMLAttributes<"a">, "href" | "type"> & {
   label: string;
   icon?: string;
   iconPos?: "left" | "right";
-  /** Which half collapses until hover (pointer: fine only). */
   reveal?: "icon" | "text" | "none";
   size?: "sm" | "md" | "lg";
   type?: "button" | "submit" | "reset";
@@ -110,7 +109,6 @@ const tagProps = click
       opacity 0.3s ease;
   }
 
-  /* Touch: nothing collapses, so both halves are always shown. */
   @media (pointer: coarse) {
     .btn {
       column-gap: var(--reveal-gap);

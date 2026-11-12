@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/about-me/Button.astro";
+---
+
+<Base title="Oh shit">
+  <div class="center">
+    <h1>404 Not Found ☹</h1>
+    <p class="explanation">
+      I don't know where that page is. For your troubles, here is a Google Maps
+      iframe of United States of America Postal Code Region 19124, which depicts
+      a small portion of the city of Philadelphia, Pennsylvania. From here, you
+      can go back to the Grub menu by pressing the Anchor disguised as a Button
+      below.
+    </p>
+    <Button
+      click="/grub"
+      label="grub"
+      desc="Return to the grub menu"
+      icon="icon-arrow-left"
+      reveal="none"
+    />
+    <div style="margin-top: 0.5rem;"></div>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24444.893293425077!2d-75.11462898406576!3d40.01712111879761!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c6b6444d1653cf%3A0x455a4a731f2e9d6b!2sPhiladelphia%2C%20PA%2019124%2C%20USA!5e0!3m2!1sen!2scz!4v1794173809367!5m2!1sen!2scz"
+      width="600"
+      height="450"
+      style="border-radius: 8px;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <img src="/418.jpeg" />
+  </div>
+  <style>
+    body {
+      background-image: url("/404.png");
+      background-repeat: no-repeat;
+      background-color: black;
+      color: white;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      text-shadow: 2px 2px 2px black;
+    }
+
+    .center {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .explanation {
+      text-align: left;
+      max-width: 72rem;
+      text-shadow: 2px 2px 2px black;
+    }
+  </style>
+</Base>

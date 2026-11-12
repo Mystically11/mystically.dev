@@ -37,11 +37,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
           Your browser doesn't seem to support JavaScript. Things may not work
           as intended.
         </noscript>
-        <h1 class="title">
-          <button type="button" id="greeting" class="greeting" aria-label="Hi"
-            >hello!</button
-          >
-        </h1>
+        <h1 class="title">hello!</h1>
         <p class="lead">
           You can call me <span class="name">Martina</span>!
         </p>
@@ -50,8 +46,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
           I'm an 18 year old developer, artist, and musician. I primarily work
           on websites, Swift apps and Linux apps. I've also worked on Android
           apps and one time I tried to make an operating system in Rust
-          (mandatory mention)<br />
-          I'm also into 3D graphics and design!
+          (mandatory mention). I'm also into 3D graphics and design!
         </p>
 
         <p class="bio">
@@ -239,155 +234,6 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
         { once: true },
       );
 
-      const greetings = [
-        { text: "hello!" },
-        { text: "hi!" },
-        { text: ":3" },
-        { text: "meow" },
-        { text: "meow meow" },
-        { text: "meow meow meow" },
-        { text: "meow meow meow meow" },
-        { text: "hey that's enough meows" },
-      ];
-
-      const EASE = "cubic-bezier(0.2, 0.9, 0.15, 1)";
-
-      function spellOut(host: HTMLElement, text: string) {
-        host.textContent = "";
-        return [...text].map((char) => {
-          const letter = document.createElement("span");
-          letter.className = "letter";
-          letter.textContent = char;
-          host.appendChild(letter);
-          return letter;
-        });
-      }
-
-      function pairUp(from: string[], to: string[]) {
-        const taken = new Set<number>();
-        return to.map((char) => {
-          const match = from.findIndex(
-            (other, i) => !taken.has(i) && other === char,
-          );
-          if (match !== -1) taken.add(match);
-          return match;
-        });
-      }
-
-      function morphGreeting() {
-        const greeting = document.querySelector<HTMLButtonElement>("#greeting");
-        if (!greeting) return;
-
-        let index = 0;
-        let morphing = false;
-        spellOut(greeting, greetings[0].text);
-
-        greeting.onclick = () => {
-          if (morphing) return;
-          index = (index + 1) % greetings.length;
-          const next = greetings[index];
-
-          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            spellOut(greeting, next.text);
-            return;
-          }
-
-          morphing = true;
-
-          const oldLetters = [
-            ...greeting.querySelectorAll<HTMLElement>(".letter"),
-          ];
-          const oldChars = oldLetters.map((l) =>
-            (l.textContent ?? "").toLowerCase(),
-          );
-          const oldBoxes = oldLetters.map((l) => l.getBoundingClientRect());
-          const oldOrigin = greeting.getBoundingClientRect();
-
-          const clones = oldLetters.map(
-            (letter) => letter.cloneNode(true) as HTMLElement,
-          );
-
-          const newLetters = spellOut(greeting, next.text);
-
-          const newChars = newLetters.map((l) =>
-            (l.textContent ?? "").toLowerCase(),
-          );
-          const newBoxes = newLetters.map((l) => l.getBoundingClientRect());
-          const newOrigin = greeting.getBoundingClientRect();
-          const pairs = pairUp(oldChars, newChars);
-          const survivors = new Set(pairs.filter((i) => i !== -1));
-
-          const ghosts = document.createElement("span");
-          ghosts.className = "letter-ghosts";
-          clones.forEach((ghost, i) => {
-            if (survivors.has(i)) return;
-            ghost.style.left = `${oldBoxes[i].left - newOrigin.left}px`;
-            ghost.style.top = `${oldBoxes[i].top - newOrigin.top}px`;
-            ghosts.appendChild(ghost);
-          });
-          greeting.appendChild(ghosts);
-
-          [...ghosts.children].forEach((ghost, i) => {
-            (ghost as HTMLElement).animate(
-              [
-                { transform: "none", opacity: 1, filter: "blur(0px)" },
-                {
-                  transform: `rotate(${i % 2 ? 55 : -55}deg) scale(0.1) translateY(${i % 2 ? 0.4 : -0.4}em)`,
-                  opacity: 0,
-                  filter: "blur(6px)",
-                },
-              ],
-              { duration: 420, easing: EASE, fill: "forwards" },
-            );
-          });
-
-          const timings = newLetters.map((letter, j) => {
-            const source = pairs[j];
-            if (source !== -1) {
-              const dx = oldBoxes[source].left - newBoxes[j].left;
-              const dy = oldBoxes[source].top - newBoxes[j].top;
-              const scale = oldBoxes[source].width / (newBoxes[j].width || 1);
-              return letter.animate(
-                [
-                  {
-                    transform: `translate(${dx}px, ${dy}px) scale(${scale || 1})`,
-                  },
-                  { transform: "none" },
-                ],
-                { duration: 650, easing: EASE },
-              );
-            }
-            return letter.animate(
-              [
-                {
-                  transform: `rotate(${j % 2 ? -70 : 70}deg) scale(0.1) translateY(${j % 2 ? -0.4 : 0.4}em)`,
-                  opacity: 0,
-                  filter: "blur(6px)",
-                },
-                { transform: "none", opacity: 1, filter: "blur(0px)" },
-              ],
-              { duration: 520, delay: 180, easing: EASE, fill: "backwards" },
-            );
-          });
-
-          greeting.animate(
-            [
-              { width: `${oldOrigin.width}px` },
-              { width: `${newOrigin.width}px` },
-            ],
-            { duration: 650, easing: EASE },
-          );
-
-          Promise.allSettled(timings.map((a) => a.finished)).then(() => {
-            ghosts.remove();
-            morphing = false;
-          });
-        };
-      }
-
-      document.addEventListener("DOMContentLoaded", morphGreeting);
-      document.addEventListener("astro:page-load", morphGreeting);
-
       function changelog() {
         const changelog = document.querySelector<HTMLElement>(".changelog");
         const button = document.querySelector<HTMLButtonElement>(
@@ -556,42 +402,6 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
         }
       }
 
-      .greeting {
-        font: inherit;
-        color: inherit;
-        background: none;
-        border: none;
-        padding: 0;
-        cursor: pointer;
-        display: inline-block;
-        position: relative;
-        white-space: nowrap;
-        transition: filter 0.3s;
-      }
-
-      @media (hover: hover) and (pointer: fine) {
-        .greeting:hover {
-          filter: brightness(1.25);
-        }
-      }
-
-      .greeting :global(.letter) {
-        display: inline-block;
-        white-space: pre;
-        will-change: transform, opacity, filter;
-      }
-
-      .greeting :global(.letter-ghosts) {
-        position: absolute;
-        left: 0;
-        top: 0;
-        pointer-events: none;
-      }
-
-      .greeting :global(.letter-ghosts .letter) {
-        position: absolute;
-      }
-
       .btn-floaty {
         transform: translateX(4px);
         animation: float 5s ease-in-out infinite backwards;
@@ -694,10 +504,18 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
           padding-bottom: 3.5rem;
           justify-content: center;
           align-items: center;
-          text-align: center;
           min-height: 60vh;
           transform: none;
           animation: none;
+        }
+
+        .intro {
+          text-align: left;
+        }
+
+        .title,
+        .lead {
+          text-align: center;
         }
 
         .left-section::before {
@@ -710,7 +528,7 @@ const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
           background-size: auto 125%;
           background-position: 25% 0%;
           background-repeat: no-repeat;
-          filter: blur(4px) brightness(0.5);
+          filter: blur(4px) brightness(0.25);
         }
 
         .right-section,
