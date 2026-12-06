@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 import ProjectCard from "../../components/about-me/ProjectCard.astro";
+import Snow from "../../components/about-me/Snow.astro";
 
 import MyPayIndia from "../../assets/images/projects/mypayindia.webp";
 import MyPayIndiaAndroid from "../../assets/images/projects/mypayindia_android.webp";
@@ -19,29 +20,33 @@ const projects = [
     title: "this website!",
     description: "you're here right now",
     image: Mystically,
+    tone: "color-4",
   },
 
   {
     title: "cdn.mystically.dev",
     description:
-      "My CDN which was boring on its own so I turned the main page to a macOS lookalike with files from the CDN on the desktop",
+      "MacOS desktop lookalike for showcasing hosted files as a nice replacement for the Default Nginx List™",
     image: Cdn,
     link: "https://cdn.mystically.dev",
+    tone: "color-1",
   },
 
   {
     title: "Composite",
     description:
-      "Audio manipulation extension I made out of frustration because one I used to use asked me to pay to use it",
+      "Audio manipulation extension I made out of frustration because somehow hungry devs will not hesitate to have you pay up for things as simple as this 🤫",
     image: Composite,
     link: "https://github.com/Mystically11/composite",
+    tone: "color-5",
   },
 
   {
     title: "MyPayIndia",
-    description: "The Future of Online Banking",
+    description: "The Future of Online Banking™",
     image: MyPayIndia,
     link: "https://mypayindia.com",
+    tone: "color-3",
   },
 
   {
@@ -50,21 +55,25 @@ const projects = [
     image: MyPayIndiaAndroid,
     transparent: true,
     link: "https://mypayindia.com/app/android",
+    tone: "color-2",
   },
 
   {
     title: "spacering",
     description:
-      'I wanted to make a literal web "ring". A WebGL practice project',
+      "List of members in the 0x650 webring. But it's actually a ring. Crazy!",
     image: Spacering,
     link: "../../spacering",
+    tone: "color-4",
   },
 
   {
     title: "Martina's Shop",
-    description: "Also a WebGL and MyPayIndia Merchants API practice project",
+    description:
+      "This exists because I wanted to have something that uses the MyPayIndia API",
     image: MartinasShop,
     link: "../../shop",
+    tone: "color-3",
   },
 
   {
@@ -72,45 +81,62 @@ const projects = [
     description: "Step counter written in Jetpack Compose",
     image: Pathlet,
     link: "https://github.com/Mystically11/pathlet",
+    tone: "color-2",
   },
 
   {
     title: "Arrangement Emitter 3000",
     description:
-      "I made this in 10 minutes to prove making a usable music player in a browser wasn't hard",
+      "I made this in 10 minutes to prove making a usable music player without blatantly vibecoding it wasn't hard",
     image: AE3000,
     link: "../../arrangement-emitter-3000",
+    tone: "color-1",
   },
 
   {
     title: "sip:3",
-    description: "Linux SIP client written in Qt (work in progress)",
+    description: "Linux SIP client written in Qt (I'm working on it. I hope)",
     image: Sipcolon3,
     transparent: true,
+    tone: "color-5",
   },
-];
+] as const;
+
+const tilts = [-4, 3, -2, 5, -3, 2, -5, 3.5, -1.5, 4];
 ---
 
 <Base title="about-me/showcase">
+  <Snow />
   <main class="page" style={{ viewTransitionName: "page-content" }}>
     <div class="text-section">
       <h1 class="title">Showcase</h1>
       <p>Everything I made or work on</p>
-      <div class="return-desktop">
-        <Button
-          click="/about-me"
-          label="return"
-          icon="icon-arrow-left"
-          iconPos="left"
-          reveal="text"
-          transitionName="morph-showcase"
-        />
+      <div class="actions">
+        <div class="return-desktop">
+          <Button
+            click="/"
+            label="return"
+            icon="icon-arrow-left"
+            iconPos="left"
+            reveal="text"
+            transitionName="morph-showcase"
+          />
+        </div>
+        <div class="toggle-slot" inert>
+          <Button
+            id="board-toggle"
+            label="clean up"
+            icon="icon-broom"
+            reveal="none"
+            aria-controls="board"
+          />
+        </div>
       </div>
     </div>
-    <ul class="projects-grid" role="list" aria-label="Projects list">
+    <ul class="board" id="board" role="list" aria-label="Projects list">
       {
         projects.map((project, i) => (
-          <li style={`--i: ${i}`}>
+          <li style={`--i: ${i}; --tilt: ${tilts[i % tilts.length]}`}>
             <ProjectCard {...project} />
           </li>
         ))
@@ -119,7 +145,7 @@ const projects = [
 
     <div class="return-mobile">
       <Button
-        click="/about-me"
+        click="/"
         label="return"
         icon="icon-arrow-left"
         iconPos="left"
@@ -130,18 +156,324 @@ const projects = [
   </main>
 
   <script>
-    const grid = document.querySelector(".projects-grid");
+    const DESKTOP = "(min-width: 1024px)";
+    const JITTER = [
+      [0.1, 0.7],
+      [0.72, 0.08],
+      [0.34, 0.86],
+      [0.95, 0.45],
+      [0.56, 0.2],
+      [0.18, 0.6],
+      [0.8, 0.95],
+      [0.42, 0.32],
+      [0.04, 0.12],
+      [0.66, 0.74],
+    ];
+    const VELOCITY_WINDOW = 100;
+    const FRICTION = 0.995;
+    const BOUNCE = 0.45;
+    const MAX_SPEED = 4;
+    const MIN_SPEED = 0.02;
 
-    grid.addEventListener(
-      "wheel",
-      (e) => {
-        if (e.deltaY !== 0) {
-          e.preventDefault();
-          grid.scrollLeft += e.deltaY;
+    let cleanup: (() => void) | null = null;
+
+    const clamp = (v: number, min: number, max: number) =>
+      Math.min(Math.max(v, min), max);
+
+    function initPile() {
+      cleanup?.();
+      cleanup = null;
+
+      const board = document.querySelector<HTMLElement>("#board");
+      const toggle = document.querySelector<HTMLElement>("#board-toggle");
+      if (!board || !toggle) return;
+
+      const items = [...board.children] as HTMLElement[];
+      const restingTilts = items.map((li) =>
+        parseFloat(li.style.getPropertyValue("--tilt")),
+      );
+      const tilts = [...restingTilts];
+      const desktop = matchMedia(DESKTOP);
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let loose = false;
+      let introDone = false;
+      let top = items.length;
+      let wasDragged = false;
+      let wasMoved = false;
+
+      const slot = toggle.parentElement!;
+      const syncToggle = () => {
+        const shown = loose && wasMoved;
+        slot.classList.toggle("shown", shown);
+        slot.inert = !shown;
+      };
+
+      const place = (li: HTMLElement, x: number, y: number, r: number) => {
+        li.style.translate = `${x}px ${y}px`;
+        li.style.rotate = `${r}deg`;
+      };
+
+      function lay() {
+        const W = board!.clientWidth;
+        const H = board!.clientHeight;
+        const cw = items[0].offsetWidth;
+        const heights = items.map((li) => li.offsetHeight);
+        const ch = Math.max(...heights);
+        const cols = Math.max(2, Math.round(Math.sqrt((items.length * W) / H)));
+        const rows = Math.ceil(items.length / cols);
+        const sx = (W - cw - 48) / (cols - 1);
+        const sy = rows > 1 ? (H - ch - 48) / (rows - 1) : 0;
+        items.forEach((li, i) => {
+          const [jx, jy] = JITTER[i % JITTER.length];
+          place(
+            li,
+            clamp(
+              24 + (i % cols) * sx + (jx - 0.5) * sx * 0.5,
+              16,
+              W - cw - 16,
+            ),
+            clamp(
+              24 + Math.floor(i / cols) * sy + (jy - 0.5) * sy * 0.4,
+              16,
+              H - heights[i] - 16,
+            ),
+            tilts[i],
+          );
+        });
+      }
+
+      function setLoose(on: boolean) {
+        loose = on;
+        board!.classList.toggle("free", on);
+        syncToggle();
+
+        if (!on) {
+          items.forEach((li) => {
+            li.style.translate = "";
+            li.style.rotate = "";
+            li.style.zIndex = "";
+          });
+          return;
         }
-      },
-      { passive: false },
-    );
+
+        if (introDone || reduce) {
+          introDone = true;
+          lay();
+          return;
+        }
+
+        introDone = true;
+        board!.classList.add("no-anim");
+        items.forEach((li) =>
+          place(
+            li,
+            (board!.clientWidth - li.offsetWidth) / 2,
+            (board!.clientHeight - li.offsetHeight) / 2,
+            0,
+          ),
+        );
+        board!.offsetWidth;
+        board!.classList.remove("no-anim");
+        setTimeout(lay, 350);
+      }
+
+      const pageBounds = (li: HTMLElement) => {
+        const rect = board!.getBoundingClientRect();
+        const root = document.documentElement;
+        return {
+          minX: -rect.left,
+          maxX: root.clientWidth - rect.left - li.offsetWidth,
+          minY: -rect.top,
+          maxY: root.clientHeight - rect.top - li.offsetHeight,
+        };
+      };
+
+      const glides = new Map<HTMLElement, number>();
+
+      const stopGlide = (li: HTMLElement) => {
+        const id = glides.get(li);
+        if (id !== undefined) cancelAnimationFrame(id);
+        glides.delete(li);
+        li.classList.remove("moving");
+      };
+
+      const stopAllGlides = () => items.forEach(stopGlide);
+
+      function glide(
+        li: HTMLElement,
+        x: number,
+        y: number,
+        vx: number,
+        vy: number,
+      ) {
+        const speed = Math.hypot(vx, vy);
+        if (speed > MAX_SPEED) {
+          vx = (vx / speed) * MAX_SPEED;
+          vy = (vy / speed) * MAX_SPEED;
+        }
+        if (Math.hypot(vx, vy) < MIN_SPEED) return;
+
+        li.classList.add("moving");
+        let last = performance.now();
+        const { minX, maxX, minY, maxY } = pageBounds(li);
+
+        const step = (now: number) => {
+          const dt = Math.min(now - last, 32);
+          last = now;
+
+          x += vx * dt;
+          y += vy * dt;
+          if (x < minX || x > maxX) {
+            x = clamp(x, minX, maxX);
+            vx *= -BOUNCE;
+          }
+          if (y < minY || y > maxY) {
+            y = clamp(y, minY, maxY);
+            vy *= -BOUNCE;
+          }
+
+          const decay = Math.pow(FRICTION, dt);
+          vx *= decay;
+          vy *= decay;
+          li.style.translate = `${x}px ${y}px`;
+
+          if (Math.hypot(vx, vy) < MIN_SPEED) {
+            stopGlide(li);
+            return;
+          }
+          glides.set(li, requestAnimationFrame(step));
+        };
+
+        glides.set(li, requestAnimationFrame(step));
+      }
+
+      const onCleanUp = () => {
+        stopAllGlides();
+        tilts.splice(0, tilts.length, ...restingTilts);
+        items.forEach((li, i) => (li.style.zIndex = String(i + 1)));
+        top = items.length;
+        wasMoved = false;
+        syncToggle();
+        lay();
+      };
+
+      const onDown = (ev: PointerEvent) => {
+        if (!loose || ev.button > 0) return;
+        const li = (ev.target as HTMLElement).closest<HTMLElement>(
+          "#board > li",
+        );
+        if (!li) return;
+        stopGlide(li);
+        const bounds = pageBounds(li);
+        const card = li.firstElementChild as HTMLElement;
+        const [x0, y0] = li.style.translate.split(" ").map(parseFloat);
+        const sx = ev.clientX;
+        const sy = ev.clientY;
+        let anchored = false;
+        let x = x0;
+        let y = y0;
+        let samples: { x: number; y: number; t: number }[] = [];
+        wasDragged = false;
+
+        card.setPointerCapture(ev.pointerId);
+        li.style.zIndex = String(++top);
+
+        const move = (m: PointerEvent) => {
+          const dx = m.clientX - sx;
+          const dy = m.clientY - sy;
+          if (!anchored) {
+            if (Math.hypot(dx, dy) < 5) return;
+            anchored = true;
+            wasDragged = true;
+            wasMoved = true;
+            syncToggle();
+            li.classList.add("anchored");
+            li.style.rotate = "0deg";
+          }
+          x = clamp(x0 + dx, bounds.minX, bounds.maxX);
+          y = clamp(y0 + dy, bounds.minY, bounds.maxY);
+          li.style.translate = `${x}px ${y}px`;
+
+          const t = m.timeStamp;
+          samples.push({ x, y, t });
+          samples = samples.filter((s) => t - s.t <= VELOCITY_WINDOW);
+        };
+
+        const up = (u: PointerEvent) => {
+          card.removeEventListener("pointermove", move);
+          card.removeEventListener("pointerup", up);
+          card.removeEventListener("pointercancel", up);
+          if (!anchored) return;
+          li.classList.remove("anchored");
+          const i = items.indexOf(li);
+          tilts[i] = Math.round((Math.random() * 14 - 7) * 10) / 10;
+          li.style.rotate = `${tilts[i]}deg`;
+
+          const recent = samples.filter(
+            (s) => u.timeStamp - s.t <= VELOCITY_WINDOW,
+          );
+          if (reduce || u.type === "pointercancel" || recent.length < 2) return;
+          const first = recent[0];
+          const lastSample = recent[recent.length - 1];
+          const span = lastSample.t - first.t;
+          if (span <= 0) return;
+          glide(
+            li,
+            x,
+            y,
+            (lastSample.x - first.x) / span,
+            (lastSample.y - first.y) / span,
+          );
+        };
+
+        card.addEventListener("pointermove", move);
+        card.addEventListener("pointerup", up);
+        card.addEventListener("pointercancel", up);
+      };
+
+      const onClick = (e: MouseEvent) => {
+        if (!wasDragged) return;
+        wasDragged = false;
+        e.preventDefault();
+        e.stopPropagation();
+      };
+
+      const onFocus = (e: FocusEvent) => {
+        const li = (e.target as HTMLElement).closest<HTMLElement>(
+          "#board > li",
+        );
+        if (li && loose) li.style.zIndex = String(++top);
+      };
+
+      const ro = new ResizeObserver(() => {
+        if (board.querySelector(".anchored")) return;
+        stopAllGlides();
+        if (desktop.matches !== loose) setLoose(desktop.matches);
+        else if (loose) lay();
+      });
+
+      toggle.addEventListener("click", onCleanUp);
+      board.addEventListener("pointerdown", onDown);
+      board.addEventListener("click", onClick, true);
+      board.addEventListener("focusin", onFocus);
+      ro.observe(board);
+
+      cleanup = () => {
+        ro.disconnect();
+        stopAllGlides();
+        toggle.removeEventListener("click", onCleanUp);
+        board.removeEventListener("pointerdown", onDown);
+        board.removeEventListener("click", onClick, true);
+        board.removeEventListener("focusin", onFocus);
+      };
+    }
+
+    document.addEventListener("astro:page-load", initPile);
+    document.addEventListener("astro:before-swap", () => {
+      cleanup?.();
+      cleanup = null;
+    });
   </script>
 
   <style>
@@ -168,6 +500,38 @@ const projects = [
       color: var(--color-accent);
     }
 
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .toggle-slot {
+      display: grid;
+      grid-template-columns: minmax(0, 0fr);
+      margin-inline-start: -12px;
+      overflow: hidden;
+      opacity: 0;
+      scale: 0.85;
+      transition:
+        grid-template-columns 0.25s var(--anim-emphasized),
+        margin-inline-start 0.25s var(--anim-emphasized),
+        opacity 0.2s ease,
+        scale 0.25s var(--anim-emphasized);
+    }
+
+    .toggle-slot.shown {
+      grid-template-columns: minmax(0, 1fr);
+      margin-inline-start: 0;
+      opacity: 1;
+      scale: 1;
+    }
+
+    .toggle-slot > :global(.btn) {
+      min-width: 0;
+    }
+
     .return-desktop {
       display: none;
     }
@@ -175,6 +539,73 @@ const projects = [
     .return-mobile {
       display: flex;
       justify-content: center;
+    }
+
+    .text-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1;
+      gap: 16px;
+      padding: 2rem 5%;
+    }
+
+    .text-section p {
+      line-height: 1.6;
+      font-size: 1.5rem;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+    }
+
+    .board > li {
+      rotate: calc(var(--tilt) * 0.4deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .board:not(.free) > li {
+        animation: card-in 500ms var(--anim-emphasized) both;
+        animation-delay: calc(350ms + var(--i, 0) * 60ms);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .board > li :global(.card) {
+        animation: card-float calc(5s + var(--i, 0) * 0.23s) ease-in-out
+          calc(var(--i, 0) * -0.71s) infinite;
+      }
+
+      .board > li.anchored :global(.card) {
+        animation-play-state: paused;
+      }
+    }
+
+    @keyframes card-float {
+      0%,
+      100% {
+        transform: translateY(-6px) rotate(-0.6deg);
+      }
+      50% {
+        transform: translateY(6px) rotate(0.6deg);
+      }
+    }
+
+    @keyframes card-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     @media (min-width: 1024px) {
@@ -197,62 +628,77 @@ const projects = [
       .return-mobile {
         display: none;
       }
-    }
 
-    .text-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      flex: 1;
-      gap: 16px;
-      padding: 2rem 5%;
-    }
-
-    .text-section p {
-      line-height: 1.6;
-      font-size: 1.5rem;
-    }
-
-    .projects-grid {
-      flex: 4;
-      column-width: 300px;
-      column-gap: 10px;
-      padding: 40px;
-      height: 100vh;
-      list-style: none;
-      margin: 0;
-      overflow-x: auto;
-    }
-
-    .projects-grid li {
-      break-inside: avoid;
-    }
-
-    .projects-grid::-webkit-scrollbar {
-      display: none;
-    }
-    .projects-grid {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .projects-grid li {
-        animation: card-in 500ms var(--anim-emphasized) both;
-        animation-delay: calc(350ms + var(--i, 0) * 60ms);
+      .board {
+        flex: 4;
+        align-self: stretch;
+        height: 100vh;
+        padding: 40px;
+        align-content: start;
+        overflow-y: auto;
+        scrollbar-width: none;
       }
-    }
 
-    @keyframes card-in {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.97);
+      .board::-webkit-scrollbar {
+        display: none;
       }
-      to {
-        opacity: 1;
-        transform: none;
+
+      .board.free {
+        --card-w: clamp(260px, 15vw, 300px);
+
+        position: relative;
+        display: block;
+        z-index: 1;
+        padding: 0;
+        overflow: visible;
+      }
+
+      .board.free > li {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--card-w);
+        touch-action: none;
+        transition:
+          translate 0.8s var(--anim-emphasized),
+          rotate 0.6s var(--anim-emphasized),
+          scale 0.4s var(--anim-emphasized);
+      }
+
+      .board.free > li :global(.card) {
+        cursor: grab;
+      }
+
+      .board > li.anchored {
+        scale: 1.07;
+        transition:
+          rotate 0.25s var(--anim-emphasized),
+          scale 0.25s var(--anim-emphasized);
+      }
+
+      .board > li.moving {
+        transition:
+          rotate 0.6s var(--anim-emphasized),
+          scale 0.4s var(--anim-emphasized);
+      }
+
+      .board > li.anchored :global(.card) {
+        cursor: grabbing;
+        border-radius: 30px;
+      }
+
+      .board > li.anchored :global(.media img) {
+        border-radius: 22px;
+      }
+
+      .board.no-anim > li {
+        transition: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .board.free > li:not(.anchored):hover {
+          scale: 1.03;
+        }
       }
     }
 
@@ -274,15 +720,13 @@ const projects = [
       .text-section p {
         font-size: 1.15rem;
       }
+    }
 
-      .projects-grid {
-        flex: none;
-        width: 100%;
-        height: auto;
-        column-width: auto;
-        column-count: 1;
-        padding: 0;
-        overflow-x: visible;
+    @media (prefers-reduced-motion: reduce) {
+      .board.free > li,
+      .board > li.anchored,
+      .toggle-slot {
+        transition: none;
       }
     }
   </style>

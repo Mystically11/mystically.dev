@@ -1,20 +1,25 @@
 ---
 import { Picture } from "astro:assets";
 
+export type Tone = "color-1" | "color-2" | "color-3" | "color-4" | "color-5";
+
 interface Props {
   title: string;
   description?: string;
   image?: ImageMetadata;
   link?: string;
   transparent?: boolean;
+  tone?: Tone;
 }
 
-const { title, description, image, link, transparent = false } = Astro.props;
-
-const MIN_MEDIA_RATIO = 5 / 4;
-const mediaRatio = image
-  ? Math.max(image.width / image.height, MIN_MEDIA_RATIO)
-  : undefined;
+const {
+  title,
+  description,
+  image,
+  link,
+  transparent = false,
+  tone = "color-4",
+} = Astro.props;
 
 const external = !!link && /^https?:\/\//.test(link);
 const Wrapper = link ? "a" : "div";
@@ -26,161 +31,135 @@ const wrapperProps = link
       "aria-label": external
         ? `Open ${title} (opens in new tab)`
         : `Open ${title}`,
+      draggable: "false",
     }
   : {};
 ---
 
-<article class="card" data-linked={!!link} data-plain={!image}>
-  <Wrapper class="surface" {...wrapperProps}>
-    {
-      image && (
-        <div class="media" style={`--media-ratio: ${mediaRatio}`}>
-          <Picture
-            src={image}
-            alt={title}
-            formats={["webp"]}
-            fallbackFormat={transparent ? "png" : "jpg"}
-            loading="lazy"
-          />
-        </div>
-      )
-    }
+<Wrapper class="card" data-tone={tone} data-linked={!!link} {...wrapperProps}>
+  {
+    image && (
+      <div class="media">
+        <Picture
+          src={image}
+          alt={title}
+          widths={[260, 520]}
+          sizes="260px"
+          formats={["webp"]}
+          fallbackFormat={transparent ? "png" : "jpg"}
+          loading="lazy"
+          draggable="false"
+        />
+      </div>
+    )
+  }
 
-    {
-      link && (
-        <span class="fab" aria-hidden="true">
-          <span class="icon-arrow-up-right" />
-        </span>
-      )
-    }
+  {
+    link && (
+      <span class="fab" aria-hidden="true">
+        <span class="icon-arrow-up-right" />
+      </span>
+    )
+  }
 
-    <div class="content">
-      <h3 class="headline">
-        {title}
-      </h3>
-      {description && <p>{description}</p>}
-    </div>
+  <h3 class="headline">{title}</h3>
+  {description && <p class="desc">{description}</p>}
 
-    <span class="state" aria-hidden="true"></span>
-  </Wrapper>
-</article>
+  <span class="state" aria-hidden="true"></span>
+</Wrapper>
 
 <style>
   .card {
-    --container: color-mix(in srgb, var(--color-accent) 15%, #0c0c11);
-    --on-container: color-mix(in srgb, var(--color-accent) 88%, #ffffff);
+    --tone-bg: #c6aaff;
+    --tone-text: #1d0b45;
 
-    margin-bottom: 12px;
-    break-inside: avoid;
-  }
-
-  .surface {
     position: relative;
     display: block;
     isolation: isolate;
     overflow: hidden;
-    color: white;
-    text-decoration: none;
-
-    border-radius: 12px;
-    background-color: var(--container);
-
-    border: 2px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-
-    transition:
-      border-radius 0.5s var(--anim-emphasized),
-      border-color 0.5s var(--anim-emphasized),
-      transform 0.5s var(--anim-emphasized),
-      box-shadow 0.5s var(--anim-emphasized);
-  }
-
-  .card[data-linked="true"] .surface {
-    cursor: pointer;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .card[data-linked="true"] .surface:hover {
-      border-radius: 24px;
-      border-color: var(--color-accent);
-      transform: scale(1.015);
-    }
-  }
-
-  .card[data-linked="true"] .surface:active {
+    padding: 8px 8px 14px;
     border-radius: 18px;
-    transform: scale(0.985);
-    transition-duration: 0.15s;
+    background-color: var(--tone-bg);
+    color: var(--tone-text);
+    text-decoration: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    box-shadow:
+      0 2px 0 rgb(0 0 0 / 0.4),
+      0 16px 32px -14px rgb(0 0 0 / 0.8);
+    transition: border-radius 0.4s var(--anim-emphasized);
   }
 
-  .media {
-    position: relative;
-    display: block;
+  .card[data-tone="color-1"] {
+    --tone-bg: #f29cac;
+    --tone-text: #400101;
+  }
+  .card[data-tone="color-2"] {
+    --tone-bg: #a3afff;
+    --tone-text: #020f66;
+  }
+  .card[data-tone="color-3"] {
+    --tone-bg: #ffb27a;
+    --tone-text: #2b1300;
+  }
+  .card[data-tone="color-4"] {
+    --tone-bg: #c6aaff;
+    --tone-text: #1d0b45;
+  }
+  .card[data-tone="color-5"] {
+    --tone-bg: #ece5b4;
+    --tone-text: #2e2a06;
+  }
+
+  .card:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
   }
 
   .media img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: var(--media-ratio);
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.5s var(--anim-emphasized);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .card[data-linked="true"] .surface:hover .media img {
-      transform: scale(1.04);
-    }
-  }
-
-  .content {
-    padding: 16px 20px 20px 20px;
-  }
-
-  .content p {
-    font-size: 0.875rem;
-    line-height: 1.4286;
-  }
-
-  .card[data-plain="true"] .content {
-    padding: 24px 22px;
+    border-radius: 12px;
+    background-color: rgb(0 0 0 / 0.2);
+    pointer-events: none;
+    transition: border-radius 0.4s var(--anim-emphasized);
   }
 
   .headline {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin: 0;
-    font-size: 1.25rem;
-    max-width: 75%;
-    font-weight: 500;
+    margin: 10px 6px 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -0.01em;
-    color: var(--on-container);
+  }
+
+  .desc {
+    margin: 4px 6px 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 
   .fab {
     position: absolute;
-    top: 14px;
+    top: 16px;
     right: 16px;
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    font-size: 1.25rem;
-    color: #0c0c11;
-    background-color: var(--color-accent);
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+    color: var(--tone-bg);
+    background-color: var(--tone-text);
     border-radius: 12px;
     transition:
       border-radius 0.5s var(--anim-emphasized),
       transform 0.5s var(--anim-emphasized);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .card[data-linked="true"] .surface:hover .fab {
-      border-radius: 20px;
-      transform: rotate(16deg) scale(1.08);
-    }
   }
 
   .state {
@@ -190,36 +169,34 @@ const wrapperProps = link
     pointer-events: none;
     background-color: white;
     opacity: 0;
-    transition: opacity 0.5s var(--anim-emphasized);
+    transition: opacity 0.4s var(--anim-emphasized);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .card[data-linked="true"] .surface:hover .state {
-      opacity: 0.06;
+    .card:hover {
+      border-radius: 26px;
+    }
+
+    .card:hover .media img {
+      border-radius: 20px;
+    }
+
+    .card:hover .state {
+      opacity: 0.08;
+    }
+
+    .card[data-linked="true"]:hover .fab {
+      border-radius: 18px;
+      transform: rotate(16deg) scale(1.08);
     }
   }
 
-  .card[data-linked="true"] .surface:active .state {
-    opacity: 0.1;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .surface,
+    .card,
     .media img,
     .fab,
     .state {
       transition: none;
-    }
-
-    .card[data-linked="true"] .surface:hover,
-    .card[data-linked="true"] .surface:active {
-      transform: none;
-      border-radius: 28px;
-    }
-
-    .card[data-linked="true"] .surface:hover .media img,
-    .card[data-linked="true"] .surface:hover .fab {
-      transform: none;
     }
   }
 </style>

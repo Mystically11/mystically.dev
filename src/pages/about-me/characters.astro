@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
 import CharacterImage from "../../components/about-me/CharacterImage.astro";
+import Snow from "../../components/about-me/Snow.astro";
 
 import Martina1 from "../../assets/images/characters/martina/martina1.webp";
 import Martina2 from "../../assets/images/characters/martina/martina2.webp";
@@ -19,6 +20,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
 ---
 
 <Base title="about me/characters">
+  <Snow />
   <main class="section-wrapper" style={{ viewTransitionName: "page-content" }}>
     <div class="intro">
       <h1 class="title">Martina</h1>
@@ -45,7 +47,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
       </p>
       <div class="return-desktop">
         <Button
-          click="/about-me"
+          click="/"
           label="return"
           icon="icon-arrow-left"
           iconPos="left"
@@ -125,17 +127,17 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
         alt="Martina Illustration 11"
         credit="https://bsky.app/profile/syberyen.bsky.social"
       />
-      <div class="return-mobile">
-        <Button
-          click="/about-me"
-          label="return"
-          icon="icon-arrow-left"
-          iconPos="left"
-          reveal="text"
-          transitionName="morph-sona"
-        />
-      </div>
     </section>
+    <div class="return-mobile">
+      <Button
+        click="/"
+        label="return"
+        icon="icon-arrow-left"
+        iconPos="left"
+        reveal="text"
+        transitionName="morph-sona"
+      />
+    </div>
   </main>
   <script>
     function setupHorseSound() {
@@ -231,6 +233,7 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
     .return-mobile {
       display: flex;
       justify-content: center;
+      margin-bottom: 12px;
     }
 
     @media (min-width: 1024px) {
@@ -250,9 +253,10 @@ import Horse from "../../assets/images/characters/martina/horse.webp";
 
     .masonry-gallery {
       flex: 3;
-      column-width: 200px;
+      column-width: 250px;
       column-gap: 10px;
       padding: 40px;
+      padding-bottom: 12px;
     }
 
     @media (prefers-reduced-motion: no-preference) {

@@ -83,7 +83,7 @@ export function createInteraction({ camera, canvas, nodes, stage }) {
     if (selected) applyCardLayout();
   });
 
-  function update(time) {
+  function update() {
     for (const node of nodes) {
       let target = node.baseScale;
       if (node === selected) target = CONFIG.focus.scale;

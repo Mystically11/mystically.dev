@@ -2,6 +2,7 @@
 
 :root {
   --color-accent: #c6aaff;
+  --color-background: #000010;
   --anim-emphasized: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -72,7 +73,6 @@ iframe,
 embed,
 object {
   display: block;
-  vertical-align: middle;
 }
 
 img,
@@ -147,6 +147,14 @@ textarea {
 ::view-transition-old(page-right),
 ::view-transition-old(page-nav) {
   animation: vt-fade-out 300ms ease both;
+}
+
+::view-transition-old(snow) {
+  display: none;
+}
+
+::view-transition-new(snow) {
+  animation: none;
 }
 
 ::view-transition-new(page-content) {

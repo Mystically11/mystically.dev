@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/about-me/Button.astro";
-import TuckedNav from "../../components/TuckedNav.astro";
+import NavigationSheet from "../../components/NavigationSheet.astro";
 
 export const prerender = false;
 ---
@@ -15,7 +15,7 @@ export const prerender = false;
     </h1>
     <div class="hud-return">
       <Button
-        click="/about-me"
+        click="/"
         label="return"
         icon="icon-arrow-left"
         iconPos="left"
@@ -50,16 +50,16 @@ export const prerender = false;
     </form>
   </aside>
 
-  <TuckedNav>
+  <NavigationSheet>
     <Button
-      click="/about-me"
+      click="/"
       label="return"
       desc="Return to the about me page"
       icon="icon-arrow-left"
       iconPos="left"
       reveal="none"
     />
-  </TuckedNav>
+  </NavigationSheet>
 
   <script>
     import "../../scripts/store/main.js";

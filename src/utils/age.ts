@@ -12,3 +12,11 @@ export function calcAge(birthDate: string | Date): number {
 
   return age;
 }
+
+export function indefiniteArticle(n: number): "a" | "an" {
+  const digits = Math.abs(Math.trunc(n)).toString();
+  const leadingGroup = Number(digits.slice(0, digits.length % 3 || 3));
+  return digits.startsWith("8") || leadingGroup === 11 || leadingGroup === 18
+    ? "an"
+    : "a";
+}

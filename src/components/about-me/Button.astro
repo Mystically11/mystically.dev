@@ -16,10 +16,10 @@ type Props = Omit<HTMLAttributes<"a">, "href" | "type"> & {
 
 const {
   click,
-  label,
+  label = "",
   icon,
   iconPos = "left",
-  reveal = "icon",
+  reveal = "text",
   size = "md",
   type = "button",
   desc,
@@ -63,7 +63,13 @@ const tagProps = click
   {...rest}
 >
   {icon && <span class:list={["btn-icon", icon]} aria-hidden="true" />}
-  <span class="btn-text"><slot>{label}</slot></span>
+  {
+    label && (
+      <span class="btn-text">
+        <slot>{label}</slot>
+      </span>
+    )
+  }
 </Tag>
 
 <style>

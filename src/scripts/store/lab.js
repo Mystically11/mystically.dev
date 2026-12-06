@@ -286,24 +286,19 @@ function formatMaterials(list) {
 }
 
 function moduleSource() {
-  const slug = (nameEl.value || "thing")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "");
-
   return `export const FIT = { axis: "${fit.axis}", span: ${fit.span} };
 
-export const ACCENT = ${hex(palette[0].emissive ?? palette[0].color)};
+  export const ACCENT = ${hex(palette[0].emissive ?? palette[0].color)};
 
-export const MATERIALS = [
-${formatMaterials(palette)}
-];
+  export const MATERIALS = [
+  ${formatMaterials(palette)}
+  ];
 
-export const PARTS = [
-${formatParts(parts)}
-];
+  export const PARTS = [
+  ${formatParts(parts)}
+  ];
 
-`;
+  `;
 }
 
 function loadPreset(key) {

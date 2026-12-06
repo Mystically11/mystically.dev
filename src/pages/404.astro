@@ -10,25 +10,20 @@ import Button from "../components/about-me/Button.astro";
       I don't know where that page is. For your troubles, here is a Google Maps
       iframe of United States of America Postal Code Region 19124, which depicts
       a small portion of the city of Philadelphia, Pennsylvania. From here, you
-      can go back to the Grub menu by pressing the Anchor disguised as a Button
-      below.
+      can go back to the Menu by pressing the Anchor disguised as a Button
+      below. Actually I took the iframe away because it'd take way too long to
+      load for some reason. You get nothing. Sorry. Click the button. Please.
+      There was no budget for anything here. The earless pig is not licensed by
+      the independent state of Uruguay
     </p>
     <Button
       click="/grub"
-      label="grub"
-      desc="Return to the grub menu"
-      icon="icon-arrow-left"
+      label="menu"
+      desc="Go to the navigation menu"
+      icon="icon-compass-rose"
       reveal="none"
     />
     <div style="margin-top: 0.5rem;"></div>
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24444.893293425077!2d-75.11462898406576!3d40.01712111879761!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c6b6444d1653cf%3A0x455a4a731f2e9d6b!2sPhiladelphia%2C%20PA%2019124%2C%20USA!5e0!3m2!1sen!2scz!4v1794173809367!5m2!1sen!2scz"
-      width="600"
-      height="450"
-      style="border-radius: 8px;"
-      allowfullscreen=""
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <img src="/418.jpeg" />
   </div>
   <style>
@@ -54,7 +49,7 @@ import Button from "../components/about-me/Button.astro";
 
     .explanation {
       text-align: left;
-      max-width: 72rem;
+      max-width: 48rem;
       text-shadow: 2px 2px 2px black;
     }
   </style>

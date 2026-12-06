@@ -12,8 +12,8 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.5",
-    "astro": "^7.2.10",
+    "@astrojs/node": "11.1.15",
+    "astro": "7.4.14",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
     "postgres": "^3.4.9",

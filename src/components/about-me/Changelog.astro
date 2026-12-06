@@ -1,4 +1,5 @@
 ---
+import { undefined } from "astro:schema";
 import Button from "../../components/about-me/Button.astro";
 import { getReleases } from "../../lib/releases";
 
@@ -10,6 +11,8 @@ type Entry = {
 };
 
 const overrides: Entry[] = [
+  // I almost deleted these for like the third time, the hidden versions are to hide releases that had nothing to do with the site
+  // and consisted of me being mad at the runners. Keep them martina Thanks
   {
     version: "3.6.2",
     hidden: true,
@@ -114,208 +117,296 @@ const entries = [...merged.values()]
       b.version.localeCompare(a.version, undefined, { numeric: true }),
   );
 
-const formatDate = (iso: string) => {
-  const [y, m, d] = iso.split("-");
-  return `[${d}/${m}/${y.slice(2)}]`;
-};
+const formatDate = new Intl.DateTimeFormat("en-CS", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const rows = entries.map((entry, i) => {
+  const [major, minor = 0, patch = 0] = entry.version.split(".").map(Number);
+  const kind =
+    i === 0 ? "current" : minor === 0 && patch === 0 ? "major" : "minor";
+  return {
+    ...entry,
+    kind,
+    day: formatDate.format(new Date(`${entry.date}T00:00:00Z`)),
+  };
+});
 ---
 
-<div
+<dialog
   class="changelog"
   id="changelog-section"
-  role="dialog"
-  aria-modal="true"
   aria-labelledby="changelog-title"
 >
   <header class="changelog-header">
-    <h1 id="changelog-title" tabindex="-1">Changelog!</h1>
-    <Button
-      class="changelog-close"
-      id="closeChangelog"
-      icon="icon-close"
-      reveal="text"
-      label="close"
-      desc="Close the changelog"
-    />
+    <span class="changelog-badge" aria-hidden="true">
+      <span class="icon-newspaper"></span>
+    </span>
+    <div class="changelog-heading">
+      <h1 id="changelog-title">changelog!</h1>
+    </div>
+    <form method="dialog">
+      <Button
+        type="submit"
+        id="closeChangelog"
+        icon="icon-close"
+        desc="Close the changelog"
+        style="padding: 8px 16px;"
+      />
+    </form>
   </header>
   <div class="changelog-content">
-    {
-      entries.map((entry, i) => (
-        <div
-          class:list={["changelog-container", i === 0 && "changelog-current"]}
-        >
-          <h3>
-            <span>{entry.version}</span>
-            <time datetime={entry.date} class="changelog-date">
-              {formatDate(entry.date)}
-            </time>
-          </h3>
-          {entry.changes && (
-            <ul>
-              {entry.changes.map((change) =>
-                typeof change === "string" ? (
-                  <li>{change}</li>
-                ) : (
-                  <li class={change.class}>{change.text}</li>
-                ),
+    <ol class="changelog-timeline">
+      {
+        rows.map((row) => (
+          <li class="changelog-entry" data-kind={row.kind}>
+            <span class="changelog-dot" aria-hidden="true" />
+            <div class="changelog-body">
+              <h2 class="changelog-version">
+                <span>{row.version}</span>
+                <time datetime={row.date}>{row.day}</time>
+              </h2>
+              {row.changes && (
+                <ul>
+                  {row.changes.map((change) =>
+                    typeof change === "string" ? (
+                      <li>{change}</li>
+                    ) : (
+                      <li class={change.class}>{change.text}</li>
+                    ),
+                  )}
+                </ul>
               )}
-            </ul>
-          )}
-        </div>
-      ))
-    }
+            </div>
+          </li>
+        ))
+      }
+    </ol>
   </div>
-</div>
+</dialog>
 
 <style>
   .changelog {
+    --duration: 0.4s;
+
     position: fixed;
-    top: 50%;
-    right: 5%;
-    transform: translateY(-50%);
-    z-index: 2;
+    inset: 4rem auto auto 4rem;
+    margin: 0;
+    width: min(40rem, calc(100vw - 2rem));
+    height: calc(100dvh - 8rem);
+    max-width: none;
+    max-height: none;
+    padding: 0;
 
-    min-width: 40vw;
-    max-height: 80vh;
-
-    display: none;
     flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    overflow: hidden;
 
-    background-color: rgba(0, 0, 16, 0.5);
-    backdrop-filter: blur(20px);
-    padding: 16px;
-    border-radius: 12px;
-    border: 3px solid var(--color-accent);
-
-    transition: opacity 0.3s ease;
-    opacity: 0;
+    color: white;
+    background-color: var(--color-background);
+    border: 3.5px solid var(--color-accent);
+    border-radius: 28px;
 
     user-select: none;
     -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
+
+    opacity: 0;
+    translate: -1rem 0;
+    transition:
+      opacity var(--duration) var(--anim-emphasized),
+      translate var(--duration) var(--anim-emphasized),
+      overlay var(--duration) allow-discrete,
+      display var(--duration) allow-discrete;
+  }
+
+  .changelog[open] {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .changelog::backdrop {
+    background: none;
+  }
+
+  @starting-style {
+    .changelog[open] {
+      opacity: 0;
+      translate: -1rem 0;
+    }
   }
 
   .changelog-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
+    padding: 20px 20px 16px 24px;
+    border-bottom: 1px solid #223;
+  }
+
+  .changelog-badge {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    border-radius: 14px;
+    color: #1d0b45;
+    background-color: var(--color-accent);
   }
 
-  .changelog-header h1 {
-    margin: 0;
-    font-size: 1.875rem;
-    line-height: 1.2;
-    font-weight: 600;
+  .changelog-heading {
+    flex: 1;
+    min-width: 0;
   }
 
-  .changelog-close {
-    padding: 0.25rem 0.5rem;
+  .changelog-heading h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
   }
 
   .changelog-content {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
+    padding: 18px 24px 4rem;
     scrollbar-width: none;
+    mask-image: linear-gradient(black calc(100% - 4rem), transparent);
   }
 
-  .changelog-container {
-    background-color: rgba(0, 0, 16, 0.4);
-    color: white;
-    border-radius: 12px;
-    border: 2px solid white;
-    text-align: left;
-    padding: 10px 14px;
-  }
+  .changelog-timeline {
+    --dot-col: 2.5rem;
 
-  .changelog-container h3 {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0 0 6px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-  .changelog-container h3:last-child {
-    margin-bottom: 0;
-  }
-
-  .changelog-container ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 18px;
   }
 
-  .changelog-date {
-    opacity: 0.6;
-    font-size: 0.8em;
-    font-weight: normal;
+  .changelog-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0;
+    left: calc(var(--dot-col) / 2 - 1px);
+    width: 2px;
+    background: linear-gradient(var(--color-accent), rgb(255 255 255 / 0.1));
+  }
+
+  .changelog-entry {
+    --tone: white;
+    --dot: 10px;
+    --version-size: 1.1rem;
+
+    display: grid;
+    grid-template-columns: var(--dot-col) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .changelog-entry[data-kind="major"] {
+    --dot: 18px;
+    --version-size: 1.125rem;
+  }
+
+  .changelog-entry[data-kind="current"] {
+    --tone: var(--color-accent);
+    --dot: 14px;
+    --version-size: 1.25rem;
+  }
+
+  .changelog-dot {
+    justify-self: center;
+    width: var(--dot);
+    height: var(--dot);
+    margin-top: calc(var(--version-size) * 0.55 - var(--dot) / 2);
+    border-radius: 4px;
+    background-color: var(--tone);
+    box-shadow: 0 0 0 5px var(--surface);
+    z-index: 1;
+  }
+
+  .changelog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .changelog-version {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 10px;
+  }
+
+  .changelog-version > span:first-child {
+    font-size: var(--version-size);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--tone);
+  }
+
+  .changelog-version time {
+    font-size: 0.75rem;
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  .changelog-body ul {
+    padding-left: 16px;
+    list-style: disc;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: rgb(255 255 255 / 0.8);
   }
 
   .removed-herobrine {
     font-family: Eater, sans-serif;
-    font-size: 10px;
-    color: red;
-  }
-
-  .changelog-current {
-    border-color: var(--color-accent);
+    color: #ff0000;
   }
 
   @media (max-width: 1024px) {
     .changelog {
-      width: 90vw;
-      right: 50%;
-      transform: translateX(50%) translateY(-50%);
+      inset: 1rem;
+      width: auto;
+      height: calc(100dvh - 2rem);
+      translate: 0 1rem;
     }
-    .changelog-content {
-      scrollbar-width: none;
+
+    @starting-style {
+      .changelog[open] {
+        translate: 0 1rem;
+      }
+    }
+
+    .changelog-timeline {
+      --dot-col: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .changelog {
+      transition: none;
     }
   }
 </style>
 
 <script>
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") close();
-  });
+  function setupChangelog() {
+    const dialog =
+      document.querySelector<HTMLDialogElement>("dialog.changelog");
+    if (!dialog) return;
 
-  function close() {
-    const changelog = document.querySelector<HTMLElement>(".changelog");
-    if (!changelog || getComputedStyle(changelog).display === "none") return;
-
-    const toggle = document.querySelector<HTMLElement>(
-      "button#toggleChangelog",
-    );
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.focus();
-
-    changelog.style.opacity = "0";
-    const onFaded = (e: TransitionEvent) => {
-      if (e.target !== changelog || e.propertyName !== "opacity") return;
-      changelog.removeEventListener("transitionend", onFaded);
-      changelog.style.display = "none";
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
     };
-    changelog.addEventListener("transitionend", onFaded);
+    dialog.onclose = () => {
+      document
+        .querySelector("button#toggleChangelog")
+        ?.setAttribute("aria-expanded", "false");
+    };
   }
 
-  function closeChangelog() {
-    const button = document.getElementById("closeChangelog");
-    if (button) button.onclick = close;
-  }
-
-  document.addEventListener("DOMContentLoaded", closeChangelog);
-  document.addEventListener("astro:page-load", closeChangelog);
+  document.addEventListener("astro:page-load", setupChangelog);
 </script>

@@ -1,110 +1,656 @@
 ---
 import Base from "../layouts/Base.astro";
+import Button from "../components/about-me/Button.astro";
+import Changelog from "../components/about-me/Changelog.astro";
+import EmbedBadge from "../components/about-me/EmbedBadge.astro";
+import SocialIcon from "../components/about-me/SocialIcon.astro";
+import Snow from "../components/about-me/Snow.astro";
+import NavigationSheet from "../components/NavigationSheet.astro";
+import { getImage } from "astro:assets";
+import { calcAge, indefiniteArticle } from "../utils/age.ts";
+
+import martiCover from "../assets/images/characters/martina/martina10.webp";
+
+const martiCoverJpg = await getImage({ src: martiCover, format: "jpg" });
+const age = calcAge("2008-08-31");
+const article = indefiniteArticle(age);
 ---
 
-<Base title="mystically.dev">
-  <main class="landing">
-    <div class="center">
-      <svg
-        class="paw"
-        viewBox="0 0 256 256"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          class="base"
-          d="M187.12 148.86a35.3 35.3 0 0 1-16.87-21.14a44 44 0 0 0-84.5 0A35.25 35.25 0 0 1 69 148.82A40 40 0 0 0 88 224a39.5 39.5 0 0 0 15.52-3.13a64.1 64.1 0 0 1 48.87 0a40 40 0 0 0 34.73-72Z"
-        ></path>
-        <circle class="thing1" cx="44" cy="108" r="28"></circle>
-        <circle class="thing2" cx="92" cy="60" r="28"></circle>
-        <circle class="thing3" cx="164" cy="60" r="28"></circle>
-        <circle class="thing4" cx="212" cy="108" r="28"></circle>
-      </svg>
-      <noscript
-        ><p>
-          Hey! Your browser doesn't seem to support JavaScript. Things may not
-          work as intended, like automatic redirects. Click <a href="/about-me"
-            >here</a
-          > to go to the main page
-        </p></noscript
-      >
-    </div>
-  </main>
-
-  <style>
-    a {
-      color: var(--color-accent);
-      text-decoration: underline;
+<Base title="about me" lcpImageSrc={martiCover.src} lcpImageType="image/webp">
+  <script is:inline>
+    if (!sessionStorage.getItem("about-intro-seen")) {
+      sessionStorage.setItem("about-intro-seen", "1");
+      document.documentElement.classList.add("about-intro");
     }
-    .landing {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-      background-color: black;
-      color: white;
-    }
-
-    .center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      text-align: center;
-    }
-
-    .paw {
-      color: var(--color-accent);
-      width: 6rem;
-      height: 6rem;
-    }
-
-    .paw > * {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation-name: paw-in;
-      animation-duration: 400ms;
-      animation-timing-function: var(
-        --anim-emphasized,
-        cubic-bezier(0.2, 0, 0, 1)
-      );
-      animation-fill-mode: both;
-    }
-    .thing1 {
-      animation-delay: 300ms;
-    }
-    .thing2 {
-      animation-delay: 350ms;
-    }
-    .thing3 {
-      animation-delay: 450ms;
-    }
-    .thing4 {
-      animation-delay: 500ms;
-    }
-
-    @keyframes paw-in {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .paw > * {
-        opacity: 1;
-        animation: none;
-      }
-    }
-  </style>
-
-  <script>
-    setTimeout(() => {
-      window.location.href = "grub";
-    }, 1000);
   </script>
+  <div class="boot" aria-hidden="true">
+    <svg class="paw" viewBox="0 0 256 256" fill="currentColor">
+      <path
+        d="M187.12 148.86a35.3 35.3 0 0 1-16.87-21.14a44 44 0 0 0-84.5 0A35.25 35.25 0 0 1 69 148.82A40 40 0 0 0 88 224a39.5 39.5 0 0 0 15.52-3.13a64.1 64.1 0 0 1 48.87 0a40 40 0 0 0 34.73-72Z"
+      ></path>
+      <circle class="toe1" cx="44" cy="108" r="28"></circle>
+      <circle class="toe2" cx="92" cy="60" r="28"></circle>
+      <circle class="toe3" cx="164" cy="60" r="28"></circle>
+      <circle class="toe4" cx="212" cy="108" r="28"></circle>
+    </svg>
+  </div>
+  <div class="about-wrap">
+    <p class="version">
+      v{import.meta.env.npm_package_version}
+    </p>
+    <main
+      id="main-content"
+      class="left-section slide-main"
+      style={{
+        "--marti-cover": `url(${martiCover.src})`,
+        "--marti-cover-fallback": `url(${martiCoverJpg.src})`,
+        viewTransitionName: "page-left",
+      }}
+    >
+      <div class="intro" role="region" aria-label="About me">
+        <noscript>
+          Your browser doesn't seem to support JavaScript. Things may not work
+          as intended.
+        </noscript>
+        <h1 class="title">hello!</h1>
+        <p class="lead">
+          You can call me <span class="name">Martina</span>!
+        </p>
+        <p class="lead"></p>
+        <p class="bio">
+          I'm <span id="age-article">{article}</span>&nbsp;
+          <span id="age">{age}</span> year old developer, artist, and musician. I'm
+          interested in design, 3D graphics, photography and RF/radio technology (transmission
+          towers, AM/FM broadcasting, DX)!
+        </p>
+        <p class="bio">
+          In software development, I work on websites and programs for Linux and
+          the Apple ecosystem. I have experience in Svelte, PHP, Flutter, Swift,
+          Kotlin, C/C++ and Rust (alright bro)
+        </p>
+
+        <p class="bio">
+          I can speak Czech, Slovak, and English, and I'm learning Mandarin
+          Chinese and German!
+        </p>
+
+        <p class="bio">
+          I am the CEO and lead developer of <a
+            href="https://mypayindia.com"
+            class="link"
+            tabindex="0">MyPayIndia</a
+          >, the Future of Online Banking
+        </p>
+
+        <div class="socials">
+          <SocialIcon
+            link="https://youtube.com/Mystically"
+            platform="youtube"
+            hoverDirection="left"
+            label="Open my YouTube channel"
+          />
+          <SocialIcon
+            link="https://github.com/Mystically11"
+            platform="github"
+            hoverDirection="right"
+            label="Open my GitHub profile"
+          />
+          <SocialIcon
+            link="https://mystically.bsky.social"
+            platform="bluesky"
+            hoverDirection="left"
+            label="Open my Bluesky profile"
+          />
+          <SocialIcon
+            link="https://x.com/Mystically25"
+            platform="twitter"
+            hoverDirection="right"
+            label="Open my Twitter profile"
+          />
+        </div>
+
+        <div class="nav-buttons" aria-label="Navigation buttons">
+          <div class="btn-floaty">
+            <Button
+              class="btn-tilt"
+              style={{
+                backgroundColor: "#f29cac",
+                color: "#400101",
+              }}
+              click="/about-me/showcase"
+              label="showcase"
+              reveal="none"
+              transitionName="morph-showcase"
+              icon="icon-book"
+            />
+          </div>
+          <div class="btn-floaty" style={{ "--delay": "0.7s" }}>
+            <Button
+              class="btn-tilt"
+              style={{
+                backgroundColor: "#a3afff",
+                color: "#020f66",
+              }}
+              click="/about-me/characters"
+              label="sona"
+              reveal="none"
+              transitionName="morph-sona"
+              icon="icon-paw"
+            />
+          </div>
+          <div class="btn-floaty" style={{ "--delay": "1.4s" }}>
+            <Button
+              class="btn-tilt"
+              style={{
+                backgroundColor: "#ffb27a",
+                color: "black",
+              }}
+              click="/shop"
+              label="shop"
+              reveal="none"
+              transitionName="morph-shop"
+              icon="icon-storefront"
+            />
+          </div>
+          <div class="btn-floaty" style={{ "--delay": "2.1s" }}>
+            <Button
+              class="btn-tilt starfield"
+              click="/spacering"
+              label="spacering"
+              reveal="none"
+              icon="icon-planet"
+            />
+          </div>
+          <div class="btn-floaty" style={{ "--delay": "2.8s" }}>
+            <Button
+              class="btn-tilt"
+              id="toggleChangelog"
+              label="changelog"
+              reveal="none"
+              aria-expanded="false"
+              aria-controls="changelog-section"
+              icon="icon-newspaper"
+            />
+          </div>
+        </div>
+        <div class="badges">
+          <EmbedBadge
+            href="https://mystically.dev"
+            src="https://cdn.mystically.dev/martina8831.gif"
+            alt="mystically.dev 88x31"
+          />
+        </div>
+      </div>
+    </main>
+    <div
+      class="right-section"
+      style={{
+        "--marti-cover": `url(${martiCover.src})`,
+        "--marti-cover-fallback": `url(${martiCoverJpg.src})`,
+        viewTransitionName: "page-right",
+      }}
+    >
+    </div>
+    <Snow />
+    <Changelog />
+    <NavigationSheet desktop="pill">
+      <Button
+        click="/grub"
+        label="menu"
+        desc="Open the grub (navigation) menu"
+        icon="icon-compass-rose"
+        reveal="text"
+      />
+      <Button
+        click="https://ring.0x650.com/next"
+        label="next"
+        desc="Next website in the 0x650 webring"
+        icon="icon-arrow-up-right"
+        reveal="text"
+      />
+      <Button
+        id="toggleSnow"
+        aria-pressed="true"
+        label="snow"
+        desc="Toggle winter effects"
+        icon="icon-cloud-snow-fill"
+        reveal="text"
+      />
+    </NavigationSheet>
+    <script>
+      import { calcAge, indefiniteArticle } from "../utils/age.ts";
+
+      function updateAge() {
+        const age = document.getElementById("age");
+        const article = document.getElementById("age-article");
+        if (!age || !article) return;
+        const years = calcAge("2008-08-31");
+        age.textContent = years.toString();
+        article.textContent = indefiniteArticle(years);
+      }
+
+      document.addEventListener("DOMContentLoaded", updateAge);
+      document.addEventListener("astro:page-load", updateAge);
+
+      document.addEventListener("astro:after-swap", () => {
+        document.documentElement.classList.remove("about-intro");
+      });
+
+      const leftSection = document.querySelector<HTMLElement>(".left-section");
+      leftSection?.addEventListener(
+        "animationend",
+        (e) => {
+          const target = e.target as HTMLElement;
+          if (target) target.style.willChange = "auto";
+        },
+        { once: true },
+      );
+
+      function changelog() {
+        const dialog =
+          document.querySelector<HTMLDialogElement>("dialog.changelog");
+        const button = document.querySelector<HTMLButtonElement>(
+          "button#toggleChangelog",
+        );
+
+        if (!dialog || !button) return;
+
+        button.onclick = () => {
+          dialog.showModal();
+          button.setAttribute("aria-expanded", "true");
+        };
+      }
+      document.addEventListener("astro:page-load", changelog);
+
+      function snowToggle() {
+        const button =
+          document.querySelector<HTMLButtonElement>("button#toggleSnow");
+        const snow = (window as any).__snow;
+        if (!button || !snow) return;
+
+        const icon = button.querySelector(".btn-icon");
+        const render = (on: boolean) => {
+          button.setAttribute("aria-pressed", String(on));
+          icon?.classList.toggle("icon-cloud-snow-fill", on);
+          icon?.classList.toggle("icon-cloud-snow", !on);
+        };
+
+        render(snow.enabled());
+        button.onclick = () => {
+          const on = !snow.enabled();
+          snow.set(on);
+          render(on);
+        };
+      }
+      document.addEventListener("astro:page-load", snowToggle);
+    </script>
+    <style>
+      body {
+        background: #000010;
+        color: white;
+      }
+
+      .about-wrap {
+        --snow-z: -2;
+
+        display: flex;
+        width: 100%;
+        min-height: 100vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .version {
+        position: absolute;
+        top: 0.25rem;
+        width: 100%;
+        text-align: center;
+      }
+
+      .left-section {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        padding-inline: 5%;
+      }
+
+      .intro {
+        max-width: 37.5rem;
+      }
+
+      .title {
+        margin-bottom: 1rem;
+        font-size: 3.75rem;
+        line-height: 1;
+        font-weight: 700;
+        color: var(--color-accent);
+      }
+
+      .lead,
+      .bio {
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+        line-height: 2rem;
+      }
+
+      .bio {
+        font-size: 1.25rem;
+      }
+
+      .name {
+        font-weight: 700;
+        color: var(--color-accent);
+      }
+
+      .link {
+        font-weight: 700;
+        text-decoration-line: underline;
+      }
+
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0.5rem -0.75rem -0.75rem;
+      }
+
+      .socials > :global(*) {
+        margin: 0.75rem;
+      }
+
+      .nav-buttons,
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-buttons {
+        margin: 1.75rem -0.25rem -0.25rem;
+      }
+
+      .nav-buttons > * {
+        margin: 0.25rem 0.5rem 0.25rem 0.25rem;
+      }
+
+      .badges {
+        gap: 0.5rem;
+        margin-top: 2rem;
+      }
+
+      @media (min-width: 1280px) {
+        .socials {
+          justify-content: normal;
+        }
+
+        .nav-buttons {
+          justify-content: normal;
+          align-items: baseline;
+          margin: 1.5rem -0.5rem -0.5rem;
+        }
+
+        .nav-buttons > * {
+          margin: 0.5rem 0.75rem 0.5rem 0.5rem;
+        }
+
+        .badges {
+          position: fixed;
+          bottom: 1rem;
+          left: 1rem;
+          z-index: 10;
+          margin: 0;
+          align-items: flex-end;
+          justify-content: flex-start;
+          gap: 1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) and (min-width: 1281px) {
+        :global(html.about-intro) .slide-main {
+          transform: translateX(-80%) scale(2);
+          animation: slide-in 1.5s cubic-bezier(0.1, 1, 0.2, 1) 1.1s forwards;
+        }
+
+        :global(html.about-intro) .right-section {
+          transform: translateX(100%) scale(1.5);
+          animation:
+            slide-in 1.5s cubic-bezier(0.1, 1, 0.25, 1) 1.1s forwards,
+            floatBg 3s ease-in-out 2.6s infinite alternate;
+        }
+      }
+
+      .boot {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        :global(html.about-intro) .boot {
+          display: flex;
+          position: fixed;
+          inset: 0;
+          z-index: 100;
+          align-items: center;
+          justify-content: center;
+          background-color: black;
+          animation: boot-out 300ms ease 1s forwards;
+        }
+      }
+
+      .paw {
+        color: var(--color-accent);
+        width: 6rem;
+        height: 6rem;
+      }
+
+      .paw > * {
+        opacity: 0;
+        animation-name: paw-in;
+        animation-duration: 400ms;
+        animation-timing-function: var(
+          --anim-emphasized,
+          cubic-bezier(0.2, 0, 0, 1)
+        );
+        animation-fill-mode: both;
+      }
+
+      .toe1 {
+        animation-delay: 300ms;
+      }
+      .toe2 {
+        animation-delay: 350ms;
+      }
+      .toe3 {
+        animation-delay: 450ms;
+      }
+      .toe4 {
+        animation-delay: 500ms;
+      }
+
+      @keyframes paw-in {
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes boot-out {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      .btn-floaty {
+        transform: translateX(4px);
+        animation: float 5s ease-in-out infinite backwards;
+        animation-delay: var(--delay, 0s);
+      }
+
+      .btn-tilt {
+        will-change: transform;
+        transition: all 0.4s var(--anim-emphasized);
+
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            transform: scale(0.9);
+          }
+        }
+      }
+      .starfield {
+        color: var(--color-accent);
+        background-color: #0a0e2a;
+        background-image:
+          radial-gradient(1.5px 1.5px at 18% 32%, #ffffff, transparent),
+          radial-gradient(1.5px 1.5px at 72% 60%, #ffffff, transparent),
+          radial-gradient(1px 1px at 46% 78%, #cdd6ff, transparent),
+          radial-gradient(1px 1px at 88% 24%, #ffffff, transparent),
+          radial-gradient(1px 1px at 32% 64%, #aab4ff, transparent);
+      }
+      .right-section {
+        z-index: -1;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 70rem;
+        height: 100%;
+        background-image: var(--marti-cover-fallback);
+        background-size: auto 145%;
+        background-repeat: no-repeat;
+        background-position: 0% 10%;
+        animation: floatBg 3s ease-in-out infinite alternate;
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000010 50%,
+          #000010 100%
+        );
+
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000010 50%,
+          #000010 100%
+        );
+      }
+
+      @keyframes floatBg {
+        0% {
+          background-position: 0% 10%;
+        }
+        100% {
+          background-position: 0% 15%;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateX(4px) translateY(-4px) rotate(calc(2deg * -0.5));
+        }
+        50% {
+          transform: translateX(4px) translateY(4px) rotate(calc(2deg * 0.5));
+        }
+      }
+
+      @keyframes slide-in {
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn-floaty,
+        .left-section,
+        .right-section {
+          animation: none;
+          transform: none;
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 1280px) {
+        .about-wrap {
+          --snow-z: 0;
+
+          flex-direction: column;
+          justify-content: flex-start;
+          overflow: visible;
+          min-height: 100svh;
+          z-index: 1;
+        }
+
+        .left-section {
+          padding: 2rem;
+          padding-bottom: 3.5rem;
+          justify-content: center;
+          align-items: center;
+          min-height: 60vh;
+          transform: none;
+          animation: none;
+        }
+
+        .intro {
+          position: relative;
+          z-index: 1;
+          text-align: left;
+        }
+
+        .title,
+        .lead {
+          text-align: center;
+        }
+
+        .left-section::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          opacity: 1;
+          background-image:
+            linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+            var(--marti-cover-fallback);
+          background-size:
+            100% 100%,
+            auto 125%;
+          background-position:
+            0 0,
+            25% 0%;
+          background-repeat: no-repeat;
+          filter: blur(4px);
+        }
+
+        .right-section,
+        .right-section::before {
+          display: none;
+        }
+
+        .desc {
+          font-size: 1.2rem;
+        }
+
+        .btn {
+          padding: 10px 15px;
+          font-size: 1rem;
+        }
+      }
+
+      @supports (background-image: image-set(url("") type("image/webp"))) {
+        .right-section {
+          background-image: image-set(
+            var(--marti-cover) type("image/webp"),
+            var(--marti-cover-fallback) type("image/jpeg")
+          );
+        }
+
+        .left-section::before {
+          background-image:
+            linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+            image-set(
+              var(--marti-cover) type("image/webp"),
+              var(--marti-cover-fallback) type("image/jpeg")
+            );
+        }
+      }
+    </style>
+  </div>
 </Base>

@@ -45,6 +45,15 @@ export function initAudio({
   window.addEventListener("pointerdown", kick);
   window.addEventListener("keydown", kick);
 
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      removeKick();
+      audio.pause();
+    },
+    { once: true },
+  );
+
   toggleEl?.addEventListener("click", () => {
     audio.muted = !audio.muted;
     reflect();

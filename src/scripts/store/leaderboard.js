@@ -30,7 +30,7 @@ function plaqueTexture(rank, name, total, aspect) {
   const canvas = makeCanvas(aspect);
   const ctx = canvas.getContext("2d");
 
-  ctx.font = "600 120px 'Intern', system-ui, sans-serif";
+  ctx.font = "600 120px 'Google Sans Flex', system-ui, sans-serif";
   ctx.textBaseline = "middle";
 
   const amount = `${(total / 100).toFixed(0)} INR`;
@@ -122,7 +122,7 @@ export function buildLeaderboard(entries) {
 function headingTexture(aspect) {
   const canvas = makeCanvas(aspect);
   const ctx = canvas.getContext("2d");
-  ctx.font = "600 96px 'Intern', system-ui, sans-serif";
+  ctx.font = "600 96px 'Google Sans Flex', system-ui, sans-serif";
   ctx.fillStyle = "#ffcf9a";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";

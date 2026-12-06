@@ -5,26 +5,12 @@ import Base from "../layouts/Base.astro";
 <Base title="Intersection" noRouter={true}>
   <main class="grub">
     <div>
-      <h1 class="title">
-        Please pick a destination
-      </h1>
+      <h1 class="title">Please pick a destination</h1>
     </div>
-    <div
-      class="bootloader"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      <ul
-        role="listbox"
-        aria-label="Boot options"
-      >
-        <li
-          class="active"
-          role="option"
-          aria-selected="true"
-          data-grab-url="/about-me"
-        >
-          <a href="/about-me" aria-current="page">
+    <div class="bootloader" aria-live="polite" aria-atomic="true">
+      <ul role="listbox" aria-label="Boot options">
+        <li class="active" role="option" aria-selected="true" data-grab-url="/">
+          <a href="/" aria-current="page">
             mystically.dev {import.meta.env.npm_package_version} (on /dev/nvme0n1p1)
           </a>
         </li>
@@ -69,9 +55,7 @@ import Base from "../layouts/Base.astro";
       </ul>
     </div>
     <div class="help">
-      <p>
-        Use the ↑ and ↓ keys to select which entry is highlighted.
-      </p>
+      <p>Use the ↑ and ↓ keys to select which entry is highlighted.</p>
       <p>
         Press enter to access the selected entry, 'e' to edit the commands
         before booting or 'c' for a command-line.
@@ -105,8 +89,6 @@ import Base from "../layouts/Base.astro";
   <script>
     let currentIndex = 0;
     const options = document.querySelectorAll(".bootloader ul li");
-
-    const bootloader = document.querySelector(".bootloader");
 
     function updateIndex() {
       options.forEach((option, index) => {
@@ -209,14 +191,13 @@ import Base from "../layouts/Base.astro";
       align-items: center;
       height: 100vh;
       margin-top: 6.25rem;
-      color: #ccc;
     }
 
     .title {
       margin-bottom: 1rem;
       font-size: 1.875rem;
       line-height: 1.2;
-      font-weight: 100;
+      font-weight: 500;
       text-align: center;
     }
 
